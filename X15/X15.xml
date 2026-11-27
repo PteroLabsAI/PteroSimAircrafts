@@ -68,10 +68,12 @@
 
     <ground_reactions>
         <contact type="BOGEY" name="Nose Gear">
+            <!-- z from the real strut: trunnion to axle 2.1 tyre diameters (NASA TM X-518 fig. 4), skin to axle
+                 1.3 tyre diameters (NASA photo E-7411), 18 in tyre. -->
             <location unit="IN">
                 <x> 63 </x>
                 <y> 0 </y>
-                <z> -48 </z>
+                <z> -58.6 </z>
             </location>
             <static_friction> 0.5 </static_friction>
             <dynamic_friction> 0.02 </dynamic_friction>
@@ -382,18 +384,6 @@
                 </traverse>
                 <output>gear/gear-pos-norm</output>
             </kinematic>
-            <summer name="fcs/gear-stowed-fraction">
-                <input>-gear/gear-pos-norm</input>
-                <bias>1</bias>
-            </summer>
-            <pure_gain name="fcs/nose-gear-fold-deg">
-                <input>fcs/gear-stowed-fraction</input>
-                <gain>84.164498</gain>
-            </pure_gain>
-            <pure_gain name="fcs/main-gear-fold-deg">
-                <input>fcs/gear-stowed-fraction</input>
-                <gain>107.953417</gain>
-            </pure_gain>
         </channel>
     </flight_control>
 
