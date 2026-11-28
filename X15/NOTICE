@@ -4,8 +4,11 @@ X-15 Plane" by cmoreau, published on Sketchfab under the Creative Commons Attrib
   https://sketchfab.com/3d-models/north-american-x-15-plane-bf491206ba844282949734b48b938c53
   https://creativecommons.org/licenses/by/4.0/
 
-Changes made here: the control surfaces are split off into meshes of their own, and the body has the nose gear well
-cut into it. The well's lining, in x15_gear.glb, is the body's own skin offset inward and comes under the same licence.
+Changes made here: the control surfaces are split off into meshes of their own; the body and the surfaces are brought
+to the X-15's published dimensions (Jenkins, NASA SP-2007-562, appendix C: length, width and depth of the fuselage,
+and the spans, chords and sweeps of the wing, the horizontal tail and the fins), each part reshaped on its own; the
+model's stowed main legs are removed; and the body has the nose gear well cut into it. The well's lining, in
+x15_gear.glb, is the body's own skin offset inward and comes under the same licence.
 
 The rest of x15_gear.glb, the nose gear, its doors, the main legs and skids, is PteroLabs' work, modelled after NASA's
 reports and photographs (NASA does not endorse PteroSim):

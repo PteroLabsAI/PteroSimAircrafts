@@ -73,7 +73,7 @@
             <location unit="IN">
                 <x> 65.4 </x>
                 <y> 0 </y>
-                <z> -59.06 </z>
+                <z> -48.81 </z>
             </location>
             <static_friction> 0.5 </static_friction>
             <dynamic_friction> 0.02 </dynamic_friction>
@@ -86,11 +86,12 @@
             <retractable>1</retractable>
         </contact>
         <contact type="BOGEY" name="Left Skid">
-            <!-- x 15.8 ft aft of the CG (NASA TM X-518 p. 4); y a 9.47 ft tread, TM X-518 fig. 10 measures about 9.4 ft. -->
+            <!-- x 15.8 ft aft of the CG (NASA TM X-518 p. 4); y and z the unloaded skid under its pin, TM X-518 fig. 3(b):
+                 trunnion 18.94 in off the centreline, pin 35.20 in outboard of it, leg 53.56 in, upright seen from the side. -->
             <location unit="IN">
                 <x> 534.6 </x>
-                <y> -56.8 </y>
-                <z> -76.6 </z>
+                <y> -54.1 </y>
+                <z> -69.1 </z>
             </location>
             <static_friction> 0.9 </static_friction>
             <dynamic_friction> 0.3 </dynamic_friction>
@@ -105,8 +106,8 @@
         <contact type="BOGEY" name="Right Skid">
             <location unit="IN">
                 <x> 534.6 </x>
-                <y> 56.8 </y>
-                <z> -76.6 </z>
+                <y> 54.1 </y>
+                <z> -69.1 </z>
             </location>
             <static_friction> 0.9 </static_friction>
             <dynamic_friction> 0.3 </dynamic_friction>
