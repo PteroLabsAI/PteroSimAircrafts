@@ -87,11 +87,12 @@
         </contact>
         <contact type="BOGEY" name="Left Skid">
             <!-- x 15.8 ft aft of the CG (NASA TM X-518 p. 4); y and z the unloaded skid under its pin, TM X-518 fig. 3(b):
-                 trunnion 18.94 in off the centreline, pin 35.20 in outboard of it, leg 53.56 in, upright seen from the side. -->
+                 trunnion 18.94 in off the centreline inside the fuselage, pin 35.20 in outboard of it, leg 53.56 in, upright
+                 seen from the side; the trunnion's height puts the fully compressed skid on TM X-518 fig. 2's ground line. -->
             <location unit="IN">
                 <x> 534.6 </x>
                 <y> -54.1 </y>
-                <z> -69.1 </z>
+                <z> -61.2 </z>
             </location>
             <static_friction> 0.9 </static_friction>
             <dynamic_friction> 0.3 </dynamic_friction>
@@ -107,7 +108,7 @@
             <location unit="IN">
                 <x> 534.6 </x>
                 <y> 54.1 </y>
-                <z> -69.1 </z>
+                <z> -61.2 </z>
             </location>
             <static_friction> 0.9 </static_friction>
             <dynamic_friction> 0.3 </dynamic_friction>
