@@ -68,12 +68,12 @@
 
     <ground_reactions>
         <contact type="BOGEY" name="Nose Gear">
-            <!-- z from the real strut: trunnion to axle 2.1 tyre diameters (NASA TM X-518 fig. 4), skin to axle
-                 1.3 tyre diameters (NASA photo E-7411), 18 in tyre. -->
+            <!-- x 23.3 ft ahead of the CG (NASA TM X-518 p. 4). z from the real strut: trunnion to axle 2.1 tyre
+                 diameters (TM X-518 fig. 4), skin to axle 1.3 tyre diameters (NASA photo E-7411), 18 in tyre. -->
             <location unit="IN">
-                <x> 63 </x>
+                <x> 65.4 </x>
                 <y> 0 </y>
-                <z> -58.6 </z>
+                <z> -59.06 </z>
             </location>
             <static_friction> 0.5 </static_friction>
             <dynamic_friction> 0.02 </dynamic_friction>
@@ -86,8 +86,9 @@
             <retractable>1</retractable>
         </contact>
         <contact type="BOGEY" name="Left Skid">
+            <!-- x 15.8 ft aft of the CG (NASA TM X-518 p. 4); y a 9.47 ft tread, TM X-518 fig. 10 measures about 9.4 ft. -->
             <location unit="IN">
-                <x> 540.6 </x>
+                <x> 534.6 </x>
                 <y> -56.8 </y>
                 <z> -76.6 </z>
             </location>
@@ -103,7 +104,7 @@
         </contact>
         <contact type="BOGEY" name="Right Skid">
             <location unit="IN">
-                <x> 540.6 </x>
+                <x> 534.6 </x>
                 <y> 56.8 </y>
                 <z> -76.6 </z>
             </location>
