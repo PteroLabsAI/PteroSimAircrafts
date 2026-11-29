@@ -9,5 +9,5 @@
   <surface file="meshes/x15_elevon_right.glb" xyz="4.6443 -1.1056 -0.0289" rpy="0 0 90" source="fcs/x15-visual-right-tail-deg" axis="0 -1 0" hinge="-4.6443 1.1056 0.0289" limit="35"/>
   <surface file="meshes/x15_rudder_upper.glb" xyz="4.7923 0 -1.1494" rpy="0 0 90" source="fcs/x15-visual-rudder-deg" axis="0 0 -1" hinge="-4.7923 0 1.1494" limit="30"/>
   <surface file="meshes/x15_rudder_lower.glb" xyz="4.7927 0 1.2061" rpy="0 0 90" source="fcs/x15-visual-rudder-deg" axis="0 0 -1" hinge="-4.7927 0 -1.2061" limit="30"/>
-  <fixture file="meshes/x15_gear.glb" xyz="0 0 0" rpy="0 0 90" animation="GearExtension" source="gear/gear-pos-norm" input="1 0"/>
+  <fixture file="meshes/x15_gear.glb" xyz="0 0 0" rpy="0 0 90" animation="GearExtension" source="fcs/x15-visual-gear-pos" input="1 0"/>
 </visual>
