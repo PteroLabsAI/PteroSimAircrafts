@@ -369,14 +369,11 @@
         </tank>
     </propulsion>
 
-    <autopilot file="X15ap"/>
-
     <flight_control name="X-15">
 
         <channel name="Pitch">
 
             <summer name="Pitch Trim Sum">
-                <input>ap/elevator-cmd</input>
                 <input>fcs/elevator-cmd-norm</input>
                 <input>fcs/pitch-trim-cmd-norm</input>
                 <clipto>
@@ -455,7 +452,6 @@
         <channel name="Roll">
 
             <summer name="Roll Trim Sum">
-                <input>ap/aileron-cmd</input>
                 <input>fcs/aileron-cmd-norm</input>
             </summer>
 
