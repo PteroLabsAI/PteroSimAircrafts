@@ -176,12 +176,16 @@
                  the fuselage axis at rest, 68.0 in flight, E-7469); in series with the leg and structure, 103953 lb/ft
                  (chosen, no evidence: 0.5 in under the 4331-lb static load at 14,500 lb, the most E-7896's 68.3 +- 0.7
                  in allows), which alone carries the load past the stroke. Below the preload the structure carries
-                 38898.7 * c * v of damping, capped at the preload (chosen: twice the forward-Euler bound at 120 Hz).
+                 38898.7 * c * v of damping, capped at the preload (chosen: twice the forward-Euler bound at 120 Hz; it
+                 is what settles a resting skid at 240 Hz).
                  Compressing only: metering pin over the first half stroke (TM X-518 p. 4), 55.6861 * v^2 here, fitted
                  to table II first impacts, capped by the 17,000-lb relief valve (Jenkins SP-2007-562 PDF p. 178),
                  4197.24 lb here, which alone acts past half stroke; it ramps in over 0.618773 ft/s, half the explicit-
-                 damping limit at 120 Hz (chosen); extension free (TM X-518 p. 4). Friction 0.33: TM X-518 p. 13 (mean
-                 skid coefficient; side similar to drag, p. 14); static 0.9 kept from this file. -->
+                 damping limit at 120 Hz (chosen); extension free (TM X-518 p. 4). Its spring is solved with the
+                 friction at its own slope (spring_coeff): the structure's 103953 lb/ft below the preload and past the
+                 stroke, none while the damped structure is held at the preload, the air spring in series with it over
+                 the stroke. Friction 0.33: TM X-518 p. 13 (mean skid
+                 coefficient; side similar to drag, p. 14); static 0.9 kept from this file. -->
             <location unit="IN">
                 <x> 534.6 </x>
                 <y> -44.2 </y>
@@ -190,6 +194,49 @@
             <static_friction> 0.9 </static_friction>
             <dynamic_friction> 0.33 </dynamic_friction>
             <rolling_friction> 0.33 </rolling_friction>
+            <spring_coeff unit="LBS/FT">
+                <function>
+                    <ifthen>
+                        <lt><property> gear/unit[1]/compression-ft </property><value> 0.0445402 </value></lt>
+                        <ifthen>
+                            <gt>
+                                <product>
+                                    <property> gear/unit[1]/compression-ft </property>
+                                    <sum>
+                                        <value> 103953 </value>
+                                        <product><value> 38898.7 </value><property> gear/unit[1]/compression-velocity-fps </property></product>
+                                    </sum>
+                                </product>
+                                <value> 4630.1 </value>
+                            </gt>
+                            <value> 0 </value>
+                            <value> 103953 </value>
+                        </ifthen>
+                        <ifthen>
+                            <lt><property> gear/unit[1]/compression-ft </property><value> 1.34195 </value></lt>
+                            <product>
+                                <value> 51976.6 </value>
+                                <difference>
+                                    <value> 1 </value>
+                                    <quotient>
+                                        <difference><value> 1.8125 </value><property> gear/unit[1]/compression-ft </property></difference>
+                                        <sqrt>
+                                            <sum>
+                                                <pow>
+                                                    <difference><value> 1.8125 </value><property> gear/unit[1]/compression-ft </property></difference>
+                                                    <value> 2 </value>
+                                                </pow>
+                                                <value> 0.322917 </value>
+                                            </sum>
+                                        </sqrt>
+                                    </quotient>
+                                </difference>
+                            </product>
+                            <value> 103953 </value>
+                        </ifthen>
+                    </ifthen>
+                </function>
+            </spring_coeff>
             <strut_force>
                 <function>
                     <product>
@@ -267,6 +314,49 @@
             <static_friction> 0.9 </static_friction>
             <dynamic_friction> 0.33 </dynamic_friction>
             <rolling_friction> 0.33 </rolling_friction>
+            <spring_coeff unit="LBS/FT">
+                <function>
+                    <ifthen>
+                        <lt><property> gear/unit[2]/compression-ft </property><value> 0.0445402 </value></lt>
+                        <ifthen>
+                            <gt>
+                                <product>
+                                    <property> gear/unit[2]/compression-ft </property>
+                                    <sum>
+                                        <value> 103953 </value>
+                                        <product><value> 38898.7 </value><property> gear/unit[2]/compression-velocity-fps </property></product>
+                                    </sum>
+                                </product>
+                                <value> 4630.1 </value>
+                            </gt>
+                            <value> 0 </value>
+                            <value> 103953 </value>
+                        </ifthen>
+                        <ifthen>
+                            <lt><property> gear/unit[2]/compression-ft </property><value> 1.34195 </value></lt>
+                            <product>
+                                <value> 51976.6 </value>
+                                <difference>
+                                    <value> 1 </value>
+                                    <quotient>
+                                        <difference><value> 1.8125 </value><property> gear/unit[2]/compression-ft </property></difference>
+                                        <sqrt>
+                                            <sum>
+                                                <pow>
+                                                    <difference><value> 1.8125 </value><property> gear/unit[2]/compression-ft </property></difference>
+                                                    <value> 2 </value>
+                                                </pow>
+                                                <value> 0.322917 </value>
+                                            </sum>
+                                        </sqrt>
+                                    </quotient>
+                                </difference>
+                            </product>
+                            <value> 103953 </value>
+                        </ifthen>
+                    </ifthen>
+                </function>
+            </spring_coeff>
             <strut_force>
                 <function>
                     <product>
