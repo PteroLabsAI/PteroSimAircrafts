@@ -1,0 +1,1447 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="http://jsbsim.sourceforge.net/JSBSim.xsl"?>
+<fdm_config name="North American X-15" version="2.0" release="BETA"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="http://jsbsim.sourceforge.net/JSBSim.xsd">
+
+    <fileheader>
+        <author> Jon Berndt </author>
+        <filecreationdate>1998-07-01</filecreationdate>
+        <version> $Revision: 1.59 $ </version>
+        <description> Models the X-15 hypersonic research aircraft </description>
+        <reference refID="NASA-TN-D-6208" author="Anonymous" title="EXPERIENCE WITH THE X-15 ADAPTIVE FLIGHT CONTROL SYSTEM" date="March 1971"/>
+        <reference refID="NASA-TN-D-2532" author="Roxanah B. Yancey" title="Flight Measurements of Stability and Control Derivatives of the X-15 Research Airplane to a Mach Number of 6.02 and an Angle of Attack of 25 degrees" date="1964"/>
+      <note>
+        This model was created using publicly available data, publicly available
+        technical reports, textbooks, and guesses. It contains no proprietary or
+        restricted data. If this model has been validated at all, it would be
+        only to the extent that it seems to "fly right", and that it possibly
+        complies with published, publicly known, performance data (maximum speed,
+        endurance, etc.). Thus, this model is meant for educational and entertainment
+        purposes only.
+
+        This simulation model is not endorsed by the manufacturer. This model is not
+        to be sold.
+      </note>
+    </fileheader>
+
+    <metrics>
+        <wingarea unit="FT2"> 200 </wingarea>
+        <wingspan unit="FT"> 22.36 </wingspan>
+        <chord unit="FT"> 10.27 </chord>
+        <htailarea unit="FT2"> 0 </htailarea>
+        <htailarm unit="FT"> 0 </htailarm>
+        <vtailarea unit="FT2"> 0 </vtailarea>
+        <vtailarm unit="FT"> 0 </vtailarm>
+        <location name="AERORP" unit="IN">
+            <x> 345.4 </x>
+            <y> 0 </y>
+            <z> 0 </z>
+        </location>
+        <location name="EYEPOINT" unit="IN">
+            <x> 115.9 </x>
+            <y> 0 </y>
+            <z> 26 </z>
+        </location>
+        <location name="VRP" unit="IN">
+            <x> 342.82 </x>
+            <y> 0 </y>
+            <z> 0 </z>
+        </location>
+    </metrics>
+
+    <mass_balance negated_crossproduct_inertia="true">
+        <ixx unit="SLUG*FT2"> 3650 </ixx>
+        <!-- NASA TN D-2532 fig. 3 (manufacturer's data) at the empty weight, YLR99: Ix 3,600-3,740 (3650 here), Iy
+             85,800, Iz 87,700 power off, IXZ -630 to -800, -640 from 15,500 lb. IXZ there is (IZ - IX) sin(2 eps) / 2,
+             eps positive with the principal X-axis below the body axis at the nose (PDF p. 6-7), so IXZ = integral(x z
+             dm), z down, and ixz here, its negative (negated_crossproduct_inertia), is +640. -->
+        <iyy unit="SLUG*FT2"> 85800 </iyy>
+        <izz unit="SLUG*FT2"> 87700 </izz>
+        <ixy unit="SLUG*FT2"> 0 </ixy>
+        <ixz unit="SLUG*FT2"> 640 </ixz>
+        <iyz unit="SLUG*FT2"> 0 </iyz>
+<!--        <emptywt unit="LBS"> 15560 </emptywt> -->
+        <emptywt unit="LBS"> 14560 </emptywt>
+      <location name="CG" unit="IN">
+            <x> 345 </x>
+            <y> 0 </y>
+            <z> 0 </z>
+        </location>
+    </mass_balance>
+
+    <ground_reactions>
+        <contact type="BOGEY" name="Nose Gear">
+            <!-- x the axle 56 in aft of the nose tip (NASA E-7896, the airplane at rest seen from the side; E-7469 in
+                 flight 53-55 in), where TM X-518 p. 3's 23.3 ft ahead of this CG would put it 10 in further aft. z the
+                 unloaded tyre under the strut extended: the axle 43.4 in under the fuselage axis in flight (E-7469),
+                 37.1 at rest (E-7896). Strut force, lb, c = compression ft, v = its rate ft/s: an isothermal N2 spring,
+                 184 psi fully extended over the 18-in stroke (TM X-518 p. 5, table I), its gas column 23.38 in fitted
+                 with the orifice to TM X-518 table II (the strut's own stroke, p. 7: at its maximum the gas alone stays
+                 under the peak reaction, which Jenkins SP-2007-562 PDF p. 175's 1,404 psi stowed, a 20.7-in column,
+                 exceeds), in series with the 18 x 4.4 tyres, 1.0 in down at the static load (9-in free, 8-in rolling
+                 radius at 185 psi: TM X-518 p. 5; linear, chosen), 69854.7 lb/ft, until they bottom on their rims 2.1
+                 in down (the 18x4.4 Type VII's 6.90-in flat tyre radius, Goodyear Aviation Data Book 2022), past which
+                 the strut alone gives; past the stroke the tyres' rate carries the load (chosen: the rims' and the
+                 structure's are not published). Preload 4252 lb (184 psi on 23.1 in2) puts the 5821-lb static load at
+                 14,500 lb (TM X-518 table I) on 6.3 in of stroke (E-7469 against E-7896). Orifice 55 * v * max(|v|, 2):
+                 fitted to TM X-518 table II nose vertical reactions; 250 extending (chosen: the least that keeps the
+                 nose wheels down after their first contact in the 17 TM X-518 landings replayed, which p. 5 has
+                 rebounding only while the oil foamed); its linear range below 2 ft/s is chosen; capped at 58072 lb, the
+                 crash load 2.67 * 1.5 * W (JSBSim divides a BOGEY's compression rate by cos(roll), so after a rollover
+                 the square law alone reads 1,032,000 lb). Rolling friction 0.05: TM X-518 appendix (X-2 value); static
+                 0.5 and dynamic 0.02 kept from this file. -->
+            <location unit="IN">
+                <x> 56 </x>
+                <y> 0 </y>
+                <z> -52.40 </z>
+            </location>
+            <static_friction> 0.5 </static_friction>
+            <dynamic_friction> 0.02 </dynamic_friction>
+            <rolling_friction> 0.05 </rolling_friction>
+            <strut_force>
+                <function>
+                    <product>
+                        <value> -1 </value>
+                        <sum>
+                            <ifthen>
+                                <lt><property> gear/unit[0]/compression-ft </property><value> 0.060875 </value></lt>
+                                <product><value> 69854.7 </value><property> gear/unit[0]/compression-ft </property></product>
+                                <ifthen>
+                                    <lt><property> gear/unit[0]/compression-ft </property><value> 1.675 </value></lt>
+                                    <ifthen>
+                                        <lt><property> gear/unit[0]/compression-ft </property><value> 1.44541 </value></lt>
+                                        <product>
+                                            <value> 34927.4 </value>
+                                            <sum>
+                                                <property> gear/unit[0]/compression-ft </property>
+                                                <value> -1.94805 </value>
+                                                <sqrt>
+                                                    <sum>
+                                                        <pow>
+                                                            <difference><value> 1.94805 </value><property> gear/unit[0]/compression-ft </property></difference>
+                                                            <value> 2 </value>
+                                                        </pow>
+                                                        <value> 0.474351 </value>
+                                                    </sum>
+                                                </sqrt>
+                                            </sum>
+                                        </product>
+                                        <quotient>
+                                            <value> 8283.91 </value>
+                                            <difference><value> 2.12305 </value><property> gear/unit[0]/compression-ft </property></difference>
+                                        </quotient>
+                                    </ifthen>
+                                    <sum><value> -98518 </value><product><value> 69854.7 </value><property> gear/unit[0]/compression-ft </property></product></sum>
+                                </ifthen>
+                            </ifthen>
+                            <min>
+                                <product>
+                                    <ifthen>
+                                        <lt>
+                                            <property> gear/unit[0]/compression-velocity-fps </property>
+                                            <value> 0 </value>
+                                        </lt>
+                                        <value> 250 </value>
+                                        <value> 55 </value>
+                                    </ifthen>
+                                    <property> gear/unit[0]/compression-velocity-fps </property>
+                                    <max>
+                                        <abs><property> gear/unit[0]/compression-velocity-fps </property></abs>
+                                        <value> 2 </value>
+                                    </max>
+                                </product>
+                                <value> 58072.5 </value>
+                            </min>
+                        </sum>
+                    </product>
+                </function>
+            </strut_force>
+            <max_steer unit="DEG"> 0.0 </max_steer>
+            <brake_group> NONE </brake_group>
+            <retractable>1</retractable>
+        </contact>
+        <contact type="BOGEY" name="Left Skid">
+            <!-- x 15.8 ft aft of the CG (NASA TM X-518 p. 3); y and z the unloaded skid under its pin, TM X-518 fig.
+                 3(b): trunnion 18.94 in off the centreline inside the fuselage, leg 53.56 in, upright seen from the
+                 side, the fully compressed pin 42.38 in outboard and 14.50 in higher, so unloaded 25.2 in outboard (the
+                 figure's "7.18" between the pins is 17.18: TM X-518 table I's no-load track 7.34 ft); the trunnion's
+                 height puts the fully compressed skid on TM X-518 fig. 2's ground line. NASA E-7896 and E-7469 put the
+                 skid 68 in under the fuselage axis, as this does. Vertical force at the skid, lb, c = skid compression
+                 ft, v = its rate ft/s; strut stroke = skid travel / 4.050 (TM X-518 fig. 3(b): 14.50-in skid rise for
+                 the 3.58-in stroke of table I). The strut, an isothermal air spring with a 5.37-in gas column (fitted
+                 to TM X-518 table II's maximum force against maximum stroke at nose-gear touchdown), preloaded to 18753
+                 lb (4630 lb at the skid), the static skid load at 15,500 lb (Jenkins SP-2007-562 PDF p. 176: the
+                 routine landing weight by 1965), so that it rests extended as NASA E-7896 shows (the skid 68.3 in under
+                 the fuselage axis at rest, 68.0 in flight, E-7469); in series with the leg and structure, 103953 lb/ft
+                 (chosen, no evidence: 0.5 in under the 4331-lb static load at 14,500 lb, the most E-7896's 68.3 +- 0.7
+                 in allows), which alone carries the load past the stroke. Below the preload the structure carries
+                 38898.7 * c * v of damping, capped at the preload (chosen: twice the forward-Euler bound at 120 Hz; it
+                 is what settles a resting skid at 240 Hz).
+                 Compressing only: metering pin over the first half stroke (TM X-518 p. 4), 55.6861 * v^2 here, fitted
+                 to table II first impacts, capped by the 17,000-lb relief valve (Jenkins SP-2007-562 PDF p. 178),
+                 4197.24 lb here, which alone acts past half stroke; it ramps in over 0.618773 ft/s, half the explicit-
+                 damping limit at 120 Hz (chosen); extension free (TM X-518 p. 4). Its spring is solved with the
+                 friction at its own slope (spring_coeff): the structure's 103953 lb/ft below the preload and past the
+                 stroke, none while the damped structure is held at the preload, the air spring in series with it over
+                 the stroke. Friction 0.33: TM X-518 p. 13 (mean skid
+                 coefficient; side similar to drag, p. 14); static 0.9 kept from this file. -->
+            <location unit="IN">
+                <x> 534.6 </x>
+                <y> -44.2 </y>
+                <z> -68.1 </z>
+            </location>
+            <static_friction> 0.9 </static_friction>
+            <dynamic_friction> 0.33 </dynamic_friction>
+            <rolling_friction> 0.33 </rolling_friction>
+            <spring_coeff unit="LBS/FT">
+                <function>
+                    <ifthen>
+                        <lt><property> gear/unit[1]/compression-ft </property><value> 0.0445402 </value></lt>
+                        <ifthen>
+                            <gt>
+                                <product>
+                                    <property> gear/unit[1]/compression-ft </property>
+                                    <sum>
+                                        <value> 103953 </value>
+                                        <product><value> 38898.7 </value><property> gear/unit[1]/compression-velocity-fps </property></product>
+                                    </sum>
+                                </product>
+                                <value> 4630.1 </value>
+                            </gt>
+                            <value> 0 </value>
+                            <value> 103953 </value>
+                        </ifthen>
+                        <ifthen>
+                            <lt><property> gear/unit[1]/compression-ft </property><value> 1.34195 </value></lt>
+                            <product>
+                                <value> 51976.6 </value>
+                                <difference>
+                                    <value> 1 </value>
+                                    <quotient>
+                                        <difference><value> 1.8125 </value><property> gear/unit[1]/compression-ft </property></difference>
+                                        <sqrt>
+                                            <sum>
+                                                <pow>
+                                                    <difference><value> 1.8125 </value><property> gear/unit[1]/compression-ft </property></difference>
+                                                    <value> 2 </value>
+                                                </pow>
+                                                <value> 0.322917 </value>
+                                            </sum>
+                                        </sqrt>
+                                    </quotient>
+                                </difference>
+                            </product>
+                            <value> 103953 </value>
+                        </ifthen>
+                    </ifthen>
+                </function>
+            </spring_coeff>
+            <strut_force>
+                <function>
+                    <product>
+                        <value> -1 </value>
+                        <ifthen>
+                            <lt><property> gear/unit[1]/compression-ft </property><value> 0.0445402 </value></lt>
+                            <min>
+                                <product>
+                                    <property> gear/unit[1]/compression-ft </property>
+                                    <sum>
+                                        <value> 103953 </value>
+                                        <product><value> 38898.7 </value><property> gear/unit[1]/compression-velocity-fps </property></product>
+                                    </sum>
+                                </product>
+                                <value> 4630.1 </value>
+                            </min>
+                            <sum>
+                                <ifthen>
+                                    <lt><property> gear/unit[1]/compression-ft </property><value> 1.34195 </value></lt>
+                                    <product>
+                                        <value> 51976.6 </value>
+                                        <sum>
+                                            <property> gear/unit[1]/compression-ft </property>
+                                            <value> -1.8125 </value>
+                                            <sqrt>
+                                                <sum>
+                                                    <pow>
+                                                        <difference><value> 1.8125 </value><property> gear/unit[1]/compression-ft </property></difference>
+                                                        <value> 2 </value>
+                                                    </pow>
+                                                    <value> 0.322917 </value>
+                                                </sum>
+                                            </sqrt>
+                                        </sum>
+                                    </product>
+                                    <sum><value> -125610 </value><product><value> 103953 </value><property> gear/unit[1]/compression-ft </property></product></sum>
+                                </ifthen>
+                                <ifthen>
+                                    <gt><property> gear/unit[1]/compression-velocity-fps </property><value> 0 </value></gt>
+                                    <min>
+                                        <product>
+                                            <value> 4197.24 </value>
+                                            <min>
+                                                <quotient><property> gear/unit[1]/compression-velocity-fps </property><value> 0.618773 </value></quotient>
+                                                <value> 1 </value>
+                                            </min>
+                                        </product>
+                                        <ifthen>
+                                            <lt><property> gear/unit[1]/compression-ft </property><value> 0.670977 </value></lt>
+                                            <product>
+                                                <value> 55.6861 </value>
+                                                <property> gear/unit[1]/compression-velocity-fps </property>
+                                                <property> gear/unit[1]/compression-velocity-fps </property>
+                                            </product>
+                                            <value> 4197.24 </value>
+                                        </ifthen>
+                                    </min>
+                                    <value> 0 </value>
+                                </ifthen>
+                            </sum>
+                        </ifthen>
+                    </product>
+                </function>
+            </strut_force>
+            <max_steer unit="DEG"> 0.0 </max_steer>
+            <brake_group> NONE </brake_group>
+            <retractable>1</retractable>
+        </contact>
+        <contact type="BOGEY" name="Right Skid">
+            <location unit="IN">
+                <x> 534.6 </x>
+                <y> 44.2 </y>
+                <z> -68.1 </z>
+            </location>
+            <static_friction> 0.9 </static_friction>
+            <dynamic_friction> 0.33 </dynamic_friction>
+            <rolling_friction> 0.33 </rolling_friction>
+            <spring_coeff unit="LBS/FT">
+                <function>
+                    <ifthen>
+                        <lt><property> gear/unit[2]/compression-ft </property><value> 0.0445402 </value></lt>
+                        <ifthen>
+                            <gt>
+                                <product>
+                                    <property> gear/unit[2]/compression-ft </property>
+                                    <sum>
+                                        <value> 103953 </value>
+                                        <product><value> 38898.7 </value><property> gear/unit[2]/compression-velocity-fps </property></product>
+                                    </sum>
+                                </product>
+                                <value> 4630.1 </value>
+                            </gt>
+                            <value> 0 </value>
+                            <value> 103953 </value>
+                        </ifthen>
+                        <ifthen>
+                            <lt><property> gear/unit[2]/compression-ft </property><value> 1.34195 </value></lt>
+                            <product>
+                                <value> 51976.6 </value>
+                                <difference>
+                                    <value> 1 </value>
+                                    <quotient>
+                                        <difference><value> 1.8125 </value><property> gear/unit[2]/compression-ft </property></difference>
+                                        <sqrt>
+                                            <sum>
+                                                <pow>
+                                                    <difference><value> 1.8125 </value><property> gear/unit[2]/compression-ft </property></difference>
+                                                    <value> 2 </value>
+                                                </pow>
+                                                <value> 0.322917 </value>
+                                            </sum>
+                                        </sqrt>
+                                    </quotient>
+                                </difference>
+                            </product>
+                            <value> 103953 </value>
+                        </ifthen>
+                    </ifthen>
+                </function>
+            </spring_coeff>
+            <strut_force>
+                <function>
+                    <product>
+                        <value> -1 </value>
+                        <ifthen>
+                            <lt><property> gear/unit[2]/compression-ft </property><value> 0.0445402 </value></lt>
+                            <min>
+                                <product>
+                                    <property> gear/unit[2]/compression-ft </property>
+                                    <sum>
+                                        <value> 103953 </value>
+                                        <product><value> 38898.7 </value><property> gear/unit[2]/compression-velocity-fps </property></product>
+                                    </sum>
+                                </product>
+                                <value> 4630.1 </value>
+                            </min>
+                            <sum>
+                                <ifthen>
+                                    <lt><property> gear/unit[2]/compression-ft </property><value> 1.34195 </value></lt>
+                                    <product>
+                                        <value> 51976.6 </value>
+                                        <sum>
+                                            <property> gear/unit[2]/compression-ft </property>
+                                            <value> -1.8125 </value>
+                                            <sqrt>
+                                                <sum>
+                                                    <pow>
+                                                        <difference><value> 1.8125 </value><property> gear/unit[2]/compression-ft </property></difference>
+                                                        <value> 2 </value>
+                                                    </pow>
+                                                    <value> 0.322917 </value>
+                                                </sum>
+                                            </sqrt>
+                                        </sum>
+                                    </product>
+                                    <sum><value> -125610 </value><product><value> 103953 </value><property> gear/unit[2]/compression-ft </property></product></sum>
+                                </ifthen>
+                                <ifthen>
+                                    <gt><property> gear/unit[2]/compression-velocity-fps </property><value> 0 </value></gt>
+                                    <min>
+                                        <product>
+                                            <value> 4197.24 </value>
+                                            <min>
+                                                <quotient><property> gear/unit[2]/compression-velocity-fps </property><value> 0.618773 </value></quotient>
+                                                <value> 1 </value>
+                                            </min>
+                                        </product>
+                                        <ifthen>
+                                            <lt><property> gear/unit[2]/compression-ft </property><value> 0.670977 </value></lt>
+                                            <product>
+                                                <value> 55.6861 </value>
+                                                <property> gear/unit[2]/compression-velocity-fps </property>
+                                                <property> gear/unit[2]/compression-velocity-fps </property>
+                                            </product>
+                                            <value> 4197.24 </value>
+                                        </ifthen>
+                                    </min>
+                                    <value> 0 </value>
+                                </ifthen>
+                            </sum>
+                        </ifthen>
+                    </product>
+                </function>
+            </strut_force>
+            <max_steer unit="DEG"> 0.0 </max_steer>
+            <brake_group> NONE </brake_group>
+            <retractable>1</retractable>
+        </contact>
+    </ground_reactions>
+    <propulsion>
+        <engine file="XLR99">
+            <feed>0</feed>
+            <feed>1</feed>
+            <thruster file="xlr99_nozzle">
+                <location unit="IN">
+                    <x> 600 </x>
+                    <y> 0 </y>
+                    <z> 0 </z>
+                </location>
+                <orient unit="DEG">
+                    <roll> 0.0 </roll>
+                    <pitch> 0.0 </pitch>
+                    <yaw> 0.0 </yaw>
+                </orient>
+            </thruster>
+        </engine>
+        <tank type="OXIDIZER">    <!-- Tank number 0 for Main engine -->
+            <location unit="IN">
+                <x> 282.3 </x>
+                <y> 0 </y>
+                <z> 0 </z>
+            </location>
+            <capacity unit="LBS"> 9470 </capacity>
+            <contents unit="LBS"> 0 </contents>
+        </tank>
+        <tank type="FUEL">    <!-- Tank number 1 for Main engine -->
+            <location unit="IN">
+                <x> 408.3 </x>
+                <y> 0 </y>
+                <z> 0 </z>
+            </location>
+            <capacity unit="LBS"> 8236 </capacity>
+            <contents unit="LBS"> 6 </contents>
+        </tank>
+        <tank type="OXIDIZER">    <!-- Tank number 2 for RCS -->
+            <location unit="IN">
+                <x> 140 </x>
+                <y> 0 </y>
+                <z> 0 </z>
+            </location>
+            <capacity unit="LBS"> 12 </capacity>
+            <contents unit="LBS"> 0 </contents>
+        </tank>
+    </propulsion>
+
+    <flight_control name="X-15">
+
+        <channel name="Pitch">
+
+            <summer name="Pitch Trim Sum">
+                <input>fcs/elevator-cmd-norm</input>
+                <input>fcs/pitch-trim-cmd-norm</input>
+                <clipto>
+                    <min>-1</min>
+                    <max>1</max>
+                </clipto>
+            </summer>
+
+            <!-- The sticks move the tail through a linkage (NASA TN D-1057, section "Airplane"), one stick
+                 position to one tail position; the reports give no gearing, so it is linear, full aft stick at the
+                 trailing-edge-up stop (chosen; the stock map had 0.63 rad per unit near centre). -->
+            <pure_gain name="Pitch Stick Gearing">
+                <input>fcs/pitch-trim-sum</input>
+                <gain>0.61</gain>
+            </pure_gain>
+
+            <pure_gain name="Pitch SAS Feedback">
+                <input>velocities/q-rad_sec</input>
+                <gain>0.75</gain>
+            </pure_gain>
+
+            <summer name="Elevator Positioning">
+                <input>fcs/pitch-stick-gearing</input>
+                <input>fcs/pitch-sas-feedback</input>
+                <!-- Trailing edge 35 deg up, 15 down: NASA TN D-2532 table I, "longitudinal, up 15, down 35", of the
+                     leading edge. -->
+                <clipto>
+                    <min>-0.61</min>
+                    <max>0.26</max>
+                </clipto>
+            </summer>
+
+            <lag_filter name="Elevator Filter">
+                <input>fcs/elevator-positioning</input>
+                <c1>600</c1>
+                <output>fcs/elevator-pos-rad</output>
+            </lag_filter>
+
+        </channel>
+
+        <channel name="Roll">
+
+            <summer name="Roll Trim Sum">
+                <input>fcs/aileron-cmd-norm</input>
+            </summer>
+
+            <aerosurface_scale name="Roll Command Scale">
+                <input>fcs/roll-trim-sum</input>
+                <range>
+                    <min>-20</min>
+                    <max>20</max>
+                </range>
+            </aerosurface_scale>
+
+            <pure_gain name="Roll Gain 1">
+                <input>fcs/roll-command-scale</input>
+                <gain>0.42</gain>
+            </pure_gain>
+
+            <pure_gain name="Roll Gain 2">
+                <input>fcs/roll-gain-1</input>
+                <gain>0.027</gain>
+            </pure_gain>
+
+            <pure_gain name="Yaw-Roll Crossover Gain">
+                <input>velocities/r-rad_sec</input>
+                <gain>-0.9</gain>
+            </pure_gain>
+
+            <summer name="Yaw Coupled Aileron Feedback Sum">
+                <input>velocities/p-rad_sec</input>
+                <input>fcs/yaw-roll-crossover-gain</input>
+            </summer>
+
+            <pure_gain name="Roll SAS Gain">
+                <input>fcs/yaw-coupled-aileron-feedback-sum</input>
+                <gain>-0.5</gain>
+            </pure_gain>
+
+            <summer name="Aileron Positioning">
+                <input>fcs/roll-gain-2</input>
+                <input>fcs/roll-sas-gain</input>
+                <clipto>
+                    <min>-0.35</min>
+                    <max>0.35</max>
+                </clipto>
+                <output>fcs/left-aileron-pos-rad</output>
+            </summer>
+
+        </channel>
+
+        <channel name="Yaw">
+
+            <aerosurface_scale name="Yaw Command Scale">
+                <input>fcs/rudder-cmd-norm</input>
+                <range>
+                    <min>-250</min>
+                    <max>250</max>
+                </range>
+            </aerosurface_scale>
+
+            <pure_gain name="Yaw Gain 1">
+                <input>fcs/yaw-command-scale</input>
+                <gain>0.082</gain>
+            </pure_gain>
+
+            <pure_gain name="Yaw Gain 2">
+                <input>fcs/yaw-gain-1</input>
+                <gain>0.04</gain>
+            </pure_gain>
+
+            <pure_gain name="Yaw SAS Gain">
+                <input>velocities/r-rad_sec</input>
+                <gain>0.3</gain>
+            </pure_gain>
+
+            <summer name="Rudder Positioning">
+                <input>fcs/yaw-gain-2</input>
+                <input>fcs/yaw-sas-gain</input>
+                <clipto>
+                    <min>-0.52</min>
+                    <max>0.52</max>
+                </clipto>
+                <output>fcs/rudder-pos-rad</output>
+            </summer>
+
+        </channel>
+
+        <!-- The all-moving tail combines pitch and roll for the rendered surfaces. fcs/left-aileron-pos-rad is delta_a,
+             the left surface's deflection minus the right's (NASA TN D-1057 and D-2532 symbols), so each surface turns
+             by half of it. Aerodynamics still use the separate positions. -->
+        <channel name="Visual tail positions">
+            <pure_gain name="fcs/x15-visual-half-aileron-rad">
+                <input>fcs/left-aileron-pos-rad</input>
+                <gain>0.5</gain>
+            </pure_gain>
+            <summer name="fcs/x15-visual-left-tail-rad">
+                <input>fcs/elevator-pos-rad</input>
+                <input>fcs/x15-visual-half-aileron-rad</input>
+                <clipto><min>-0.61</min><max>0.26</max></clipto>
+            </summer>
+            <summer name="fcs/x15-visual-right-tail-rad">
+                <input>fcs/elevator-pos-rad</input>
+                <input>-fcs/x15-visual-half-aileron-rad</input>
+                <clipto><min>-0.61</min><max>0.26</max></clipto>
+            </summer>
+            <pure_gain name="fcs/x15-left-tail-target-deg">
+                <input>fcs/x15-visual-left-tail-rad</input>
+                <gain>57.29577951308232</gain>
+            </pure_gain>
+            <pure_gain name="fcs/x15-right-tail-target-deg">
+                <input>fcs/x15-visual-right-tail-rad</input>
+                <gain>57.29577951308232</gain>
+            </pure_gain>
+            <!-- NASA-TM-X-514 reports a 25 deg/s horizontal surface limit. -->
+            <actuator name="fcs/x15-visual-left-tail-deg">
+                <input>fcs/x15-left-tail-target-deg</input>
+                <rate_limit>25</rate_limit>
+            </actuator>
+            <actuator name="fcs/x15-visual-right-tail-deg">
+                <input>fcs/x15-right-tail-target-deg</input>
+                <rate_limit>25</rate_limit>
+            </actuator>
+            <pure_gain name="fcs/x15-rudder-target-deg">
+                <input>fcs/rudder-pos-rad</input>
+                <gain>57.29577951308232</gain>
+            </pure_gain>
+            <actuator name="fcs/x15-visual-rudder-deg">
+                <input>fcs/x15-rudder-target-deg</input>
+                <rate_limit>45</rate_limit>
+            </actuator>
+        </channel>
+        <!-- Plain trailing-edge flaps, down to 32 deg (NASA TN D-3343 table I: 40 originally, 32 at present) at 4 deg/s
+             (NASA TN D-1057 figs. 10-18: 3.7-4.5 deg/s on six flights), so 8 s for the full travel. -->
+        <channel name="Flaps">
+            <kinematic name="Flaps Control">
+                <input>fcs/flap-cmd-norm</input>
+                <traverse>
+                    <setting>
+                        <position>0</position>
+                        <time>0</time>
+                    </setting>
+                    <setting>
+                        <position>32</position>
+                        <time>8</time>
+                    </setting>
+                </traverse>
+                <output>fcs/flap-pos-deg</output>
+            </kinematic>
+            <aerosurface_scale name="Flap Position Normalizer">
+                <input>fcs/flap-pos-deg</input>
+                <domain>
+                    <min>0</min>
+                    <max>32</max>
+                </domain>
+                <range>
+                    <min>0</min>
+                    <max>1</max>
+                </range>
+                <output>fcs/flap-pos-norm</output>
+            </aerosurface_scale>
+        </channel>
+
+        <channel name="Landing Gear">
+            <kinematic name="Landing gear travel">
+                <input>gear/gear-cmd-norm</input>
+                <traverse>
+                    <setting><position>0</position><time>0</time></setting>
+                    <setting><position>1</position><time>2</time></setting>
+                </traverse>
+                <output>gear/gear-pos-norm</output>
+            </kinematic>
+            <!-- x15_gear.glb's GearExtension plays the drawn nose strut's travel, its 18 in stroke (1.5 ft, NASA TM
+                 X-518 p. 5), over gear-pos-norm 1 to 0.875, the legs and the door still, so the clip stands at the
+                 lesser of gear-pos-norm and the strut's stroke: a gear raised on the ground folds on from the stroke it
+                 had, which JSBSim stops updating below gear-pos-norm 0.99 (FGLGear). The nose contact's compression c
+                 is the strut's stroke s and its tyres' deflection in series: the strut, an isothermal spring of gas
+                 column L = 1.94805 ft preloaded to F0 = 4252 lb, carries what the tyres, k = 69854.7 lb/ft, carry, F0 L
+                 / (L - s) = k (c - s), so s = (c + L - sqrt((L - c)^2 + 4 F0 L / k)) / 2, nought below the preload,
+                 until the tyres bottom on their rims D = 0.175 ft down, past which s = c - D; L, F0, k and D are the
+                 Nose Gear contact's. -->
+            <fcs_function name="fcs/x15-visual-gear-pos">
+                <function>
+                    <min>
+                        <property>gear/gear-pos-norm</property>
+                        <difference>
+                            <value>1</value>
+                            <product>
+                                <value>0.125</value>
+                                <min>
+                                    <quotient>
+                                        <max>
+                                            <value>0</value>
+                                            <product>
+                                                <value>0.5</value>
+                                                <difference>
+                                                    <sum>
+                                                        <property>gear/unit[0]/compression-ft</property>
+                                                        <value>1.94805</value>
+                                                    </sum>
+                                                    <sqrt>
+                                                        <sum>
+                                                            <pow>
+                                                                <difference>
+                                                                    <value>1.94805</value>
+                                                                    <property>gear/unit[0]/compression-ft</property>
+                                                                </difference>
+                                                                <value>2</value>
+                                                            </pow>
+                                                            <value>0.474351</value>
+                                                        </sum>
+                                                    </sqrt>
+                                                </difference>
+                                            </product>
+                                            <difference>
+                                                <property>gear/unit[0]/compression-ft</property>
+                                                <value>0.175</value>
+                                            </difference>
+                                        </max>
+                                        <value>1.5</value>
+                                    </quotient>
+                                    <value>1</value>
+                                </min>
+                            </product>
+                        </difference>
+                    </min>
+                </function>
+            </fcs_function>
+        </channel>
+    </flight_control>
+
+    <aerodynamics>
+
+        <function name="aero/function/Cm_dh">
+            <description>Pitch_moment_per_radian_of_horizontal_tail</description>
+            <!-- Cm_dh per rad = flight per deg x 57.3, NASA TN D-2532 fig. 18 (PDF p. 42), alpha -2.7 to 8 deg, faired
+                 bins (+-0.002/deg): 1.14 -0.0267, 1.32 -0.0193, 1.56 -0.0175, 1.94 -0.0122, 2.39 -0.0095, 2.93 -0.0077,
+                 3.43 -0.0060, 4.23 -0.0058, 5.71 -0.0042, 6.06 -0.0041. M 0, 0.8, 1.0: the model's, which the flight
+                 -0.0272 at M 0.82 and -0.0267 at 1.14 match within the scatter; M 9: the model's. At alpha 8-24 deg the
+                 figure has more: -0.0166 at M 1.68, -0.0126 at 1.93, -0.0088 at 4.7-5.4, not modelled (an
+                 alpha-dependent Cm_dh would also change the measured Cm_alpha through dh). -->
+            <table>
+                <independentVar>velocities/mach</independentVar>
+                <tableData>
+                    0.0000	-1.5000
+                    0.8000	-1.6000
+                    1.0000	-1.7500
+                    1.1400	-1.5298
+                    1.3200	-1.1058
+                    1.5600	-1.0027
+                    1.9400	-0.6990
+                    2.3900	-0.5443
+                    2.9300	-0.4412
+                    3.4300	-0.3438
+                    4.2300	-0.3323
+                    5.7100	-0.2406
+                    6.0600	-0.2349
+                    9.0000	-0.2000
+                </tableData>
+            </table>
+        </function>
+
+        <axis name="DRAG">
+            <function name="aero/coefficient/CDmin">
+                <description>Drag_minimum</description>
+                <product>
+                    <property>aero/qbar-psf</property>
+                    <property>metrics/Sw-sqft</property>
+                      <table>
+                          <independentVar>velocities/mach</independentVar>
+                          <tableData>
+                              0.0000	0.0610
+                              0.1000	0.0610
+                              0.5000	0.0610
+                              0.7000	0.0620
+                              0.8000	0.0650
+                              0.9000	0.0680
+                              0.9900	0.0900
+                              1.0000	0.0900
+                              1.0100	0.0900
+                              1.1000	0.1300
+                              1.2000	0.1200
+                              1.3000	0.1100
+                              1.4000	0.1000
+                              1.5000	0.0930
+                              2.0000	0.0800
+                              3.0000	0.0620
+                              4.0000	0.0480
+                              5.0000	0.0400
+                              6.0000	0.0380
+                              7.0000	0.0370
+                              8.0000	0.0370
+                              9.0000	0.0370
+                          </tableData>
+                      </table>
+                </product>
+            </function>
+            <function name="aero/coefficient/CDi">
+                <description>Drag_induced</description>
+                <product>
+                    <property>aero/qbar-psf</property>
+                    <property>metrics/Sw-sqft</property>
+                    <property>aero/cl-squared</property>
+                      <table>
+                          <independentVar>velocities/mach</independentVar>
+                          <tableData>
+                              0.0000	0.2000
+                              0.5000	0.2000
+                              1.0000	0.2300
+                              1.5000	0.4000
+                              2.0000	0.5000
+                              3.0000	0.8000
+                              4.0000	0.9300
+                              5.0000	1.0500
+                              6.0000	1.1500
+                              9.0000	1.3300
+                          </tableData>
+                      </table>
+                </product>
+            </function>
+            <function name="aero/coefficient/CDgear">
+                <description>Drag_due_to_gear</description>
+                <!-- NASA TN D-1057 fig. 4(f) against 4(d), 30-deg flaps with and without the gear, at the same CL:
+                     0.037-0.044 over CL 0.31-0.57. Fig. 4(f)'s drag axis is unlabelled and runs 0.04 above 4(e)'s:
+                     its own L/D panel gives CD = CL / (L/D) within 0.004 of the drag panel read so. -->
+                <product>
+                    <property>aero/qbar-psf</property>
+                    <property>metrics/Sw-sqft</property>
+                    <property>gear/gear-pos-norm</property>
+                    <value>0.040</value>
+                </product>
+            </function>
+        </axis>
+
+        <axis name="SIDE">
+            <function name="aero/coefficient/CYb">
+                <description>Side_force_due_to_beta</description>
+                <product>
+                    <property>aero/qbar-psf</property>
+                    <property>metrics/Sw-sqft</property>
+                    <property>aero/beta-rad</property>
+                    <!-- Per rad = flight per deg x 57.3, NASA TN D-2532, lower rudder on fig. 21(a) (PDF p. 45),
+                         CY_beta, alpha panels 0-9, 9-15, 15-25 deg (+-0.002); M 1.67 and 1.71 power on, faired bins per
+                         deg: alpha 4: 1.24 -0.03150, 1.84 -0.02650, 2.25 -0.02180, 3.03 -0.01820, 3.71 -0.01950, 4.25
+                         -0.01840, 5.59 -0.01610; alpha 12: 1.11 -0.02900, 1.67 -0.03100, 1.94 -0.02530, 3.97 -0.02150;
+                         alpha 20: 1.71 -0.03100, 3.82 -0.02850, 4.42 -0.02480, 5.35 -0.02460. Columns are at the alpha
+                         of the figure's wind-tunnel curves; below the Mach range a panel covers its value is the next
+                         lower panel's, above it the panel's last; from M 0 to the first flight Mach the model's value
+                         (-1.4). -->
+                    <table>
+                        <independentVar lookup="row">velocities/mach</independentVar>
+                        <independentVar lookup="column">aero/alpha-deg</independentVar>
+                        <tableData>
+                              4.0000	12.0000	20.0000
+                            0.0000	-1.4000	-1.4000	-1.4000
+                            1.1100	-1.7624	-1.6616	-1.6616
+                            1.2400	-1.8048	-1.6882	-1.6882
+                            1.6700	-1.5995	-1.7762	-1.7762
+                            1.7100	-1.5804	-1.7278	-1.7762
+                            1.8400	-1.5183	-1.5705	-1.7673
+                            1.9400	-1.4527	-1.4496	-1.7606
+                            2.2500	-1.2490	-1.4163	-1.7395
+                            3.0300	-1.0428	-1.3327	-1.6866
+                            3.7100	-1.1173	-1.2597	-1.6404
+                            3.8200	-1.1044	-1.2479	-1.6329
+                            3.9700	-1.0869	-1.2319	-1.5799
+                            4.2500	-1.0542	-1.2319	-1.4810
+                            4.4200	-1.0375	-1.2319	-1.4209
+                            5.3500	-0.9461	-1.2319	-1.4095
+                            5.5900	-0.9225	-1.2319	-1.4095
+                        </tableData>
+                    </table>
+                </product>
+            </function>
+            <function name="aero/coefficient/CYda">
+                <description>Side_force_due_to_aileron</description>
+                <product>
+                    <property>aero/qbar-psf</property>
+                    <property>metrics/Sw-sqft</property>
+                    <property>fcs/left-aileron-pos-rad</property>
+                    <value>-0.0500</value>
+                </product>
+            </function>
+            <function name="aero/coefficient/CYdr">
+                <description>Side_force_due_to_rudder</description>
+                <product>
+                    <property>aero/qbar-psf</property>
+                    <property>metrics/Sw-sqft</property>
+                    <property>fcs/rudder-pos-rad</property>
+                    <value>0.4500</value>
+                </product>
+            </function>
+        </axis>
+
+        <axis name="LIFT">
+            <function name="aero/coefficient/CLflap">
+                <description>Lift_due_to_flaps</description>
+                <!-- NASA TN D-1057 fig. 4(c)-(f), manufacturer's estimate: the flaps-down lift lines run parallel to
+                     the clean one, 0.16 above it at 30 deg (flight: 0.16 at 3.5-5 deg alpha, fig. 4(f) against (b)) and
+                     0.17 at 40 deg; p. 17: 30 deg lands at the angle of attack of 40. Linear from 0 to 30 deg: chosen,
+                     the reports give no intermediate setting. No gear lift: the 30-deg lines with and without the gear,
+                     (d) and (f), cross alpha 0 at the same CL. No flap drag beyond that of the flap lift, which CDi
+                     carries through aero/cl-squared: at 30 deg the peak L/D is unchanged (p. 9 and fig. 5), and fig.
+                     4(d) against (b) at CL 0.44 has +0.002. -->
+                <product>
+                    <property>aero/qbar-psf</property>
+                    <property>metrics/Sw-sqft</property>
+                    <table>
+                        <independentVar>fcs/flap-pos-deg</independentVar>
+                        <tableData>
+                             0.0  0.00
+                            30.0  0.16
+                            40.0  0.17
+                        </tableData>
+                    </table>
+                </product>
+            </function>
+            <function name="aero/coefficient/CLalpha">
+                <description>Lift_due_to_alpha</description>
+                <product>
+                    <property>aero/qbar-psf</property>
+                    <property>metrics/Sw-sqft</property>
+                    <property>aero/alpha-rad</property>
+                      <!-- M 0 and 0.6: 4.04, so that the trimmed slope, CL_alpha + Cm_alpha / 2.0 with CLDe = -Cmde /
+                           2.0, is 0.060 per deg, NASA TN D-1057 fig. 4: (a) 0.059 and (b) 0.061 clean at M 0.5-0.7, (e)
+                           0.060 with flaps and gear down at M 0.3 (the manufacturer's estimate is 0.055-0.058; TN
+                           D-3343 fig. 8 has 0.064 at M 0.66). From M 0.88: CL_alpha per rad = CN_alpha x 57.3 - CD0,
+                           CN_alpha per deg from NASA TN D-2532 fig. 14 (PDF p. 38), alpha -2.7 to 8 deg, faired bins
+                           (+-0.004): 0.88 0.0805, 0.96 0.0860, 1.15 0.0795, 1.43 0.0727, 1.64 0.0670, 1.87 0.0615, 2.48
+                           0.0505, 2.94 0.0395, 3.4 0.0346, 4.4 0.0293, 5.32 0.0294; CD0 = TN D-3343 fig. 9 (PDF p. 38)
+                           CD at CL 0, below M 1.1, where fig. 9 starts, the model's CDmin (0.067 at M 0.88, 0.083 at
+                           0.96). M 9: the model's value, no flight data above M 5.45. -->
+                      <table>
+                          <independentVar>velocities/mach</independentVar>
+                          <tableData>
+                              0.0000	4.0400
+                              0.6000	4.0400
+                              0.8800	4.5453
+                              0.9600	4.8451
+                              1.1500	4.4350
+                              1.4300	4.0647
+                              1.6400	3.7481
+                              1.8700	3.4410
+                              2.4800	2.8242
+                              2.9400	2.2015
+                              3.4000	1.9285
+                              4.4000	1.6356
+                              5.3200	1.6465
+                              9.0000	1.0000
+                          </tableData>
+                      </table>
+                </product>
+            </function>
+            <function name="aero/coefficient/CLDe">
+                <description>Lift_due_to_Elevator_Deflection</description>
+                <product>
+                    <property>aero/qbar-psf</property>
+                    <property>metrics/Sw-sqft</property>
+                    <property>fcs/elevator-pos-rad</property>
+                    <!-- CL_dh = -Cm_dh / 2.0: a tail arm of 2.0 MAC, fitted (1.99 +- 0.25) so that CL_alpha + CL_dh
+                         dalpha/ddh matches the trimmed lift-curve slope of NASA TN D-3343 fig. 8 (PDF p. 37) at M
+                         1.2-5.3 within 7 %. Past M 6.06, Cm_dh's last flight point, it runs through the same arm to
+                         Cm_dh's M 9 row, the stock model's, so at M 9 it is 0.1, half the stock CLDe table's 0.2. -->
+                    <quotient>
+                        <property>aero/function/Cm_dh</property>
+                        <value>-2.0</value>
+                    </quotient>
+                </product>
+            </function>
+            <function name="aero/coefficient/CLge">
+                <description>Lift_due_to_ground_effect</description>
+                <!-- Ground effect: the wing's lift, CLalpha and CLflap, grows by 0.052 of itself at the touchdown
+                     height and below, h_b-mac 0.38 (the skids on the ground at the TM X-518 touchdown attitudes:
+                     0.30-0.38), so it goes with the wing's lift and is nought where that is. 0.052 makes the mean lift
+                     this model lacks without it nought against NASA TM X-518 table III's load factor just before
+                     contact, at the recorded weight, speed, angle of attack and tail and D-1057 table III's flaps (13
+                     flights; 1-1-5's 1.4 g, CL 1.17 at 8.5 deg, left out). NASA TN D-1057 p. 17 and fig. 19 put the
+                     touchdowns 1.5 deg (sd 0.75) of angle of attack under the 1-g trim line and ascribe it to ground
+                     effect. Above that height it fades as 1 / (1 + (16 h/b)^2), McCormick's ground-effect factor
+                     (Aerodynamics, Aeronautics and Flight Mechanics, 1979): chosen, the reports give the touchdown
+                     value only. -->
+                <product>
+                    <sum>
+                        <property>aero/coefficient/CLalpha</property>
+                        <property>aero/coefficient/CLflap</property>
+                    </sum>
+                    <value>0.052</value>
+                    <quotient>
+                        <sum>
+                            <value>1</value>
+                            <pow>
+                                <product><value>16</value><value>0.38</value></product>
+                                <value>2</value>
+                            </pow>
+                        </sum>
+                        <sum>
+                            <value>1</value>
+                            <pow>
+                                <product>
+                                    <value>16</value>
+                                    <max>
+                                        <property>aero/h_b-mac-ft</property>
+                                        <value>0.38</value>
+                                    </max>
+                                </product>
+                                <value>2</value>
+                            </pow>
+                        </sum>
+                    </quotient>
+                </product>
+            </function>
+        </axis>
+
+        <axis name="ROLL">
+            <function name="aero/coefficient/Clb">
+                <description>Roll_moment_due_to_beta</description>
+                <product>
+                    <property>aero/qbar-psf</property>
+                    <property>metrics/Sw-sqft</property>
+                    <property>metrics/bw-ft</property>
+                    <property>aero/beta-rad</property>
+                    <!-- Per rad = flight per deg x 57.3, NASA TN D-2532, lower rudder on fig. 20(a) (PDF p. 44),
+                         Cl_beta, alpha panels 0-9, 9-15, 15-25 deg (+-0.0003), faired bins per deg: alpha 4: 0.75
+                         -0.00080, 1.15 -0.00050, 1.5 -0.00060, 1.85 -0.00030, 2.2 0.00000, 2.6 0.00020, 3 0.00040, 3.6
+                         0.00030, 4.2 0.00020, 5.4 -0.00010; alpha 12: 1.11 -0.00130, 1.84 -0.00140, 2.2 -0.00020, 4.4
+                         0.00035; alpha 20: 4.3 0.00030, 5.36 0.00070. Columns are at the alpha of the figure's
+                         wind-tunnel curves; below the Mach range a panel covers its value is the next lower panel's,
+                         above it the panel's last; from M 0 to the first flight Mach the model's value (-0.01). -->
+                    <table>
+                        <independentVar lookup="row">velocities/mach</independentVar>
+                        <independentVar lookup="column">aero/alpha-deg</independentVar>
+                        <tableData>
+                              4.0000	12.0000	20.0000
+                            0.0000	-0.0100	-0.0100	-0.0100
+                            0.7500	-0.0458	-0.0458	-0.0458
+                            1.1100	-0.0304	-0.0745	-0.0745
+                            1.1500	-0.0286	-0.0748	-0.0748
+                            1.5000	-0.0344	-0.0775	-0.0775
+                            1.8400	-0.0177	-0.0802	-0.0802
+                            1.8500	-0.0172	-0.0783	-0.0783
+                            2.2000	0.0000	-0.0115	-0.0115
+                            2.6000	0.0115	-0.0057	-0.0057
+                            3.0000	0.0229	-0.0000	-0.0000
+                            3.6000	0.0172	0.0086	0.0086
+                            4.2000	0.0115	0.0172	0.0172
+                            4.3000	0.0100	0.0186	0.0172
+                            4.4000	0.0086	0.0201	0.0194
+                            5.3600	-0.0052	0.0201	0.0401
+                            5.4000	-0.0057	0.0201	0.0401
+                        </tableData>
+                    </table>
+                </product>
+            </function>
+            <function name="aero/coefficient/Clp">
+                <description>Roll_moment_due_to_roll_rate_(roll_damping)</description>
+                <product>
+                    <property>aero/qbar-psf</property>
+                    <property>metrics/Sw-sqft</property>
+                    <property>metrics/bw-ft</property>
+                    <property>aero/bi2vel</property>
+                    <property>velocities/p-rad_sec</property>
+                    <value>-0.3500</value>
+                </product>
+            </function>
+            <function name="aero/coefficient/Clr">
+                <description>Roll_moment_due_to_yaw_rate</description>
+                <product>
+                    <property>aero/qbar-psf</property>
+                    <property>metrics/Sw-sqft</property>
+                    <property>metrics/bw-ft</property>
+                    <property>aero/bi2vel</property>
+                    <property>velocities/r-rad_sec</property>
+                    <value>0.0400</value>
+                </product>
+            </function>
+            <function name="aero/coefficient/Clda">
+                <description>Roll_moment_due_to_aileron</description>
+                <product>
+                    <property>aero/qbar-psf</property>
+                    <property>metrics/Sw-sqft</property>
+                    <property>metrics/bw-ft</property>
+                    <property>fcs/left-aileron-pos-rad</property>
+                      <!-- Per rad of da total = flight per deg x 57.3, NASA TN D-2532, lower rudder on fig. 25 (PDF p.
+                           49), Cl_da, alpha panels 0-12, 12-24 deg (+-0.0001), faired bins per deg: alpha 8: 0.62
+                           0.00120, 0.8 0.00150, 1 0.00171, 1.25 0.00159, 1.51 0.00139, 1.79 0.00121, 2.06 0.00105, 2.33
+                           0.00084, 2.94 0.00068, 3.47 0.00066, 3.83 0.00055, 4.4 0.00043, 5.2 0.00043; alpha 16: 0.73
+                           0.00132, 1.71 0.00125, 3.4 0.00064, 3.93 0.00059, 4.54 0.00061, 5.26 0.00081. Columns are at
+                           the alpha of the figure's wind-tunnel curves; below the Mach range a panel covers its value
+                           is the next lower panel's, above it the panel's last; from M 0 to the first flight Mach the
+                           model's value (M 0 0.05, 0.4 0.07: the sea-level column of the replaced Mach and altitude
+                           table; no altitude effect in the flight data). -->
+                      <table>
+                          <independentVar lookup="row">velocities/mach</independentVar>
+                          <independentVar lookup="column">aero/alpha-deg</independentVar>
+                          <tableData>
+                                8.0000	16.0000
+                              0.0000	0.0500	0.0500
+                              0.4000	0.0700	0.0700
+                              0.6200	0.0688	0.0688
+                              0.7300	0.0793	0.0756
+                              0.8000	0.0859	0.0753
+                              1.0000	0.0980	0.0745
+                              1.2500	0.0911	0.0735
+                              1.5100	0.0796	0.0724
+                              1.7100	0.0723	0.0716
+                              1.7900	0.0693	0.0700
+                              2.0600	0.0602	0.0644
+                              2.3300	0.0481	0.0588
+                              2.9400	0.0390	0.0462
+                              3.4000	0.0380	0.0367
+                              3.4700	0.0378	0.0363
+                              3.8300	0.0315	0.0343
+                              3.9300	0.0303	0.0338
+                              4.4000	0.0246	0.0347
+                              4.5400	0.0246	0.0350
+                              5.2000	0.0246	0.0455
+                              5.2600	0.0246	0.0464
+                          </tableData>
+                      </table>
+                </product>
+            </function>
+            <function name="aero/coefficient/Cldr">
+                <description>Roll_moment_due_to_rudder</description>
+                <product>
+                    <property>aero/qbar-psf</property>
+                    <property>metrics/Sw-sqft</property>
+                    <property>metrics/bw-ft</property>
+                    <property>fcs/rudder-pos-rad</property>
+                    <!-- Per rad = flight per deg x 57.3, NASA TN D-2532, lower rudder on fig. 24(a) (PDF p. 48), Cl_dv,
+                         alpha panels 0-7, 7-13, 13-24 deg (+-0.0002); M 1.70 power on, faired bins per deg: alpha 4:
+                         0.8 0.00012, 1.24 0.00040, 1.75 0.00045, 2.2 0.00020, 2.85 0.00000, 3.5 0.00000, 4.3 0.00000,
+                         5.2 0.00000; alpha 10: 1.14 0.00028, 1.5 0.00050, 2.28 0.00000, 3.25 -0.00007, 3.85 -0.00010,
+                         4.45 -0.00035; alpha 16: 1.7 0.00040, 3.85 -0.00071, 4.42 -0.00054, 5 -0.00060. Columns are at
+                         the alpha of the figure's wind-tunnel curves; below the Mach range a panel covers its value is
+                         the next lower panel's, above it the panel's last; from M 0 to the first flight Mach the
+                         model's value (0.012). -->
+                    <table>
+                        <independentVar lookup="row">velocities/mach</independentVar>
+                        <independentVar lookup="column">aero/alpha-deg</independentVar>
+                        <tableData>
+                              4.0000	10.0000	16.0000
+                            0.0000	0.0120	0.0120	0.0120
+                            0.8000	0.0069	0.0069	0.0069
+                            1.1400	0.0193	0.0160	0.0160
+                            1.2400	0.0229	0.0195	0.0195
+                            1.5000	0.0244	0.0286	0.0286
+                            1.7000	0.0255	0.0213	0.0229
+                            1.7500	0.0258	0.0195	0.0214
+                            2.2000	0.0115	0.0029	0.0081
+                            2.2800	0.0100	0.0000	0.0058
+                            2.8500	0.0000	-0.0024	-0.0111
+                            3.2500	0.0000	-0.0040	-0.0229
+                            3.5000	0.0000	-0.0047	-0.0303
+                            3.8500	0.0000	-0.0057	-0.0407
+                            4.3000	0.0000	-0.0165	-0.0330
+                            4.4200	0.0000	-0.0193	-0.0309
+                            4.4500	0.0000	-0.0201	-0.0311
+                            5.0000	0.0000	-0.0201	-0.0344
+                        </tableData>
+                    </table>
+                </product>
+            </function>
+        </axis>
+
+        <axis name="PITCH">
+            <function name="aero/coefficient/Cmalpha">
+                <description>Pitch_moment_due_to_alpha</description>
+                <product>
+                    <property>aero/qbar-psf</property>
+                    <property>metrics/Sw-sqft</property>
+                    <property>metrics/cbarw-ft</property>
+                    <property>aero/alpha-rad</property>
+                    <!-- Cm_alpha per rad about 20 % MAC = flight per deg x 57.3, NASA TN D-2532 fig. 15 (PDF p. 39),
+                         alpha -2.7 to 6 deg, faired bins (+-0.0025/deg): 0.78 -0.0142, 0.87 -0.0230, 1.17 -0.0288, 1.4
+                         -0.0265, 1.62 -0.0293, 1.88 -0.0265, 2.15 -0.0262, 2.47 -0.0191, 2.88 -0.0163, 3.42 -0.0119,
+                         4.27 -0.0082, 5.25 -0.0064. M 0 and 0.6: the model's -1.2, no flight data below M 0.78. At
+                         alpha 12-15 deg the figure has -0.038 at M 1.4 and -0.0067 at M 4, not modelled. -->
+                    <table>
+                        <independentVar>velocities/mach</independentVar>
+                        <tableData>
+                            0.0000	-1.2000
+                            0.6000	-1.2000
+                            0.7800	-0.8136
+                            0.8700	-1.3178
+                            1.1700	-1.6501
+                            1.4000	-1.5183
+                            1.6200	-1.6788
+                            1.8800	-1.5183
+                            2.1500	-1.5011
+                            2.4700	-1.0943
+                            2.8800	-0.9339
+                            3.4200	-0.6818
+                            4.2700	-0.4698
+                            5.2500	-0.3667
+                        </tableData>
+                    </table>
+                </product>
+            </function>
+            <function name="aero/coefficient/Cmq">
+                <description>Pitch_moment_due_to_pitch_rate</description>
+                <product>
+                    <property>aero/qbar-psf</property>
+                    <property>metrics/Sw-sqft</property>
+                    <property>metrics/cbarw-ft</property>
+                    <property>aero/ci2vel</property>
+                    <property>velocities/q-rad_sec</property>
+                    <!-- Cm_q + Cm_alphadot per rad (Cmadot stays 0), NASA TN D-2532 fig. 17 (PDF p. 41), means of
+                         the points near each Mach (+-2): 0.855 -14.2, 0.938 -17.4, 1.034 -20.1, 1.15 -14.5, 1.34
+                         -11.3, 1.54 -6.9. M 0 and 0.6: the model's -6.2, no flight data below M 0.85; from M 1.7 the
+                         model's -6.2, which the 14 points from M 1.72 to 4.34 scatter around (-2.2 to -9.5). -->
+                    <table>
+                        <independentVar>velocities/mach</independentVar>
+                        <tableData>
+                            0.0000	-6.2000
+                            0.6000	-6.2000
+                            0.8550	-14.2000
+                            0.9380	-17.4000
+                            1.0340	-20.1000
+                            1.1500	-14.5000
+                            1.3400	-11.3000
+                            1.5400	-6.9000
+                            1.7000	-6.2000
+                        </tableData>
+                    </table>
+                </product>
+            </function>
+            <function name="aero/coefficient/Cmadot">
+                <description>Pitch_moment_due_to_alpha_rate</description>
+                <product>
+                    <property>aero/qbar-psf</property>
+                    <property>metrics/Sw-sqft</property>
+                    <property>metrics/cbarw-ft</property>
+                    <property>aero/ci2vel</property>
+                    <property>aero/alphadot-rad_sec</property>
+                    <value>0.0000</value>
+                </product>
+            </function>
+            <function name="aero/coefficient/CmM">
+                <description>Pitch_moment_due_to_Mach</description>
+                <product>
+                    <property>aero/qbar-psf</property>
+                    <property>metrics/Sw-sqft</property>
+                    <property>metrics/cbarw-ft</property>
+                    <property>velocities/mach</property>
+                      <!-- Rows up to M 0.9 as found (no flight data there); the 0.9 row is the found table's value
+                           there. Pitching moment at alpha 0 = table x Mach. M 1: zero, the replaced 40000 and 60000
+                           ft offsets (to -0.3) put trimmed zero lift at alpha 1.6-2.3 deg through the tail (CLDe),
+                           flight has 0-1 deg at M 1.1-3 (TN D-3343 fig. 12 with fig. 8). M 5: -0.0040 = Cm0 -0.0199
+                           / 5, Cm0 = -Cm_dh x dh, dh = 4.0 deg trailing edge up at alpha 0 in flight, TM X-713 fig.
+                           5 (PDF p. 16); same at every altitude. M 9: the model's 0. -->
+                      <table>
+                          <independentVar lookup="row">velocities/mach</independentVar>
+                          <independentVar lookup="column">position/h-sl-ft</independentVar>
+                          <tableData>
+                                0.0000	40000.0000	60000.0000	80000.0000
+                              0.0000	0.0000	0.0000	0.0000	0.0000
+                              0.6000	0.0000	-0.0100	-0.0100	0.0000
+                              0.8000	0.0000	-0.1300	-0.1300	0.0000
+                              0.9000	0.0000	-0.1200	-0.1550	0.0000
+                              1.0000	0.0000	0.0000	0.0000	0.0000
+                              5.0000	-0.0040	-0.0040	-0.0040	-0.0040
+                              9.0000	0.0000	0.0000	0.0000	0.0000
+                          </tableData>
+                      </table>
+                </product>
+            </function>
+            <function name="aero/coefficient/Cmde">
+                <description>Pitch_moment_due_to_elevator_deflection</description>
+                <product>
+                    <property>aero/qbar-psf</property>
+                    <property>metrics/Sw-sqft</property>
+                    <property>metrics/cbarw-ft</property>
+                    <property>fcs/elevator-pos-rad</property>
+                    <property>aero/function/Cm_dh</property>
+                </product>
+            </function>
+        </axis>
+
+        <axis name="YAW">
+            <function name="aero/coefficient/Cnb">
+                <description>Yaw_moment_due_to_beta</description>
+                <product>
+                    <property>aero/qbar-psf</property>
+                    <property>metrics/Sw-sqft</property>
+                    <property>metrics/bw-ft</property>
+                    <property>aero/beta-rad</property>
+                    <!-- Per rad = flight per deg x 57.3, NASA TN D-2532, lower rudder on fig. 19(a) (PDF p. 43),
+                         Cn_beta, alpha panels 0-9, 9-15, 15-25 deg (+-0.0005), faired bins per deg: alpha 4: 0.7
+                         0.00810, 1.08 0.00970, 1.3 0.01100, 1.57 0.01010, 1.85 0.00780, 2.32 0.00530, 2.85 0.00470,
+                         3.48 0.00430, 4.11 0.00380, 5.4 0.00320; alpha 12: 1.09 0.00820, 1.86 0.00640, 2.19 0.00550,
+                         3.95 0.00420, 4.5 0.00320; alpha 20: 1.73 0.00480, 4.16 0.00620, 5.1 0.00630. Columns are at
+                         the alpha of the figure's wind-tunnel curves; below the Mach range a panel covers its value is
+                         the next lower panel's, above it the panel's last; from M 0 to the first flight Mach the
+                         model's value (0.5). -->
+                    <table>
+                        <independentVar lookup="row">velocities/mach</independentVar>
+                        <independentVar lookup="column">aero/alpha-deg</independentVar>
+                        <tableData>
+                              4.0000	12.0000	20.0000
+                            0.0000	0.5000	0.5000	0.5000
+                            0.7000	0.4641	0.4641	0.4641
+                            1.0800	0.5558	0.5558	0.5558
+                            1.0900	0.5592	0.4698	0.4698
+                            1.3000	0.6303	0.4417	0.4417
+                            1.5700	0.5787	0.4055	0.4055
+                            1.7300	0.5034	0.3841	0.2750
+                            1.8500	0.4469	0.3680	0.2790
+                            1.8600	0.4439	0.3667	0.2793
+                            2.1900	0.3433	0.3151	0.2902
+                            2.3200	0.3037	0.3096	0.2945
+                            2.8500	0.2693	0.2872	0.3120
+                            3.4800	0.2464	0.2605	0.3328
+                            3.9500	0.2250	0.2406	0.3483
+                            4.1100	0.2177	0.2240	0.3536
+                            4.1600	0.2164	0.2188	0.3552
+                            4.5000	0.2073	0.1833	0.3573
+                            5.1000	0.1913	0.1833	0.3610
+                            5.4000	0.1833	0.1833	0.3610
+                        </tableData>
+                    </table>
+                </product>
+            </function>
+            <function name="aero/coefficient/Cnp">
+                <description>Yaw_moment_due_to_roll_rate</description>
+                <product>
+                    <property>aero/qbar-psf</property>
+                    <property>metrics/Sw-sqft</property>
+                    <property>metrics/bw-ft</property>
+                    <property>aero/bi2vel</property>
+                    <property>velocities/p-rad_sec</property>
+                    <value>0.0000</value>
+                </product>
+            </function>
+            <function name="aero/coefficient/Cnr">
+                <description>Yaw_moment_due_to_yaw_rate</description>
+                <product>
+                    <property>aero/qbar-psf</property>
+                    <property>metrics/Sw-sqft</property>
+                    <property>metrics/bw-ft</property>
+                    <property>aero/bi2vel</property>
+                    <property>velocities/r-rad_sec</property>
+                    <!-- Cn_r - Cn_betadot per rad, NASA TN D-2532, lower rudder on fig. 22 (PDF p. 46), damper off,
+                         means of the points near each Mach (+-0.3): 0.83 -1.52, 1.16 -1.98, 1.35 -1.72, 1.88 -1.64.
+                         M 0: the model's -1.5; from M 2.9 the model's -1.5 (damper off -1.13 to -1.32 at M
+                         2.76-3.09, damper on about -1.6 above M 3). -->
+                    <table>
+                        <independentVar>velocities/mach</independentVar>
+                        <tableData>
+                            0.0000	-1.5000
+                            0.8300	-1.5200
+                            1.1600	-1.9800
+                            1.3500	-1.7200
+                            1.8800	-1.6400
+                            2.9000	-1.5000
+                        </tableData>
+                    </table>
+                </product>
+            </function>
+            <function name="aero/coefficient/Cnda">
+                <description>Yaw_moment_due_to_aileron</description>
+                <product>
+                    <property>aero/qbar-psf</property>
+                    <property>metrics/Sw-sqft</property>
+                    <property>metrics/bw-ft</property>
+                    <property>fcs/left-aileron-pos-rad</property>
+                    <!-- Per rad = flight per deg x 57.3, NASA TN D-2532, lower rudder on fig. 25 (PDF p. 49), Cn_da (da
+                         total), alpha panels 0-12, 12-24 deg (+-0.0001), faired bins per deg: alpha 8: 0.8 0.00121,
+                         1.38 0.00122, 1.77 0.00092, 2.29 0.00085, 3 0.00062, 3.48 0.00051, 4.2 0.00046, 5.4 0.00048;
+                         alpha 16: 0.72 0.00097, 1.71 0.00126, 4.06 0.00106, 4.64 0.00113, 5.26 0.00124. Columns are at
+                         the alpha of the figure's wind-tunnel curves; below the Mach range a panel covers its value is
+                         the next lower panel's, above it the panel's last; from M 0 to the first flight Mach the
+                         model's value (0.04). -->
+                    <table>
+                        <independentVar lookup="row">velocities/mach</independentVar>
+                        <independentVar lookup="column">aero/alpha-deg</independentVar>
+                        <tableData>
+                              8.0000	16.0000
+                            0.0000	0.0400	0.0400
+                            0.7200	0.0664	0.0556
+                            0.8000	0.0693	0.0569
+                            1.3800	0.0699	0.0667
+                            1.7100	0.0554	0.0722
+                            1.7700	0.0527	0.0719
+                            2.2900	0.0487	0.0694
+                            3.0000	0.0355	0.0659
+                            3.4800	0.0292	0.0636
+                            4.0600	0.0269	0.0607
+                            4.2000	0.0264	0.0617
+                            4.6400	0.0268	0.0647
+                            5.2600	0.0274	0.0710
+                            5.4000	0.0275	0.0710
+                        </tableData>
+                    </table>
+                </product>
+            </function>
+            <function name="aero/coefficient/Cndr">
+                <description>Yaw_moment_due_to_rudder</description>
+                <product>
+                    <property>aero/qbar-psf</property>
+                    <property>metrics/Sw-sqft</property>
+                    <property>metrics/bw-ft</property>
+                    <property>fcs/rudder-pos-rad</property>
+                    <!-- Per rad = flight per deg x 57.3, NASA TN D-2532, lower rudder on fig. 23(a) (PDF p. 47),
+                         Cn_dv, no alpha effect in the figure, faired bins per deg (+-0.0005): 0.65 -0.0050, 0.8
+                         -0.0054, 1.03 -0.0057, 1.21 -0.0064, 1.53 -0.0055, 1.85 -0.0050, 2.22 -0.0045, 2.78 -0.0042,
+                         3.39 -0.0035, 4.32 -0.0032, 5.3 -0.0026. M 0: the model's -0.3. -->
+                    <table>
+                        <independentVar>velocities/mach</independentVar>
+                        <tableData>
+                            0.0000	-0.3000
+                            0.6500	-0.2865
+                            0.8000	-0.3094
+                            1.0300	-0.3266
+                            1.2100	-0.3667
+                            1.5300	-0.3151
+                            1.8500	-0.2865
+                            2.2200	-0.2578
+                            2.7800	-0.2406
+                            3.3900	-0.2005
+                            4.3200	-0.1833
+                            5.3000	-0.1490
+                        </tableData>
+                    </table>
+                </product>
+            </function>
+        </axis>
+    </aerodynamics>
+</fdm_config>
