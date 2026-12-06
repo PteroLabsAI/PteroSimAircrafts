@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<!-- X-15-1 Type B wingtip roll RCS nozzle (NASA TN D-2864 Table I p. 20:
+     exit area 1.227 sq in = 0.008521 ft^2, area ratio 12.260). -->
+<nozzle name="X-15 RCS Type B Nozzle">
+  <area unit="FT2"> 0.008521 </area>
+</nozzle>

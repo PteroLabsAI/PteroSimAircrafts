@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<!-- X-15-1 Type B wingtip roll attitude control rocket, 90% H2O2 monopropellant
+     (NASA TN D-2864, Jarvis & Lock 1965, Table I p. 20: nominal rated flow 0.270 lb/s,
+     minimum Isp 156 s at h = 200,000 ft, thrust 43 +- 3 lbf, Pc = 265 psia; proportional
+     metering valve). -->
+<rocket_engine name="X-15 RCS Type B">
+  <isp>                        156.0  </isp>
+  <maxthrottle>                 1.00  </maxthrottle>
+  <minthrottle>                 0.01  </minthrottle>
+  <slfuelflowmax unit="LBS/SEC"> 0.270 </slfuelflowmax>
+</rocket_engine>

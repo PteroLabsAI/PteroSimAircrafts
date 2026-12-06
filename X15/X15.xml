@@ -8,20 +8,20 @@
         <author> Jon Berndt </author>
         <filecreationdate>1998-07-01</filecreationdate>
         <version> $Revision: 1.59 $ </version>
-        <description> Models the X-15 hypersonic research aircraft </description>
-        <reference refID="NASA-TN-D-6208" author="Anonymous" title="EXPERIENCE WITH THE X-15 ADAPTIVE FLIGHT CONTROL SYSTEM" date="March 1971"/>
+        <description> Models the North American X-15-1 (56-6670) hypersonic research aircraft configured for B-52 air-drop </description>
+        <reference refID="NASA-TN-D-1057" author="Gene J. Matranga" title="Analysis of X-15 Landing Approach and Flare Characteristics Determined from the First 30 Flights" date="July 1961"/>
+        <reference refID="NASA-TN-D-1402" author="Robert A. Tremant" title="Operational Experiences and Characteristics of the X-15 Flight Control System" date="December 1962"/>
         <reference refID="NASA-TN-D-2532" author="Roxanah B. Yancey" title="Flight Measurements of Stability and Control Derivatives of the X-15 Research Airplane to a Mach Number of 6.02 and an Angle of Attack of 25 degrees" date="1964"/>
+        <reference refID="NASA-TN-D-2864" author="Calvin R. Jarvis and Wilton P. Lock" title="Operational Experience with the X-15 Reaction Control and Reaction Augmentation Systems" date="June 1965"/>
+        <reference refID="NASA-TN-D-3343" author="Edward J. Hopkins, Edwin J. Saltzman, and Donald R. Bellman" title="Flight-Measured Lift and Drag Characteristics of the X-15 Airplane" date="March 1966"/>
+        <reference refID="NASA-TM-X-518" author="James M. McKay and Betty J. Scott" title="Landing-Gear Behavior During Touchdown and Runout for 17 Landings of the X-15 Research Airplane" date="March 1961"/>
+        <reference refID="NASA-SP-2007-562" author="Dennis R. Jenkins" title="X-15: Extending the Frontiers of Flight" date="2007"/>
+        <reference refID="NTRS-19710070145" author="Donald R. Bellman and Norman E. DeMar" title="XLR99 Engine Operating Experience" date="1961"/>
+        <reference refID="TO-1X-15-1" author="USAF / NASA" title="Utility Flight Manual X-15 Research Airplane" date="1962"/>
       <note>
-        This model was created using publicly available data, publicly available
-        technical reports, textbooks, and guesses. It contains no proprietary or
-        restricted data. If this model has been validated at all, it would be
-        only to the extent that it seems to "fly right", and that it possibly
-        complies with published, publicly known, performance data (maximum speed,
-        endurance, etc.). Thus, this model is meant for educational and entertainment
-        purposes only.
-
-        This simulation model is not endorsed by the manufacturer. This model is not
-        to be sold.
+        This model was created using publicly available NASA technical reports and flight manuals.
+        It models X-15-1 (56-6670) with the XLR99-RM-1 engine, dual H2O2 ballistic RCS plus System 1 RAS,
+        10-step discrete SAS with YAR, speedbrakes, and jettisonable lower ventral rudder.
       </note>
     </fileheader>
 
@@ -427,12 +427,18 @@
         </contact>
     </ground_reactions>
     <propulsion>
+        <!-- Engine 0: Reaction Motors XLR99-RM-1 at the fuselage base x = 589.6 in (NASA TM X-1705 table II).
+             Feeds from triple-compartment LOX (tanks 0-2) and NH3 (tanks 3-5), draining outer to inner. -->
         <engine file="XLR99">
             <feed>0</feed>
             <feed>1</feed>
+            <feed>2</feed>
+            <feed>3</feed>
+            <feed>4</feed>
+            <feed>5</feed>
             <thruster file="xlr99_nozzle">
                 <location unit="IN">
-                    <x> 600 </x>
+                    <x> 589.6 </x>
                     <y> 0 </y>
                     <z> 0 </z>
                 </location>
@@ -443,211 +449,1122 @@
                 </orient>
             </thruster>
         </engine>
-        <tank type="OXIDIZER">    <!-- Tank number 0 for Main engine -->
+
+        <!-- Dual independent H2O2 RCS (NASA TN D-2864 table I, fig. 4 and fig. 12): System 1 (engines 1-6, tank 7)
+             and System 2 (engines 7-12, tank 8). Nose Type A pitch/yaw thrusters sit at mean x = 29.0 in (316 in
+             ahead of the 345 in burnout CG, fig. 12; System 1 at 27.5 in, System 2 at 30.5 in, +-10 in off axis on
+             the nose cone). Wingtip Type B roll thrusters sit at x = 345.0 in, |y| = 110.0 in (fig. 12): System 1
+             pushes up on left/right wingtips, System 2 pushes down on the opposite wingtip, giving a pure roll couple
+             with both systems on and full +-roll authority on either system alone. -->
+
+        <!-- Engine 1: RCS System 1 Pitch Up (nose bottom, pushes +up -> +My) -->
+        <engine file="x15_rcs_type_a">
+            <feed>7</feed>
+            <thruster file="x15_rcs_type_a_nozzle">
+                <location unit="IN">
+                    <x> 27.5 </x>
+                    <y> 0 </y>
+                    <z> -10.0 </z>
+                </location>
+                <orient unit="DEG">
+                    <roll> 0.0 </roll>
+                    <pitch> 90.0 </pitch>
+                    <yaw> 0.0 </yaw>
+                </orient>
+            </thruster>
+        </engine>
+
+        <!-- Engine 2: RCS System 1 Pitch Down (nose top, pushes +down -> -My) -->
+        <engine file="x15_rcs_type_a">
+            <feed>7</feed>
+            <thruster file="x15_rcs_type_a_nozzle">
+                <location unit="IN">
+                    <x> 27.5 </x>
+                    <y> 0 </y>
+                    <z> 10.0 </z>
+                </location>
+                <orient unit="DEG">
+                    <roll> 0.0 </roll>
+                    <pitch> -90.0 </pitch>
+                    <yaw> 0.0 </yaw>
+                </orient>
+            </thruster>
+        </engine>
+
+        <!-- Engine 3: RCS System 1 Yaw Right (nose left, pushes +right -> +Mz) -->
+        <engine file="x15_rcs_type_a">
+            <feed>7</feed>
+            <thruster file="x15_rcs_type_a_nozzle">
+                <location unit="IN">
+                    <x> 27.5 </x>
+                    <y> -10.0 </y>
+                    <z> 0 </z>
+                </location>
+                <orient unit="DEG">
+                    <roll> 0.0 </roll>
+                    <pitch> 0.0 </pitch>
+                    <yaw> 90.0 </yaw>
+                </orient>
+            </thruster>
+        </engine>
+
+        <!-- Engine 4: RCS System 1 Yaw Left (nose right, pushes +left -> -Mz) -->
+        <engine file="x15_rcs_type_a">
+            <feed>7</feed>
+            <thruster file="x15_rcs_type_a_nozzle">
+                <location unit="IN">
+                    <x> 27.5 </x>
+                    <y> 10.0 </y>
+                    <z> 0 </z>
+                </location>
+                <orient unit="DEG">
+                    <roll> 0.0 </roll>
+                    <pitch> 0.0 </pitch>
+                    <yaw> -90.0 </yaw>
+                </orient>
+            </thruster>
+        </engine>
+
+        <!-- Engine 5: RCS System 1 Roll Right (left wingtip bottom, pushes +up -> +Mx) -->
+        <engine file="x15_rcs_type_b">
+            <feed>7</feed>
+            <thruster file="x15_rcs_type_b_nozzle">
+                <location unit="IN">
+                    <x> 345.0 </x>
+                    <y> -110.0 </y>
+                    <z> 0 </z>
+                </location>
+                <orient unit="DEG">
+                    <roll> 0.0 </roll>
+                    <pitch> 90.0 </pitch>
+                    <yaw> 0.0 </yaw>
+                </orient>
+            </thruster>
+        </engine>
+
+        <!-- Engine 6: RCS System 1 Roll Left (right wingtip bottom, pushes +up -> -Mx) -->
+        <engine file="x15_rcs_type_b">
+            <feed>7</feed>
+            <thruster file="x15_rcs_type_b_nozzle">
+                <location unit="IN">
+                    <x> 345.0 </x>
+                    <y> 110.0 </y>
+                    <z> 0 </z>
+                </location>
+                <orient unit="DEG">
+                    <roll> 0.0 </roll>
+                    <pitch> 90.0 </pitch>
+                    <yaw> 0.0 </yaw>
+                </orient>
+            </thruster>
+        </engine>
+
+        <!-- Engine 7: RCS System 2 Pitch Up (nose bottom, pushes +up -> +My) -->
+        <engine file="x15_rcs_type_a">
+            <feed>8</feed>
+            <thruster file="x15_rcs_type_a_nozzle">
+                <location unit="IN">
+                    <x> 30.5 </x>
+                    <y> 0 </y>
+                    <z> -10.0 </z>
+                </location>
+                <orient unit="DEG">
+                    <roll> 0.0 </roll>
+                    <pitch> 90.0 </pitch>
+                    <yaw> 0.0 </yaw>
+                </orient>
+            </thruster>
+        </engine>
+
+        <!-- Engine 8: RCS System 2 Pitch Down (nose top, pushes +down -> -My) -->
+        <engine file="x15_rcs_type_a">
+            <feed>8</feed>
+            <thruster file="x15_rcs_type_a_nozzle">
+                <location unit="IN">
+                    <x> 30.5 </x>
+                    <y> 0 </y>
+                    <z> 10.0 </z>
+                </location>
+                <orient unit="DEG">
+                    <roll> 0.0 </roll>
+                    <pitch> -90.0 </pitch>
+                    <yaw> 0.0 </yaw>
+                </orient>
+            </thruster>
+        </engine>
+
+        <!-- Engine 9: RCS System 2 Yaw Right (nose left, pushes +right -> +Mz) -->
+        <engine file="x15_rcs_type_a">
+            <feed>8</feed>
+            <thruster file="x15_rcs_type_a_nozzle">
+                <location unit="IN">
+                    <x> 30.5 </x>
+                    <y> -10.0 </y>
+                    <z> 0 </z>
+                </location>
+                <orient unit="DEG">
+                    <roll> 0.0 </roll>
+                    <pitch> 0.0 </pitch>
+                    <yaw> 90.0 </yaw>
+                </orient>
+            </thruster>
+        </engine>
+
+        <!-- Engine 10: RCS System 2 Yaw Left (nose right, pushes +left -> -Mz) -->
+        <engine file="x15_rcs_type_a">
+            <feed>8</feed>
+            <thruster file="x15_rcs_type_a_nozzle">
+                <location unit="IN">
+                    <x> 30.5 </x>
+                    <y> 10.0 </y>
+                    <z> 0 </z>
+                </location>
+                <orient unit="DEG">
+                    <roll> 0.0 </roll>
+                    <pitch> 0.0 </pitch>
+                    <yaw> -90.0 </yaw>
+                </orient>
+            </thruster>
+        </engine>
+
+        <!-- Engine 11: RCS System 2 Roll Right (right wingtip top, pushes +down -> +Mx) -->
+        <engine file="x15_rcs_type_b">
+            <feed>8</feed>
+            <thruster file="x15_rcs_type_b_nozzle">
+                <location unit="IN">
+                    <x> 345.0 </x>
+                    <y> 110.0 </y>
+                    <z> 0 </z>
+                </location>
+                <orient unit="DEG">
+                    <roll> 0.0 </roll>
+                    <pitch> -90.0 </pitch>
+                    <yaw> 0.0 </yaw>
+                </orient>
+            </thruster>
+        </engine>
+
+        <!-- Engine 12: RCS System 2 Roll Left (left wingtip top, pushes +down -> -Mx) -->
+        <engine file="x15_rcs_type_b">
+            <feed>8</feed>
+            <thruster file="x15_rcs_type_b_nozzle">
+                <location unit="IN">
+                    <x> 345.0 </x>
+                    <y> -110.0 </y>
+                    <z> 0 </z>
+                </location>
+                <orient unit="DEG">
+                    <roll> 0.0 </roll>
+                    <pitch> -90.0 </pitch>
+                    <yaw> 0.0 </yaw>
+                </orient>
+            </thruster>
+        </engine>
+
+        <!-- Full B-52 air-drop propellant load (34,003 lb gross, CG = 345.0 in = 19.7% MAC):
+             LOX 10,034 lb (T.O. 1X-15-1) and NH3 8,199 lb (NASA SP-2007-562 p. 566) split into triple compartments
+             draining outer to inner toward the CG (SP-2007-562 p. 200), stations and inertia_factor = 1.70 fitted to
+             NASA TN D-2532 fig. 3 YLR99 Ix/Iy/Iz curves (0.27% RMS) while holding CG within 1.1% MAC across the burn
+             (TN D-2532 table I: 20 +- 1% MAC). Unusable residuals (40 lb LOX, 40 lb NH3, 10 lb turbopump H2O2, 12 lb
+             per RCS bladder): chosen within SP-2007-562 p. 200 residual bounds so burnout/landing weight sits near
+             14,700-15,200 lb. -->
+
+        <!-- Tank 0: LOX forward compartment (priority 1, drains first) -->
+        <tank type="OXIDIZER">
             <location unit="IN">
-                <x> 282.3 </x>
+                <x> 245.6 </x>
                 <y> 0 </y>
                 <z> 0 </z>
             </location>
-            <capacity unit="LBS"> 9470 </capacity>
-            <contents unit="LBS"> 0 </contents>
+            <radius unit="IN"> 25.0 </radius>
+            <inertia_factor> 1.70 </inertia_factor>
+            <density unit="LBS/GAL"> 9.52 </density>
+            <capacity unit="LBS"> 3344.67 </capacity>
+            <contents unit="LBS"> 3344.67 </contents>
+            <priority> 1 </priority>
         </tank>
-        <tank type="FUEL">    <!-- Tank number 1 for Main engine -->
+
+        <!-- Tank 1: LOX middle compartment (priority 2) -->
+        <tank type="OXIDIZER">
             <location unit="IN">
-                <x> 408.3 </x>
+                <x> 276.0 </x>
                 <y> 0 </y>
                 <z> 0 </z>
             </location>
-            <capacity unit="LBS"> 8236 </capacity>
-            <contents unit="LBS"> 6 </contents>
+            <radius unit="IN"> 25.0 </radius>
+            <inertia_factor> 1.70 </inertia_factor>
+            <density unit="LBS/GAL"> 9.52 </density>
+            <capacity unit="LBS"> 3344.67 </capacity>
+            <contents unit="LBS"> 3344.67 </contents>
+            <priority> 2 </priority>
         </tank>
-        <tank type="OXIDIZER">    <!-- Tank number 2 for RCS -->
+
+        <!-- Tank 2: LOX aft/inner compartment (priority 3, 40 lb unusable) -->
+        <tank type="OXIDIZER">
             <location unit="IN">
-                <x> 140 </x>
+                <x> 303.2 </x>
                 <y> 0 </y>
                 <z> 0 </z>
             </location>
-            <capacity unit="LBS"> 12 </capacity>
-            <contents unit="LBS"> 0 </contents>
+            <radius unit="IN"> 25.0 </radius>
+            <inertia_factor> 1.70 </inertia_factor>
+            <density unit="LBS/GAL"> 9.52 </density>
+            <capacity unit="LBS"> 3344.66 </capacity>
+            <contents unit="LBS"> 3344.66 </contents>
+            <unusable-volume unit="GAL"> 4.20 </unusable-volume>
+            <priority> 3 </priority>
+        </tank>
+
+        <!-- Tank 3: Anhydrous NH3 aft compartment (priority 1, drains first) -->
+        <tank type="FUEL">
+            <location unit="IN">
+                <x> 455.9 </x>
+                <y> 0 </y>
+                <z> 0 </z>
+            </location>
+            <radius unit="IN"> 25.0 </radius>
+            <inertia_factor> 1.70 </inertia_factor>
+            <density unit="LBS/GAL"> 5.67 </density>
+            <capacity unit="LBS"> 2733.0 </capacity>
+            <contents unit="LBS"> 2733.0 </contents>
+            <priority> 1 </priority>
+        </tank>
+
+        <!-- Tank 4: Anhydrous NH3 middle compartment (priority 2) -->
+        <tank type="FUEL">
+            <location unit="IN">
+                <x> 417.9 </x>
+                <y> 0 </y>
+                <z> 0 </z>
+            </location>
+            <radius unit="IN"> 25.0 </radius>
+            <inertia_factor> 1.70 </inertia_factor>
+            <density unit="LBS/GAL"> 5.67 </density>
+            <capacity unit="LBS"> 2733.0 </capacity>
+            <contents unit="LBS"> 2733.0 </contents>
+            <priority> 2 </priority>
+        </tank>
+
+        <!-- Tank 5: Anhydrous NH3 forward/inner compartment (priority 3, 40 lb unusable) -->
+        <tank type="FUEL">
+            <location unit="IN">
+                <x> 383.9 </x>
+                <y> 0 </y>
+                <z> 0 </z>
+            </location>
+            <radius unit="IN"> 25.0 </radius>
+            <inertia_factor> 1.70 </inertia_factor>
+            <density unit="LBS/GAL"> 5.67 </density>
+            <capacity unit="LBS"> 2733.0 </capacity>
+            <contents unit="LBS"> 2733.0 </contents>
+            <unusable-volume unit="GAL"> 7.05 </unusable-volume>
+            <priority> 3 </priority>
+        </tank>
+
+        <!-- Tank 6: XLR99 turbopump 90% H2O2 sphere aft of NH3 tank (77.5 gal = 900 lb, NASA SP-2007-562 pp. 182, 200) -->
+        <tank type="FUEL">
+            <location unit="IN">
+                <x> 492.0 </x>
+                <y> 0 </y>
+                <z> 0 </z>
+            </location>
+            <radius unit="IN"> 18.0 </radius>
+            <inertia_factor> 1.0 </inertia_factor>
+            <density unit="LBS/GAL"> 11.60 </density>
+            <capacity unit="LBS"> 900.0 </capacity>
+            <contents unit="LBS"> 900.0 </contents>
+            <unusable-volume unit="GAL"> 0.86 </unusable-volume>
+        </tank>
+
+        <!-- Tank 7: RCS System 1 + APU 1 90% H2O2 bladder forward of LOX tank (155 lb, NASA TN D-2864 p. 6 and fig. 4;
+             station x = 225 in from SP-2007-562 p. 182 cutaway) -->
+        <tank type="FUEL">
+            <location unit="IN">
+                <x> 225.0 </x>
+                <y> -11.0 </y>
+                <z> 0 </z>
+            </location>
+            <radius unit="IN"> 12.0 </radius>
+            <inertia_factor> 1.0 </inertia_factor>
+            <density unit="LBS/GAL"> 11.60 </density>
+            <capacity unit="LBS"> 155.0 </capacity>
+            <contents unit="LBS"> 155.0 </contents>
+            <unusable-volume unit="GAL"> 1.03 </unusable-volume>
+        </tank>
+
+        <!-- Tank 8: RCS System 2 + APU 2 90% H2O2 bladder (155 lb, NASA TN D-2864 p. 6 and fig. 4) -->
+        <tank type="FUEL">
+            <location unit="IN">
+                <x> 225.0 </x>
+                <y> 11.0 </y>
+                <z> 0 </z>
+            </location>
+            <radius unit="IN"> 12.0 </radius>
+            <inertia_factor> 1.0 </inertia_factor>
+            <density unit="LBS/GAL"> 11.60 </density>
+            <capacity unit="LBS"> 155.0 </capacity>
+            <contents unit="LBS"> 155.0 </contents>
+            <unusable-volume unit="GAL"> 1.03 </unusable-volume>
         </tank>
     </propulsion>
 
-    <flight_control name="X-15">
+    <flight_control name="X-15-1">
 
-        <channel name="Pitch">
+        <!-- Cockpit switches and X-15-1 configuration properties -->
+        <property value="1">fcs/ventral-on</property>
+        <!-- 10-step discrete SAS gains, default 8-6-8-5 (NASA TN D-1402 table I and p. 9) -->
+        <property value="1">fcs/sas-pitch-enable</property>
+        <property value="8">fcs/sas-pitch-gain-step</property>
+        <property value="1">fcs/sas-roll-enable</property>
+        <property value="6">fcs/sas-roll-gain-step</property>
+        <property value="1">fcs/sas-yaw-enable</property>
+        <property value="8">fcs/sas-yaw-gain-step</property>
+        <property value="1">fcs/sas-yar-enable</property>
+        <property value="5">fcs/sas-yar-gain-step</property>
+        <!-- Left-hand ballistic RCS stick (-1..+1: +pitch nose up, +roll right wing down, +yaw nose right) -->
+        <property value="0">fcs/rcs-pitch-cmd-norm</property>
+        <property value="0">fcs/rcs-roll-cmd-norm</property>
+        <property value="0">fcs/rcs-yaw-cmd-norm</property>
+        <property value="1">fcs/rcs-sys-a-enable</property>
+        <property value="1">fcs/rcs-sys-b-enable</property>
+        <!-- X-15-1 Rate Augmentation System on System 1 only (NASA TN D-2864 pp. 5, 10) -->
+        <property value="0">fcs/ras-pitch-enable</property>
+        <property value="0">fcs/ras-roll-enable</property>
+        <property value="0">fcs/ras-yaw-enable</property>
+        <property value="0">fcs/ras-override</property>
+        <!-- Dual APUs and emergency propellant jettison (T.O. 1X-15-1 Section III: 120 s full jettison) -->
+        <property value="1">fcs/apu-1-enable</property>
+        <property value="1">fcs/apu-2-enable</property>
+        <property value="0">fcs/propellant-jettison-cmd</property>
 
-            <summer name="Pitch Trim Sum">
-                <input>fcs/elevator-cmd-norm</input>
-                <input>fcs/pitch-trim-cmd-norm</input>
-                <clipto>
-                    <min>-1</min>
-                    <max>1</max>
-                </clipto>
-            </summer>
+        <channel name="Propulsion and Propellant Management">
 
-            <!-- The sticks move the tail through a linkage (NASA TN D-1057, section "Airplane"), one stick
-                 position to one tail position; the reports give no gearing, so it is linear, full aft stick at the
-                 trailing-edge-up stop (chosen; the stock map had 0.63 rad per unit near centre). -->
-            <pure_gain name="Pitch Stick Gearing">
-                <input>fcs/pitch-trim-sum</input>
-                <gain>0.61</gain>
-            </pure_gain>
+            <!-- XLR99 operational range 40-100% thrust (NTRS 19710070145 p. 2); cuts off below 0.40 or when
+                 turbopump H2O2 tank 6 drops to its 10 lb unusable floor. -->
+            <fcs_function name="fcs/x15-xlr99-throttle-target">
+                <function>
+                    <ifthen>
+                        <and>
+                            <ge><property>fcs/throttle-cmd-norm[0]</property><value>0.40</value></ge>
+                            <gt><property>propulsion/tank[6]/contents-lbs</property><value>10.5</value></gt>
+                        </and>
+                        <min><property>fcs/throttle-cmd-norm[0]</property><value>1.0</value></min>
+                        <value>0.0</value>
+                    </ifthen>
+                </function>
+            </fcs_function>
 
-            <pure_gain name="Pitch SAS Feedback">
-                <input>velocities/q-rad_sec</input>
-                <gain>0.75</gain>
-            </pure_gain>
+            <!-- Chamber pressure lags throttle by 0.2-0.6 s (NTRS 19710070145 p. 2); tau = 0.30 s -> lag = 3.3 rad/s.
+                 Using actuator rather than lag_filter lets JSBSim DoTrim bypass the lag cleanly during trim. -->
+            <actuator name="fcs/x15-xlr99-throttle-lag">
+                <input>fcs/x15-xlr99-throttle-target</input>
+                <lag>3.3</lag>
+                <clipto><min>0.0</min><max>1.0</max></clipto>
+                <output>fcs/throttle-pos-norm[0]</output>
+            </actuator>
 
-            <summer name="Elevator Positioning">
-                <input>fcs/pitch-stick-gearing</input>
-                <input>fcs/pitch-sas-feedback</input>
-                <!-- Trailing edge 35 deg up, 15 down: NASA TN D-2532 table I, "longitudinal, up 15, down 35", of the
-                     leading edge. -->
-                <clipto>
-                    <min>-0.61</min>
-                    <max>0.26</max>
-                </clipto>
-            </summer>
+            <!-- Emergency jettison drains LOX (83.62 lb/s = 10,034/120) and NH3 (68.33 lb/s = 8,199/120) outer to
+                 inner toward the CG over 120 s (T.O. 1X-15-1 Section III; SP-2007-562 p. 200). Every tank external
+                 flow is written every step so ResetToInitialConditions leaves no stale drain rate. -->
+            <fcs_function name="fcs/x15-tank0-ext-flow-pps">
+                <function>
+                    <ifthen>
+                        <and>
+                            <gt><property>fcs/propellant-jettison-cmd</property><value>0.5</value></gt>
+                            <gt><property>propulsion/tank[0]/contents-lbs</property><value>0.01</value></gt>
+                        </and>
+                        <value>-83.62</value>
+                        <value>0.0</value>
+                    </ifthen>
+                </function>
+                <output>propulsion/tank[0]/external-flow-rate-pps</output>
+            </fcs_function>
 
-            <lag_filter name="Elevator Filter">
-                <input>fcs/elevator-positioning</input>
-                <c1>600</c1>
-                <output>fcs/elevator-pos-rad</output>
-            </lag_filter>
+            <fcs_function name="fcs/x15-tank1-ext-flow-pps">
+                <function>
+                    <ifthen>
+                        <and>
+                            <gt><property>fcs/propellant-jettison-cmd</property><value>0.5</value></gt>
+                            <le><property>propulsion/tank[0]/contents-lbs</property><value>0.01</value></le>
+                            <gt><property>propulsion/tank[1]/contents-lbs</property><value>0.01</value></gt>
+                        </and>
+                        <value>-83.62</value>
+                        <value>0.0</value>
+                    </ifthen>
+                </function>
+                <output>propulsion/tank[1]/external-flow-rate-pps</output>
+            </fcs_function>
+
+            <fcs_function name="fcs/x15-tank2-ext-flow-pps">
+                <function>
+                    <ifthen>
+                        <and>
+                            <gt><property>fcs/propellant-jettison-cmd</property><value>0.5</value></gt>
+                            <le><property>propulsion/tank[1]/contents-lbs</property><value>0.01</value></le>
+                            <gt><property>propulsion/tank[2]/contents-lbs</property><value>40.0</value></gt>
+                        </and>
+                        <value>-83.62</value>
+                        <value>0.0</value>
+                    </ifthen>
+                </function>
+                <output>propulsion/tank[2]/external-flow-rate-pps</output>
+            </fcs_function>
+
+            <fcs_function name="fcs/x15-tank3-ext-flow-pps">
+                <function>
+                    <ifthen>
+                        <and>
+                            <gt><property>fcs/propellant-jettison-cmd</property><value>0.5</value></gt>
+                            <gt><property>propulsion/tank[3]/contents-lbs</property><value>0.01</value></gt>
+                        </and>
+                        <value>-68.33</value>
+                        <value>0.0</value>
+                    </ifthen>
+                </function>
+                <output>propulsion/tank[3]/external-flow-rate-pps</output>
+            </fcs_function>
+
+            <fcs_function name="fcs/x15-tank4-ext-flow-pps">
+                <function>
+                    <ifthen>
+                        <and>
+                            <gt><property>fcs/propellant-jettison-cmd</property><value>0.5</value></gt>
+                            <le><property>propulsion/tank[3]/contents-lbs</property><value>0.01</value></le>
+                            <gt><property>propulsion/tank[4]/contents-lbs</property><value>0.01</value></gt>
+                        </and>
+                        <value>-68.33</value>
+                        <value>0.0</value>
+                    </ifthen>
+                </function>
+                <output>propulsion/tank[4]/external-flow-rate-pps</output>
+            </fcs_function>
+
+            <fcs_function name="fcs/x15-tank5-ext-flow-pps">
+                <function>
+                    <ifthen>
+                        <and>
+                            <gt><property>fcs/propellant-jettison-cmd</property><value>0.5</value></gt>
+                            <le><property>propulsion/tank[4]/contents-lbs</property><value>0.01</value></le>
+                            <gt><property>propulsion/tank[5]/contents-lbs</property><value>40.0</value></gt>
+                        </and>
+                        <value>-68.33</value>
+                        <value>0.0</value>
+                    </ifthen>
+                </function>
+                <output>propulsion/tank[5]/external-flow-rate-pps</output>
+            </fcs_function>
+
+            <!-- Turbopump H2O2 draw: 10.0 lb/s at full XLR99 flow (840 lb over 84 s burn from 890 lb usable,
+                 NASA SP-2007-562 p. 200), plus 7.50 lb/s (900/120) during emergency jettison. -->
+            <fcs_function name="fcs/x15-tank6-ext-flow-pps">
+                <function>
+                    <ifthen>
+                        <gt><property>propulsion/tank[6]/contents-lbs</property><value>10.0</value></gt>
+                        <sum>
+                            <product>
+                                <value>-10.0</value>
+                                <quotient>
+                                    <property>propulsion/engine[0]/fuel-flow-rate-pps</property>
+                                    <value>95.56</value>
+                                </quotient>
+                            </product>
+                            <ifthen>
+                                <gt><property>fcs/propellant-jettison-cmd</property><value>0.5</value></gt>
+                                <value>-7.50</value>
+                                <value>0.0</value>
+                            </ifthen>
+                        </sum>
+                        <value>0.0</value>
+                    </ifthen>
+                </function>
+                <output>propulsion/tank[6]/external-flow-rate-pps</output>
+            </fcs_function>
+
+            <!-- Dual APU H2O2 draw: 85 lb over 30 min = 0.0472 lb/s per APU (NASA TN D-2864 p. 6; SP-2007-562 p. 369). -->
+            <fcs_function name="fcs/x15-tank7-ext-flow-pps">
+                <function>
+                    <ifthen>
+                        <and>
+                            <gt><property>fcs/apu-1-enable</property><value>0.5</value></gt>
+                            <gt><property>propulsion/tank[7]/contents-lbs</property><value>12.0</value></gt>
+                        </and>
+                        <value>-0.0472</value>
+                        <value>0.0</value>
+                    </ifthen>
+                </function>
+                <output>propulsion/tank[7]/external-flow-rate-pps</output>
+            </fcs_function>
+
+            <fcs_function name="fcs/x15-tank8-ext-flow-pps">
+                <function>
+                    <ifthen>
+                        <and>
+                            <gt><property>fcs/apu-2-enable</property><value>0.5</value></gt>
+                            <gt><property>propulsion/tank[8]/contents-lbs</property><value>12.0</value></gt>
+                        </and>
+                        <value>-0.0472</value>
+                        <value>0.0</value>
+                    </ifthen>
+                </function>
+                <output>propulsion/tank[8]/external-flow-rate-pps</output>
+            </fcs_function>
 
         </channel>
 
-        <channel name="Roll">
+        <channel name="Reaction Control and Rate Augmentation">
 
+            <!-- Left-hand ballistic stick +-15% deadband with proportional metering valves (NASA TN D-2864 p. 7, fig. 10). -->
+            <fcs_function name="fcs/x15-rcs-stick-pitch-up">
+                <function>
+                    <max>
+                        <value>0.0</value>
+                        <min>
+                            <value>1.0</value>
+                            <quotient>
+                                <difference><property>fcs/rcs-pitch-cmd-norm</property><value>0.15</value></difference>
+                                <value>0.85</value>
+                            </quotient>
+                        </min>
+                    </max>
+                </function>
+            </fcs_function>
+
+            <fcs_function name="fcs/x15-rcs-stick-pitch-dn">
+                <function>
+                    <max>
+                        <value>0.0</value>
+                        <min>
+                            <value>1.0</value>
+                            <quotient>
+                                <difference><product><value>-1.0</value><property>fcs/rcs-pitch-cmd-norm</property></product><value>0.15</value></difference>
+                                <value>0.85</value>
+                            </quotient>
+                        </min>
+                    </max>
+                </function>
+            </fcs_function>
+
+            <fcs_function name="fcs/x15-rcs-stick-yaw-rt">
+                <function>
+                    <max>
+                        <value>0.0</value>
+                        <min>
+                            <value>1.0</value>
+                            <quotient>
+                                <difference><property>fcs/rcs-yaw-cmd-norm</property><value>0.15</value></difference>
+                                <value>0.85</value>
+                            </quotient>
+                        </min>
+                    </max>
+                </function>
+            </fcs_function>
+
+            <fcs_function name="fcs/x15-rcs-stick-yaw-lt">
+                <function>
+                    <max>
+                        <value>0.0</value>
+                        <min>
+                            <value>1.0</value>
+                            <quotient>
+                                <difference><product><value>-1.0</value><property>fcs/rcs-yaw-cmd-norm</property></product><value>0.15</value></difference>
+                                <value>0.85</value>
+                            </quotient>
+                        </min>
+                    </max>
+                </function>
+            </fcs_function>
+
+            <fcs_function name="fcs/x15-rcs-stick-roll-rt">
+                <function>
+                    <max>
+                        <value>0.0</value>
+                        <min>
+                            <value>1.0</value>
+                            <quotient>
+                                <difference><property>fcs/rcs-roll-cmd-norm</property><value>0.15</value></difference>
+                                <value>0.85</value>
+                            </quotient>
+                        </min>
+                    </max>
+                </function>
+            </fcs_function>
+
+            <fcs_function name="fcs/x15-rcs-stick-roll-lt">
+                <function>
+                    <max>
+                        <value>0.0</value>
+                        <min>
+                            <value>1.0</value>
+                            <quotient>
+                                <difference><product><value>-1.0</value><property>fcs/rcs-roll-cmd-norm</property></product><value>0.15</value></difference>
+                                <value>0.85</value>
+                            </quotient>
+                        </min>
+                    </max>
+                </function>
+            </fcs_function>
+
+            <!-- X-15-1 RAS auto-disengages above 1.5 g unless overridden (NASA TN D-2864 pp. 5, 10). -->
+            <fcs_function name="fcs/x15-ras-g-permitted">
+                <function>
+                    <ifthen>
+                        <or>
+                            <le><abs><property>accelerations/Nz</property></abs><value>1.5</value></le>
+                            <gt><property>fcs/ras-override</property><value>0.5</value></gt>
+                        </or>
+                        <value>1.0</value>
+                        <value>0.0</value>
+                    </ifthen>
+                </function>
+            </fcs_function>
+
+            <!-- RAS on-off solenoids on System 1 only: +-0.5 deg/s (0.008727 rad/s) pitch/yaw, +-1.0 deg/s (0.017453 rad/s)
+                 roll deadbands (NASA TN D-2864 p. 10). Manual stick suppresses opposing RAS solenoid. -->
+            <fcs_function name="fcs/x15-rcs-sys1-pitch-up">
+                <function>
+                    <ifthen>
+                        <gt><property>fcs/rcs-sys-a-enable</property><value>0.5</value></gt>
+                        <max>
+                            <property>fcs/x15-rcs-stick-pitch-up</property>
+                            <ifthen>
+                                <and>
+                                    <gt><property>fcs/ras-pitch-enable</property><value>0.5</value></gt>
+                                    <gt><property>fcs/x15-ras-g-permitted</property><value>0.5</value></gt>
+                                    <lt><property>velocities/q-rad_sec</property><value>-0.00872665</value></lt>
+                                    <le><property>fcs/x15-rcs-stick-pitch-dn</property><value>0.0</value></le>
+                                </and>
+                                <value>1.0</value>
+                                <value>0.0</value>
+                            </ifthen>
+                        </max>
+                        <value>0.0</value>
+                    </ifthen>
+                </function>
+                <output>fcs/throttle-pos-norm[1]</output>
+            </fcs_function>
+
+            <fcs_function name="fcs/x15-rcs-sys1-pitch-dn">
+                <function>
+                    <ifthen>
+                        <gt><property>fcs/rcs-sys-a-enable</property><value>0.5</value></gt>
+                        <max>
+                            <property>fcs/x15-rcs-stick-pitch-dn</property>
+                            <ifthen>
+                                <and>
+                                    <gt><property>fcs/ras-pitch-enable</property><value>0.5</value></gt>
+                                    <gt><property>fcs/x15-ras-g-permitted</property><value>0.5</value></gt>
+                                    <gt><property>velocities/q-rad_sec</property><value>0.00872665</value></gt>
+                                    <le><property>fcs/x15-rcs-stick-pitch-up</property><value>0.0</value></le>
+                                </and>
+                                <value>1.0</value>
+                                <value>0.0</value>
+                            </ifthen>
+                        </max>
+                        <value>0.0</value>
+                    </ifthen>
+                </function>
+                <output>fcs/throttle-pos-norm[2]</output>
+            </fcs_function>
+
+            <fcs_function name="fcs/x15-rcs-sys1-yaw-rt">
+                <function>
+                    <ifthen>
+                        <gt><property>fcs/rcs-sys-a-enable</property><value>0.5</value></gt>
+                        <max>
+                            <property>fcs/x15-rcs-stick-yaw-rt</property>
+                            <ifthen>
+                                <and>
+                                    <gt><property>fcs/ras-yaw-enable</property><value>0.5</value></gt>
+                                    <gt><property>fcs/x15-ras-g-permitted</property><value>0.5</value></gt>
+                                    <lt><property>velocities/r-rad_sec</property><value>-0.00872665</value></lt>
+                                    <le><property>fcs/x15-rcs-stick-yaw-lt</property><value>0.0</value></le>
+                                </and>
+                                <value>1.0</value>
+                                <value>0.0</value>
+                            </ifthen>
+                        </max>
+                        <value>0.0</value>
+                    </ifthen>
+                </function>
+                <output>fcs/throttle-pos-norm[3]</output>
+            </fcs_function>
+
+            <fcs_function name="fcs/x15-rcs-sys1-yaw-lt">
+                <function>
+                    <ifthen>
+                        <gt><property>fcs/rcs-sys-a-enable</property><value>0.5</value></gt>
+                        <max>
+                            <property>fcs/x15-rcs-stick-yaw-lt</property>
+                            <ifthen>
+                                <and>
+                                    <gt><property>fcs/ras-yaw-enable</property><value>0.5</value></gt>
+                                    <gt><property>fcs/x15-ras-g-permitted</property><value>0.5</value></gt>
+                                    <gt><property>velocities/r-rad_sec</property><value>0.00872665</value></gt>
+                                    <le><property>fcs/x15-rcs-stick-yaw-rt</property><value>0.0</value></le>
+                                </and>
+                                <value>1.0</value>
+                                <value>0.0</value>
+                            </ifthen>
+                        </max>
+                        <value>0.0</value>
+                    </ifthen>
+                </function>
+                <output>fcs/throttle-pos-norm[4]</output>
+            </fcs_function>
+
+            <fcs_function name="fcs/x15-rcs-sys1-roll-rt">
+                <function>
+                    <ifthen>
+                        <gt><property>fcs/rcs-sys-a-enable</property><value>0.5</value></gt>
+                        <max>
+                            <property>fcs/x15-rcs-stick-roll-rt</property>
+                            <ifthen>
+                                <and>
+                                    <gt><property>fcs/ras-roll-enable</property><value>0.5</value></gt>
+                                    <gt><property>fcs/x15-ras-g-permitted</property><value>0.5</value></gt>
+                                    <lt><property>velocities/p-rad_sec</property><value>-0.01745329</value></lt>
+                                    <le><property>fcs/x15-rcs-stick-roll-lt</property><value>0.0</value></le>
+                                </and>
+                                <value>1.0</value>
+                                <value>0.0</value>
+                            </ifthen>
+                        </max>
+                        <value>0.0</value>
+                    </ifthen>
+                </function>
+                <output>fcs/throttle-pos-norm[5]</output>
+            </fcs_function>
+
+            <fcs_function name="fcs/x15-rcs-sys1-roll-lt">
+                <function>
+                    <ifthen>
+                        <gt><property>fcs/rcs-sys-a-enable</property><value>0.5</value></gt>
+                        <max>
+                            <property>fcs/x15-rcs-stick-roll-lt</property>
+                            <ifthen>
+                                <and>
+                                    <gt><property>fcs/ras-roll-enable</property><value>0.5</value></gt>
+                                    <gt><property>fcs/x15-ras-g-permitted</property><value>0.5</value></gt>
+                                    <gt><property>velocities/p-rad_sec</property><value>0.01745329</value></gt>
+                                    <le><property>fcs/x15-rcs-stick-roll-rt</property><value>0.0</value></le>
+                                </and>
+                                <value>1.0</value>
+                                <value>0.0</value>
+                            </ifthen>
+                        </max>
+                        <value>0.0</value>
+                    </ifthen>
+                </function>
+                <output>fcs/throttle-pos-norm[6]</output>
+            </fcs_function>
+
+            <!-- System 2 (engines 7-12): manual ballistic stick only, no RAS (NASA TN D-2864 p. 5). -->
+            <fcs_function name="fcs/x15-rcs-sys2-pitch-up">
+                <function>
+                    <ifthen>
+                        <gt><property>fcs/rcs-sys-b-enable</property><value>0.5</value></gt>
+                        <property>fcs/x15-rcs-stick-pitch-up</property>
+                        <value>0.0</value>
+                    </ifthen>
+                </function>
+                <output>fcs/throttle-pos-norm[7]</output>
+            </fcs_function>
+
+            <fcs_function name="fcs/x15-rcs-sys2-pitch-dn">
+                <function>
+                    <ifthen>
+                        <gt><property>fcs/rcs-sys-b-enable</property><value>0.5</value></gt>
+                        <property>fcs/x15-rcs-stick-pitch-dn</property>
+                        <value>0.0</value>
+                    </ifthen>
+                </function>
+                <output>fcs/throttle-pos-norm[8]</output>
+            </fcs_function>
+
+            <fcs_function name="fcs/x15-rcs-sys2-yaw-rt">
+                <function>
+                    <ifthen>
+                        <gt><property>fcs/rcs-sys-b-enable</property><value>0.5</value></gt>
+                        <property>fcs/x15-rcs-stick-yaw-rt</property>
+                        <value>0.0</value>
+                    </ifthen>
+                </function>
+                <output>fcs/throttle-pos-norm[9]</output>
+            </fcs_function>
+
+            <fcs_function name="fcs/x15-rcs-sys2-yaw-lt">
+                <function>
+                    <ifthen>
+                        <gt><property>fcs/rcs-sys-b-enable</property><value>0.5</value></gt>
+                        <property>fcs/x15-rcs-stick-yaw-lt</property>
+                        <value>0.0</value>
+                    </ifthen>
+                </function>
+                <output>fcs/throttle-pos-norm[10]</output>
+            </fcs_function>
+
+            <fcs_function name="fcs/x15-rcs-sys2-roll-rt">
+                <function>
+                    <ifthen>
+                        <gt><property>fcs/rcs-sys-b-enable</property><value>0.5</value></gt>
+                        <property>fcs/x15-rcs-stick-roll-rt</property>
+                        <value>0.0</value>
+                    </ifthen>
+                </function>
+                <output>fcs/throttle-pos-norm[11]</output>
+            </fcs_function>
+
+            <fcs_function name="fcs/x15-rcs-sys2-roll-lt">
+                <function>
+                    <ifthen>
+                        <gt><property>fcs/rcs-sys-b-enable</property><value>0.5</value></gt>
+                        <property>fcs/x15-rcs-stick-roll-lt</property>
+                        <value>0.0</value>
+                    </ifthen>
+                </function>
+                <output>fcs/throttle-pos-norm[12]</output>
+            </fcs_function>
+
+        </channel>
+
+        <channel name="Pitch and Roll Horizontal Tail">
+
+            <!-- Pilot pitch linkage: linear 35 deg/unit so full aft stick hits the -35 deg trailing-edge-up stop
+                 (NASA TN D-1057; TN D-2532 table I: -35 deg TE up, +15 deg TE down). -->
+            <summer name="Pitch Trim Sum">
+                <input>fcs/elevator-cmd-norm</input>
+                <input>fcs/pitch-trim-cmd-norm</input>
+                <clipto><min>-1.0</min><max>1.0</max></clipto>
+            </summer>
+
+            <pure_gain name="fcs/x15-pitch-pilot-deg">
+                <input>fcs/pitch-trim-sum</input>
+                <gain>35.0</gain>
+            </pure_gain>
+
+            <!-- Pitch SAS: 0.075 s/step over steps 1-10, +-15 deg servocylinder authority (NASA TN D-1402 table I). -->
+            <fcs_function name="fcs/x15-pitch-sas-deg">
+                <function>
+                    <ifthen>
+                        <gt><property>fcs/sas-pitch-enable</property><value>0.5</value></gt>
+                        <max>
+                            <value>-15.0</value>
+                            <min>
+                                <value>15.0</value>
+                                <product>
+                                    <value>0.075</value>
+                                    <max><value>1.0</value><min><value>10.0</value><property>fcs/sas-pitch-gain-step</property></min></max>
+                                    <property>velocities/q-rad_sec</property>
+                                    <value>57.29577951308232</value>
+                                </product>
+                            </min>
+                        </max>
+                        <value>0.0</value>
+                    </ifthen>
+                </function>
+            </fcs_function>
+
+            <summer name="fcs/x15-pitch-total-cmd-deg">
+                <input>fcs/x15-pitch-pilot-deg</input>
+                <input>fcs/x15-pitch-sas-deg</input>
+            </summer>
+
+            <!-- Pilot roll authority: +-15 deg total differential delta_a = delta_hL - delta_hR (NASA TN D-1402 fig. 7). -->
             <summer name="Roll Trim Sum">
                 <input>fcs/aileron-cmd-norm</input>
+                <input>fcs/roll-trim-cmd-norm</input>
+                <clipto><min>-1.0</min><max>1.0</max></clipto>
             </summer>
 
-            <aerosurface_scale name="Roll Command Scale">
+            <pure_gain name="fcs/x15-roll-pilot-deg">
                 <input>fcs/roll-trim-sum</input>
-                <range>
-                    <min>-20</min>
-                    <max>20</max>
-                </range>
-            </aerosurface_scale>
-
-            <pure_gain name="Roll Gain 1">
-                <input>fcs/roll-command-scale</input>
-                <gain>0.42</gain>
+                <gain>15.0</gain>
             </pure_gain>
 
-            <pure_gain name="Roll Gain 2">
-                <input>fcs/roll-gain-1</input>
-                <gain>0.027</gain>
-            </pure_gain>
+            <!-- Roll + YAR SAS share one +-1.0 in roll servocylinder = +-30 deg total differential (NASA TN D-1402
+                 table I, fig. 6 and fig. 7): Roll 0.050 s/step, YAR 0.090 s/step (active only with Roll SAS and
+                 lower ventral rudder on). -->
+            <fcs_function name="fcs/x15-roll-sas-deg">
+                <function>
+                    <ifthen>
+                        <gt><property>fcs/sas-roll-enable</property><value>0.5</value></gt>
+                        <max>
+                            <value>-30.0</value>
+                            <min>
+                                <value>30.0</value>
+                                <sum>
+                                    <product>
+                                        <value>-0.050</value>
+                                        <max><value>1.0</value><min><value>10.0</value><property>fcs/sas-roll-gain-step</property></min></max>
+                                        <property>velocities/p-rad_sec</property>
+                                        <value>57.29577951308232</value>
+                                    </product>
+                                    <ifthen>
+                                        <and>
+                                            <gt><property>fcs/sas-yar-enable</property><value>0.5</value></gt>
+                                            <gt><property>fcs/ventral-on</property><value>0.5</value></gt>
+                                        </and>
+                                        <product>
+                                            <value>0.090</value>
+                                            <max><value>1.0</value><min><value>10.0</value><property>fcs/sas-yar-gain-step</property></min></max>
+                                            <property>velocities/r-rad_sec</property>
+                                            <value>57.29577951308232</value>
+                                        </product>
+                                        <value>0.0</value>
+                                    </ifthen>
+                                </sum>
+                            </min>
+                        </max>
+                        <value>0.0</value>
+                    </ifthen>
+                </function>
+            </fcs_function>
 
-            <pure_gain name="Yaw-Roll Crossover Gain">
-                <input>velocities/r-rad_sec</input>
-                <gain>-0.9</gain>
-            </pure_gain>
-
-            <summer name="Yaw Coupled Aileron Feedback Sum">
-                <input>velocities/p-rad_sec</input>
-                <input>fcs/yaw-roll-crossover-gain</input>
+            <summer name="fcs/x15-roll-total-cmd-deg">
+                <input>fcs/x15-roll-pilot-deg</input>
+                <input>fcs/x15-roll-sas-deg</input>
+                <clipto><min>-45.0</min><max>45.0</max></clipto>
             </summer>
 
-            <pure_gain name="Roll SAS Gain">
-                <input>fcs/yaw-coupled-aileron-feedback-sum</input>
-                <gain>-0.5</gain>
+            <!-- Mix pitch and roll into individual left and right stabilizers clipped to [-35, +15] deg, reproducing
+                 the NASA TN D-1402 fig. 7 diamond envelope. Hydraulic actuators run at 25 rad/s lag (chosen: standard
+                 X-15 hydraulic servo bandwidth, well below Nyquist at 120 Hz) and 25 deg/s rate limit (NASA TM X-514). -->
+            <pure_gain name="fcs/x15-half-roll-cmd-deg">
+                <input>fcs/x15-roll-total-cmd-deg</input>
+                <gain>0.5</gain>
             </pure_gain>
 
-            <summer name="Aileron Positioning">
-                <input>fcs/roll-gain-2</input>
-                <input>fcs/roll-sas-gain</input>
-                <clipto>
-                    <min>-0.35</min>
-                    <max>0.35</max>
-                </clipto>
+            <summer name="fcs/x15-left-tail-cmd-deg">
+                <input>fcs/x15-pitch-total-cmd-deg</input>
+                <input>fcs/x15-half-roll-cmd-deg</input>
+                <clipto><min>-35.0</min><max>15.0</max></clipto>
+            </summer>
+
+            <summer name="fcs/x15-right-tail-cmd-deg">
+                <input>fcs/x15-pitch-total-cmd-deg</input>
+                <input>-fcs/x15-half-roll-cmd-deg</input>
+                <clipto><min>-35.0</min><max>15.0</max></clipto>
+            </summer>
+
+            <actuator name="fcs/x15-visual-left-tail-deg">
+                <input>fcs/x15-left-tail-cmd-deg</input>
+                <lag>25.0</lag>
+                <rate_limit>25.0</rate_limit>
+                <clipto><min>-35.0</min><max>15.0</max></clipto>
+            </actuator>
+
+            <actuator name="fcs/x15-visual-right-tail-deg">
+                <input>fcs/x15-right-tail-cmd-deg</input>
+                <lag>25.0</lag>
+                <rate_limit>25.0</rate_limit>
+                <clipto><min>-35.0</min><max>15.0</max></clipto>
+            </actuator>
+
+            <!-- Derive aerodynamic symmetric delta_h = (L+R)/2 and differential delta_a = L-R directly from the
+                 actuated surfaces (NASA TN D-2532 symbols) so aerodynamics and visuals stay identical. -->
+            <fcs_function name="fcs/x15-elevator-pos-rad">
+                <function>
+                    <product>
+                        <value>0.5</value>
+                        <sum>
+                            <property>fcs/x15-visual-left-tail-deg</property>
+                            <property>fcs/x15-visual-right-tail-deg</property>
+                        </sum>
+                        <value>0.017453292519943295</value>
+                    </product>
+                </function>
+                <output>fcs/elevator-pos-rad</output>
+            </fcs_function>
+
+            <fcs_function name="fcs/x15-aileron-pos-rad">
+                <function>
+                    <product>
+                        <difference>
+                            <property>fcs/x15-visual-left-tail-deg</property>
+                            <property>fcs/x15-visual-right-tail-deg</property>
+                        </difference>
+                        <value>0.017453292519943295</value>
+                    </product>
+                </function>
                 <output>fcs/left-aileron-pos-rad</output>
-            </summer>
+            </fcs_function>
 
         </channel>
 
         <channel name="Yaw">
 
-            <aerosurface_scale name="Yaw Command Scale">
+            <!-- Rudder travel +-7.5 deg (NASA TN D-2532 table I; TN D-3343 table I). Yaw SAS 0.030 s/step over
+                 steps 1-10, +-7.5 deg servocylinder authority (NASA TN D-1402 table I). -->
+            <summer name="Yaw Trim Sum">
                 <input>fcs/rudder-cmd-norm</input>
-                <range>
-                    <min>-250</min>
-                    <max>250</max>
-                </range>
-            </aerosurface_scale>
-
-            <pure_gain name="Yaw Gain 1">
-                <input>fcs/yaw-command-scale</input>
-                <gain>0.082</gain>
-            </pure_gain>
-
-            <pure_gain name="Yaw Gain 2">
-                <input>fcs/yaw-gain-1</input>
-                <gain>0.04</gain>
-            </pure_gain>
-
-            <pure_gain name="Yaw SAS Gain">
-                <input>velocities/r-rad_sec</input>
-                <gain>0.3</gain>
-            </pure_gain>
-
-            <summer name="Rudder Positioning">
-                <input>fcs/yaw-gain-2</input>
-                <input>fcs/yaw-sas-gain</input>
-                <clipto>
-                    <min>-0.52</min>
-                    <max>0.52</max>
-                </clipto>
-                <output>fcs/rudder-pos-rad</output>
+                <input>fcs/yaw-trim-cmd-norm</input>
+                <clipto><min>-1.0</min><max>1.0</max></clipto>
             </summer>
+
+            <pure_gain name="fcs/x15-yaw-pilot-deg">
+                <input>fcs/yaw-trim-sum</input>
+                <gain>7.5</gain>
+            </pure_gain>
+
+            <fcs_function name="fcs/x15-yaw-sas-deg">
+                <function>
+                    <ifthen>
+                        <gt><property>fcs/sas-yaw-enable</property><value>0.5</value></gt>
+                        <max>
+                            <value>-7.5</value>
+                            <min>
+                                <value>7.5</value>
+                                <product>
+                                    <value>0.030</value>
+                                    <max><value>1.0</value><min><value>10.0</value><property>fcs/sas-yaw-gain-step</property></min></max>
+                                    <property>velocities/r-rad_sec</property>
+                                    <value>57.29577951308232</value>
+                                </product>
+                            </min>
+                        </max>
+                        <value>0.0</value>
+                    </ifthen>
+                </function>
+            </fcs_function>
+
+            <summer name="fcs/x15-rudder-cmd-deg">
+                <input>fcs/x15-yaw-pilot-deg</input>
+                <input>fcs/x15-yaw-sas-deg</input>
+                <clipto><min>-7.5</min><max>7.5</max></clipto>
+            </summer>
+
+            <!-- Vertical stabilizer actuator: 25 rad/s lag (chosen) and 45 deg/s rate limit. -->
+            <actuator name="fcs/x15-visual-rudder-deg">
+                <input>fcs/x15-rudder-cmd-deg</input>
+                <lag>25.0</lag>
+                <rate_limit>45.0</rate_limit>
+                <clipto><min>-7.5</min><max>7.5</max></clipto>
+            </actuator>
+
+            <pure_gain name="fcs/x15-rudder-pos-rad">
+                <input>fcs/x15-visual-rudder-deg</input>
+                <gain>0.017453292519943295</gain>
+                <output>fcs/rudder-pos-rad</output>
+            </pure_gain>
 
         </channel>
 
-        <!-- The all-moving tail combines pitch and roll for the rendered surfaces. fcs/left-aileron-pos-rad is delta_a,
-             the left surface's deflection minus the right's (NASA TN D-1057 and D-2532 symbols), so each surface turns
-             by half of it. Aerodynamics still use the separate positions. -->
-        <channel name="Visual tail positions">
-            <pure_gain name="fcs/x15-visual-half-aileron-rad">
-                <input>fcs/left-aileron-pos-rad</input>
-                <gain>0.5</gain>
-            </pure_gain>
-            <summer name="fcs/x15-visual-left-tail-rad">
-                <input>fcs/elevator-pos-rad</input>
-                <input>fcs/x15-visual-half-aileron-rad</input>
-                <clipto><min>-0.61</min><max>0.26</max></clipto>
-            </summer>
-            <summer name="fcs/x15-visual-right-tail-rad">
-                <input>fcs/elevator-pos-rad</input>
-                <input>-fcs/x15-visual-half-aileron-rad</input>
-                <clipto><min>-0.61</min><max>0.26</max></clipto>
-            </summer>
-            <pure_gain name="fcs/x15-left-tail-target-deg">
-                <input>fcs/x15-visual-left-tail-rad</input>
-                <gain>57.29577951308232</gain>
-            </pure_gain>
-            <pure_gain name="fcs/x15-right-tail-target-deg">
-                <input>fcs/x15-visual-right-tail-rad</input>
-                <gain>57.29577951308232</gain>
-            </pure_gain>
-            <!-- NASA-TM-X-514 reports a 25 deg/s horizontal surface limit. -->
-            <actuator name="fcs/x15-visual-left-tail-deg">
-                <input>fcs/x15-left-tail-target-deg</input>
-                <rate_limit>25</rate_limit>
-            </actuator>
-            <actuator name="fcs/x15-visual-right-tail-deg">
-                <input>fcs/x15-right-tail-target-deg</input>
-                <rate_limit>25</rate_limit>
-            </actuator>
-            <pure_gain name="fcs/x15-rudder-target-deg">
-                <input>fcs/rudder-pos-rad</input>
-                <gain>57.29577951308232</gain>
-            </pure_gain>
-            <actuator name="fcs/x15-visual-rudder-deg">
-                <input>fcs/x15-rudder-target-deg</input>
-                <rate_limit>45</rate_limit>
-            </actuator>
+        <!-- Vertical-tail split speedbrakes: 0 to 35 deg (NASA TN D-3343 p. 16, table I) in 2.0 s (T.O. 1X-15-1). -->
+        <channel name="Speedbrakes">
+            <kinematic name="Speedbrake Control">
+                <input>fcs/speedbrake-cmd-norm</input>
+                <traverse>
+                    <setting><position>0</position><time>0</time></setting>
+                    <setting><position>35</position><time>2.0</time></setting>
+                </traverse>
+                <output>fcs/speedbrake-pos-deg</output>
+            </kinematic>
+            <aerosurface_scale name="Speedbrake Position Normalizer">
+                <input>fcs/speedbrake-pos-deg</input>
+                <domain><min>0</min><max>35</max></domain>
+                <range><min>0</min><max>1</max></range>
+                <output>fcs/speedbrake-pos-norm</output>
+            </aerosurface_scale>
         </channel>
         <!-- Plain trailing-edge flaps, down to 32 deg (NASA TN D-3343 table I: 40 originally, 32 at present) at 4 deg/s
              (NASA TN D-1057 figs. 10-18: 3.7-4.5 deg/s on six flights), so 8 s for the full travel. -->
@@ -785,6 +1702,13 @@
                 <product>
                     <property>aero/qbar-psf</property>
                     <property>metrics/Sw-sqft</property>
+                    <!-- Lower rudder jettison removes the 10 deg wedge base and wetted area, lowering subsonic CDmin
+                         from 0.061 to 0.0545 (factor 0.893, NASA TN D-1057 fig. 4(b) vs 4(a), raising L/D_max 4.25 -> 4.50). -->
+                    <ifthen>
+                        <gt><property>fcs/ventral-on</property><value>0.5</value></gt>
+                        <value>1.0</value>
+                        <value>0.893</value>
+                    </ifthen>
                       <table>
                           <independentVar>velocities/mach</independentVar>
                           <tableData>
@@ -812,6 +1736,34 @@
                               9.0000	0.0370
                           </tableData>
                       </table>
+                </product>
+            </function>
+            <function name="aero/coefficient/CDsb">
+                <description>Drag_due_to_speedbrakes</description>
+                <!-- Full-scale flight delta CD at 35 deg speedbrakes (NASA TN D-3343 fig. 19(a), PDF p. 49; linear
+                     scaling with speedbrake-pos-norm: chosen, report gives full 35 deg deployment only). -->
+                <product>
+                    <property>aero/qbar-psf</property>
+                    <property>metrics/Sw-sqft</property>
+                    <property>fcs/speedbrake-pos-norm</property>
+                    <table>
+                        <independentVar>velocities/mach</independentVar>
+                        <tableData>
+                            0.0000	0.1160
+                            0.8500	0.1160
+                            1.0000	0.1140
+                            1.4000	0.0950
+                            1.6500	0.0880
+                            2.0000	0.0790
+                            2.3000	0.0730
+                            3.0000	0.0640
+                            3.5000	0.0600
+                            4.0000	0.0570
+                            5.0000	0.0550
+                            6.0000	0.0530
+                            9.0000	0.0530
+                        </tableData>
+                    </table>
                 </product>
             </function>
             <function name="aero/coefficient/CDi">
@@ -858,35 +1810,69 @@
                     <property>aero/qbar-psf</property>
                     <property>metrics/Sw-sqft</property>
                     <property>aero/beta-rad</property>
-                    <!-- Per rad = flight per deg x 57.3, NASA TN D-2532, lower rudder on fig. 21(a) (PDF p. 45),
-                         CY_beta, alpha panels 0-9, 9-15, 15-25 deg (+-0.002); M 1.67 and 1.71 power on, faired bins per
-                         deg: alpha 4: 1.24 -0.03150, 1.84 -0.02650, 2.25 -0.02180, 3.03 -0.01820, 3.71 -0.01950, 4.25
-                         -0.01840, 5.59 -0.01610; alpha 12: 1.11 -0.02900, 1.67 -0.03100, 1.94 -0.02530, 3.97 -0.02150;
-                         alpha 20: 1.71 -0.03100, 3.82 -0.02850, 4.42 -0.02480, 5.35 -0.02460. Columns are at the alpha
-                         of the figure's wind-tunnel curves; below the Mach range a panel covers its value is the next
-                         lower panel's, above it the panel's last; from M 0 to the first flight Mach the model's value
-                         (-1.4). -->
+                    <!-- Per rad = flight per deg x 57.3, NASA TN D-2532 fig. 21(a) lower rudder on and fig. 21(b)
+                         lower rudder off (PDF p. 45), alpha panels 0-9, 9-15, 15-25 deg. -->
+                    <ifthen>
+                        <gt><property>fcs/ventral-on</property><value>0.5</value></gt>
+                        <table>
+                            <independentVar lookup="row">velocities/mach</independentVar>
+                            <independentVar lookup="column">aero/alpha-deg</independentVar>
+                            <tableData>
+                                  4.0000	12.0000	20.0000
+                                0.0000	-1.4000	-1.4000	-1.4000
+                                1.1100	-1.7624	-1.6616	-1.6616
+                                1.2400	-1.8048	-1.6882	-1.6882
+                                1.6700	-1.5995	-1.7762	-1.7762
+                                1.7100	-1.5804	-1.7278	-1.7762
+                                1.8400	-1.5183	-1.5705	-1.7673
+                                1.9400	-1.4527	-1.4496	-1.7606
+                                2.2500	-1.2490	-1.4163	-1.7395
+                                3.0300	-1.0428	-1.3327	-1.6866
+                                3.7100	-1.1173	-1.2597	-1.6404
+                                3.8200	-1.1044	-1.2479	-1.6329
+                                3.9700	-1.0869	-1.2319	-1.5799
+                                4.2500	-1.0542	-1.2319	-1.4810
+                                4.4200	-1.0375	-1.2319	-1.4209
+                                5.3500	-0.9461	-1.2319	-1.4095
+                                5.5900	-0.9225	-1.2319	-1.4095
+                            </tableData>
+                        </table>
+                        <table>
+                            <independentVar lookup="row">velocities/mach</independentVar>
+                            <independentVar lookup="column">aero/alpha-deg</independentVar>
+                            <tableData>
+                                  4.0000	12.0000	20.0000
+                                0.0000	-1.1459	-1.1459	-0.8021
+                                0.8000	-1.1459	-1.1459	-0.8021
+                                1.2000	-1.3178	-1.1459	-0.9740
+                                2.0000	-1.1459	-1.0886	-0.9167
+                                3.0000	-0.9740	-0.9167	-1.1459
+                                4.0000	-0.8594	-0.9167	-1.2032
+                                5.0000	-0.8021	-0.8594	-1.2032
+                                6.0000	-0.7448	-0.8594	-1.2032
+                            </tableData>
+                        </table>
+                    </ifthen>
+                </product>
+            </function>
+            <function name="aero/coefficient/CYb_sb">
+                <description>Side_force_due_to_beta_speedbrakes</description>
+                <!-- Speedbrakes 35 deg increment in CY_beta per rad (NASA TN D-2532 fig. 21 dashed vs solid curves). -->
+                <product>
+                    <property>aero/qbar-psf</property>
+                    <property>metrics/Sw-sqft</property>
+                    <property>aero/beta-rad</property>
+                    <property>fcs/speedbrake-pos-norm</property>
                     <table>
-                        <independentVar lookup="row">velocities/mach</independentVar>
-                        <independentVar lookup="column">aero/alpha-deg</independentVar>
+                        <independentVar>velocities/mach</independentVar>
                         <tableData>
-                              4.0000	12.0000	20.0000
-                            0.0000	-1.4000	-1.4000	-1.4000
-                            1.1100	-1.7624	-1.6616	-1.6616
-                            1.2400	-1.8048	-1.6882	-1.6882
-                            1.6700	-1.5995	-1.7762	-1.7762
-                            1.7100	-1.5804	-1.7278	-1.7762
-                            1.8400	-1.5183	-1.5705	-1.7673
-                            1.9400	-1.4527	-1.4496	-1.7606
-                            2.2500	-1.2490	-1.4163	-1.7395
-                            3.0300	-1.0428	-1.3327	-1.6866
-                            3.7100	-1.1173	-1.2597	-1.6404
-                            3.8200	-1.1044	-1.2479	-1.6329
-                            3.9700	-1.0869	-1.2319	-1.5799
-                            4.2500	-1.0542	-1.2319	-1.4810
-                            4.4200	-1.0375	-1.2319	-1.4209
-                            5.3500	-0.9461	-1.2319	-1.4095
-                            5.5900	-0.9225	-1.2319	-1.4095
+                            0.0000	 0.0000
+                            1.5000	 0.0000
+                            2.0000	-0.1432
+                            3.0000	-0.2578
+                            4.0000	-0.3151
+                            5.0000	-0.3724
+                            6.0000	-0.4011
                         </tableData>
                     </table>
                 </product>
@@ -902,11 +1888,16 @@
             </function>
             <function name="aero/coefficient/CYdr">
                 <description>Side_force_due_to_rudder</description>
+                <!-- Upper movable rudder is 26.45 / (26.45 + 19.66) = 57.4% of total movable area (NASA TN D-3343 table I). -->
                 <product>
                     <property>aero/qbar-psf</property>
                     <property>metrics/Sw-sqft</property>
                     <property>fcs/rudder-pos-rad</property>
-                    <value>0.4500</value>
+                    <ifthen>
+                        <gt><property>fcs/ventral-on</property><value>0.5</value></gt>
+                        <value>0.4500</value>
+                        <value>0.2580</value>
+                    </ifthen>
                 </product>
             </function>
         </axis>
@@ -1038,36 +2029,49 @@
                     <property>metrics/Sw-sqft</property>
                     <property>metrics/bw-ft</property>
                     <property>aero/beta-rad</property>
-                    <!-- Per rad = flight per deg x 57.3, NASA TN D-2532, lower rudder on fig. 20(a) (PDF p. 44),
-                         Cl_beta, alpha panels 0-9, 9-15, 15-25 deg (+-0.0003), faired bins per deg: alpha 4: 0.75
-                         -0.00080, 1.15 -0.00050, 1.5 -0.00060, 1.85 -0.00030, 2.2 0.00000, 2.6 0.00020, 3 0.00040, 3.6
-                         0.00030, 4.2 0.00020, 5.4 -0.00010; alpha 12: 1.11 -0.00130, 1.84 -0.00140, 2.2 -0.00020, 4.4
-                         0.00035; alpha 20: 4.3 0.00030, 5.36 0.00070. Columns are at the alpha of the figure's
-                         wind-tunnel curves; below the Mach range a panel covers its value is the next lower panel's,
-                         above it the panel's last; from M 0 to the first flight Mach the model's value (-0.01). -->
-                    <table>
-                        <independentVar lookup="row">velocities/mach</independentVar>
-                        <independentVar lookup="column">aero/alpha-deg</independentVar>
-                        <tableData>
-                              4.0000	12.0000	20.0000
-                            0.0000	-0.0100	-0.0100	-0.0100
-                            0.7500	-0.0458	-0.0458	-0.0458
-                            1.1100	-0.0304	-0.0745	-0.0745
-                            1.1500	-0.0286	-0.0748	-0.0748
-                            1.5000	-0.0344	-0.0775	-0.0775
-                            1.8400	-0.0177	-0.0802	-0.0802
-                            1.8500	-0.0172	-0.0783	-0.0783
-                            2.2000	0.0000	-0.0115	-0.0115
-                            2.6000	0.0115	-0.0057	-0.0057
-                            3.0000	0.0229	-0.0000	-0.0000
-                            3.6000	0.0172	0.0086	0.0086
-                            4.2000	0.0115	0.0172	0.0172
-                            4.3000	0.0100	0.0186	0.0172
-                            4.4000	0.0086	0.0201	0.0194
-                            5.3600	-0.0052	0.0201	0.0401
-                            5.4000	-0.0057	0.0201	0.0401
-                        </tableData>
-                    </table>
+                    <!-- Per rad = flight per deg x 57.3, NASA TN D-2532 fig. 20(a) lower rudder on and fig. 20(b)
+                         lower rudder off (PDF p. 44; stays negative/favorable across M 0-6 with lower rudder off). -->
+                    <ifthen>
+                        <gt><property>fcs/ventral-on</property><value>0.5</value></gt>
+                        <table>
+                            <independentVar lookup="row">velocities/mach</independentVar>
+                            <independentVar lookup="column">aero/alpha-deg</independentVar>
+                            <tableData>
+                                  4.0000	12.0000	20.0000
+                                0.0000	-0.0100	-0.0100	-0.0100
+                                0.7500	-0.0458	-0.0458	-0.0458
+                                1.1100	-0.0304	-0.0745	-0.0745
+                                1.1500	-0.0286	-0.0748	-0.0748
+                                1.5000	-0.0344	-0.0775	-0.0775
+                                1.8400	-0.0177	-0.0802	-0.0802
+                                1.8500	-0.0172	-0.0783	-0.0783
+                                2.2000	0.0000	-0.0115	-0.0115
+                                2.6000	0.0115	-0.0057	-0.0057
+                                3.0000	0.0229	-0.0000	-0.0000
+                                3.6000	0.0172	0.0086	0.0086
+                                4.2000	0.0115	0.0172	0.0172
+                                4.3000	0.0100	0.0186	0.0172
+                                4.4000	0.0086	0.0201	0.0194
+                                5.3600	-0.0052	0.0201	0.0401
+                                5.4000	-0.0057	0.0201	0.0401
+                            </tableData>
+                        </table>
+                        <table>
+                            <independentVar lookup="row">velocities/mach</independentVar>
+                            <independentVar lookup="column">aero/alpha-deg</independentVar>
+                            <tableData>
+                                  4.0000	12.0000	20.0000
+                                0.0000	-0.0573	-0.1031	-0.0286
+                                0.8000	-0.0573	-0.1031	-0.0286
+                                1.2000	-0.0458	-0.1031	-0.1261
+                                2.0000	-0.0458	-0.0573	-0.0688
+                                3.0000	-0.0401	-0.0344	-0.0802
+                                4.0000	-0.0286	-0.0286	-0.0573
+                                5.0000	-0.0286	-0.0229	-0.0401
+                                6.0000	-0.0286	-0.0229	-0.0344
+                            </tableData>
+                        </table>
+                    </ifthen>
                 </product>
             </function>
             <function name="aero/coefficient/Clp">
@@ -1145,38 +2149,52 @@
                     <property>metrics/Sw-sqft</property>
                     <property>metrics/bw-ft</property>
                     <property>fcs/rudder-pos-rad</property>
-                    <!-- Per rad = flight per deg x 57.3, NASA TN D-2532, lower rudder on fig. 24(a) (PDF p. 48), Cl_dv,
-                         alpha panels 0-7, 7-13, 13-24 deg (+-0.0002); M 1.70 power on, faired bins per deg: alpha 4:
-                         0.8 0.00012, 1.24 0.00040, 1.75 0.00045, 2.2 0.00020, 2.85 0.00000, 3.5 0.00000, 4.3 0.00000,
-                         5.2 0.00000; alpha 10: 1.14 0.00028, 1.5 0.00050, 2.28 0.00000, 3.25 -0.00007, 3.85 -0.00010,
-                         4.45 -0.00035; alpha 16: 1.7 0.00040, 3.85 -0.00071, 4.42 -0.00054, 5 -0.00060. Columns are at
-                         the alpha of the figure's wind-tunnel curves; below the Mach range a panel covers its value is
-                         the next lower panel's, above it the panel's last; from M 0 to the first flight Mach the
-                         model's value (0.012). -->
-                    <table>
-                        <independentVar lookup="row">velocities/mach</independentVar>
-                        <independentVar lookup="column">aero/alpha-deg</independentVar>
-                        <tableData>
-                              4.0000	10.0000	16.0000
-                            0.0000	0.0120	0.0120	0.0120
-                            0.8000	0.0069	0.0069	0.0069
-                            1.1400	0.0193	0.0160	0.0160
-                            1.2400	0.0229	0.0195	0.0195
-                            1.5000	0.0244	0.0286	0.0286
-                            1.7000	0.0255	0.0213	0.0229
-                            1.7500	0.0258	0.0195	0.0214
-                            2.2000	0.0115	0.0029	0.0081
-                            2.2800	0.0100	0.0000	0.0058
-                            2.8500	0.0000	-0.0024	-0.0111
-                            3.2500	0.0000	-0.0040	-0.0229
-                            3.5000	0.0000	-0.0047	-0.0303
-                            3.8500	0.0000	-0.0057	-0.0407
-                            4.3000	0.0000	-0.0165	-0.0330
-                            4.4200	0.0000	-0.0193	-0.0309
-                            4.4500	0.0000	-0.0201	-0.0311
-                            5.0000	0.0000	-0.0201	-0.0344
-                        </tableData>
-                    </table>
+                    <!-- Per rad = flight per deg x 57.3, NASA TN D-2532 fig. 24(a) lower rudder on and fig. 24(b)
+                         lower rudder off (PDF p. 48; stays positive/favorable at all Mach and alpha with only the
+                         upper rudder). -->
+                    <ifthen>
+                        <gt><property>fcs/ventral-on</property><value>0.5</value></gt>
+                        <table>
+                            <independentVar lookup="row">velocities/mach</independentVar>
+                            <independentVar lookup="column">aero/alpha-deg</independentVar>
+                            <tableData>
+                                  4.0000	10.0000	16.0000
+                                0.0000	0.0120	0.0120	0.0120
+                                0.8000	0.0069	0.0069	0.0069
+                                1.1400	0.0193	0.0160	0.0160
+                                1.2400	0.0229	0.0195	0.0195
+                                1.5000	0.0244	0.0286	0.0286
+                                1.7000	0.0255	0.0213	0.0229
+                                1.7500	0.0258	0.0195	0.0214
+                                2.2000	0.0115	0.0029	0.0081
+                                2.2800	0.0100	0.0000	0.0058
+                                2.8500	0.0000	-0.0024	-0.0111
+                                3.2500	0.0000	-0.0040	-0.0229
+                                3.5000	0.0000	-0.0047	-0.0303
+                                3.8500	0.0000	-0.0057	-0.0407
+                                4.3000	0.0000	-0.0165	-0.0330
+                                4.4200	0.0000	-0.0193	-0.0309
+                                4.4500	0.0000	-0.0201	-0.0311
+                                5.0000	0.0000	-0.0201	-0.0344
+                            </tableData>
+                        </table>
+                        <table>
+                            <independentVar lookup="row">velocities/mach</independentVar>
+                            <independentVar lookup="column">aero/alpha-deg</independentVar>
+                            <tableData>
+                                  4.0000	10.0000	16.0000
+                                0.0000	0.0315	0.0315	0.0258
+                                0.8000	0.0315	0.0315	0.0258
+                                1.3000	0.0445	0.0420	0.0430
+                                1.4000	0.0458	0.0430	0.0421
+                                2.0000	0.0430	0.0401	0.0372
+                                3.0000	0.0372	0.0344	0.0286
+                                4.0000	0.0315	0.0315	0.0201
+                                5.0000	0.0286	0.0286	0.0143
+                                6.0000	0.0286	0.0286	0.0115
+                            </tableData>
+                        </table>
+                    </ifthen>
                 </product>
             </function>
         </axis>
@@ -1261,26 +2279,20 @@
                     <property>metrics/Sw-sqft</property>
                     <property>metrics/cbarw-ft</property>
                     <property>velocities/mach</property>
-                      <!-- Rows up to M 0.9 as found (no flight data there); the 0.9 row is the found table's value
-                           there. Pitching moment at alpha 0 = table x Mach. M 1: zero, the replaced 40000 and 60000
-                           ft offsets (to -0.3) put trimmed zero lift at alpha 1.6-2.3 deg through the tail (CLDe),
-                           flight has 0-1 deg at M 1.1-3 (TN D-3343 fig. 12 with fig. 8). M 5: -0.0040 = Cm0 -0.0199
-                           / 5, Cm0 = -Cm_dh x dh, dh = 4.0 deg trailing edge up at alpha 0 in flight, TM X-713 fig.
-                           5 (PDF p. 16); same at every altitude. M 9: the model's 0. -->
-                      <table>
-                          <independentVar lookup="row">velocities/mach</independentVar>
-                          <independentVar lookup="column">position/h-sl-ft</independentVar>
-                          <tableData>
-                                0.0000	40000.0000	60000.0000	80000.0000
-                              0.0000	0.0000	0.0000	0.0000	0.0000
-                              0.6000	0.0000	-0.0100	-0.0100	0.0000
-                              0.8000	0.0000	-0.1300	-0.1300	0.0000
-                              0.9000	0.0000	-0.1200	-0.1550	0.0000
-                              1.0000	0.0000	0.0000	0.0000	0.0000
-                              5.0000	-0.0040	-0.0040	-0.0040	-0.0040
-                              9.0000	0.0000	0.0000	0.0000	0.0000
-                          </tableData>
-                      </table>
+                    <!-- Pitching moment at alpha 0 = table x Mach. Subsonic and M 1 are zero (trimmed zero lift sits
+                         at alpha = 0 deg across M 0.5-0.89 in NASA TN D-1057 fig. 4(a) and TN D-3343 figs. 7(a), 12;
+                         the legacy altitude-dependent -0.13..-0.155 offset at 40-60k ft was an unphysical artifact on
+                         the B-52 drop altitude). M 5: -0.0040 = Cm0 -0.0199 / 5, dh = 4.0 deg TE up at alpha 0
+                         (NASA TM X-713 fig. 5). -->
+                    <table>
+                        <independentVar>velocities/mach</independentVar>
+                        <tableData>
+                            0.0000	 0.0000
+                            1.0000	 0.0000
+                            5.0000	-0.0040
+                            9.0000	 0.0000
+                        </tableData>
+                    </table>
                 </product>
             </function>
             <function name="aero/coefficient/Cmde">
@@ -1303,38 +2315,75 @@
                     <property>metrics/Sw-sqft</property>
                     <property>metrics/bw-ft</property>
                     <property>aero/beta-rad</property>
-                    <!-- Per rad = flight per deg x 57.3, NASA TN D-2532, lower rudder on fig. 19(a) (PDF p. 43),
-                         Cn_beta, alpha panels 0-9, 9-15, 15-25 deg (+-0.0005), faired bins per deg: alpha 4: 0.7
-                         0.00810, 1.08 0.00970, 1.3 0.01100, 1.57 0.01010, 1.85 0.00780, 2.32 0.00530, 2.85 0.00470,
-                         3.48 0.00430, 4.11 0.00380, 5.4 0.00320; alpha 12: 1.09 0.00820, 1.86 0.00640, 2.19 0.00550,
-                         3.95 0.00420, 4.5 0.00320; alpha 20: 1.73 0.00480, 4.16 0.00620, 5.1 0.00630. Columns are at
-                         the alpha of the figure's wind-tunnel curves; below the Mach range a panel covers its value is
-                         the next lower panel's, above it the panel's last; from M 0 to the first flight Mach the
-                         model's value (0.5). -->
+                    <!-- Per rad = flight per deg x 57.3, NASA TN D-2532 fig. 19(a) lower rudder on and fig. 19(b)
+                         lower rudder off (PDF p. 43), alpha panels 0-9, 9-15, 15-25 deg. -->
+                    <ifthen>
+                        <gt><property>fcs/ventral-on</property><value>0.5</value></gt>
+                        <table>
+                            <independentVar lookup="row">velocities/mach</independentVar>
+                            <independentVar lookup="column">aero/alpha-deg</independentVar>
+                            <tableData>
+                                  4.0000	12.0000	20.0000
+                                0.0000	0.5000	0.5000	0.5000
+                                0.7000	0.4641	0.4641	0.4641
+                                1.0800	0.5558	0.5558	0.5558
+                                1.0900	0.5592	0.4698	0.4698
+                                1.3000	0.6303	0.4417	0.4417
+                                1.5700	0.5787	0.4055	0.4055
+                                1.7300	0.5034	0.3841	0.2750
+                                1.8500	0.4469	0.3680	0.2790
+                                1.8600	0.4439	0.3667	0.2793
+                                2.1900	0.3433	0.3151	0.2902
+                                2.3200	0.3037	0.3096	0.2945
+                                2.8500	0.2693	0.2872	0.3120
+                                3.4800	0.2464	0.2605	0.3328
+                                3.9500	0.2250	0.2406	0.3483
+                                4.1100	0.2177	0.2240	0.3536
+                                4.1600	0.2164	0.2188	0.3552
+                                4.5000	0.2073	0.1833	0.3573
+                                5.1000	0.1913	0.1833	0.3610
+                                5.4000	0.1833	0.1833	0.3610
+                            </tableData>
+                        </table>
+                        <table>
+                            <independentVar lookup="row">velocities/mach</independentVar>
+                            <independentVar lookup="column">aero/alpha-deg</independentVar>
+                            <tableData>
+                                  4.0000	12.0000	20.0000
+                                0.0000	0.3438	0.2292	-0.1146
+                                0.8000	0.3438	0.2292	-0.1146
+                                1.0000	0.4154	0.2636	 0.0000
+                                1.2000	0.4870	0.2979	-0.0286
+                                1.8000	0.3896	0.1833	-0.0859
+                                2.4000	0.2063	0.0859	-0.0286
+                                3.0000	0.1490	0.0458	 0.0286
+                                4.0000	0.1146	0.0630	 0.0917
+                                5.0000	0.0688	0.0859	 0.1261
+                                6.0000	0.0688	0.0859	 0.1375
+                            </tableData>
+                        </table>
+                    </ifthen>
+                </product>
+            </function>
+            <function name="aero/coefficient/Cnb_sb">
+                <description>Yaw_moment_due_to_beta_speedbrakes</description>
+                <!-- Speedbrakes 35 deg favorable increment in Cn_beta per rad (NASA TN D-2532 fig. 19 dashed vs solid). -->
+                <product>
+                    <property>aero/qbar-psf</property>
+                    <property>metrics/Sw-sqft</property>
+                    <property>metrics/bw-ft</property>
+                    <property>aero/beta-rad</property>
+                    <property>fcs/speedbrake-pos-norm</property>
                     <table>
-                        <independentVar lookup="row">velocities/mach</independentVar>
-                        <independentVar lookup="column">aero/alpha-deg</independentVar>
+                        <independentVar>velocities/mach</independentVar>
                         <tableData>
-                              4.0000	12.0000	20.0000
-                            0.0000	0.5000	0.5000	0.5000
-                            0.7000	0.4641	0.4641	0.4641
-                            1.0800	0.5558	0.5558	0.5558
-                            1.0900	0.5592	0.4698	0.4698
-                            1.3000	0.6303	0.4417	0.4417
-                            1.5700	0.5787	0.4055	0.4055
-                            1.7300	0.5034	0.3841	0.2750
-                            1.8500	0.4469	0.3680	0.2790
-                            1.8600	0.4439	0.3667	0.2793
-                            2.1900	0.3433	0.3151	0.2902
-                            2.3200	0.3037	0.3096	0.2945
-                            2.8500	0.2693	0.2872	0.3120
-                            3.4800	0.2464	0.2605	0.3328
-                            3.9500	0.2250	0.2406	0.3483
-                            4.1100	0.2177	0.2240	0.3536
-                            4.1600	0.2164	0.2188	0.3552
-                            4.5000	0.2073	0.1833	0.3573
-                            5.1000	0.1913	0.1833	0.3610
-                            5.4000	0.1833	0.1833	0.3610
+                            0.0000	0.0000
+                            1.5000	0.0000
+                            2.0000	0.1146
+                            3.0000	0.2063
+                            4.0000	0.2464
+                            5.0000	0.2865
+                            6.0000	0.2979
                         </tableData>
                     </table>
                 </product>
@@ -1419,27 +2468,45 @@
                     <property>metrics/Sw-sqft</property>
                     <property>metrics/bw-ft</property>
                     <property>fcs/rudder-pos-rad</property>
-                    <!-- Per rad = flight per deg x 57.3, NASA TN D-2532, lower rudder on fig. 23(a) (PDF p. 47),
-                         Cn_dv, no alpha effect in the figure, faired bins per deg (+-0.0005): 0.65 -0.0050, 0.8
-                         -0.0054, 1.03 -0.0057, 1.21 -0.0064, 1.53 -0.0055, 1.85 -0.0050, 2.22 -0.0045, 2.78 -0.0042,
-                         3.39 -0.0035, 4.32 -0.0032, 5.3 -0.0026. M 0: the model's -0.3. -->
-                    <table>
-                        <independentVar>velocities/mach</independentVar>
-                        <tableData>
-                            0.0000	-0.3000
-                            0.6500	-0.2865
-                            0.8000	-0.3094
-                            1.0300	-0.3266
-                            1.2100	-0.3667
-                            1.5300	-0.3151
-                            1.8500	-0.2865
-                            2.2200	-0.2578
-                            2.7800	-0.2406
-                            3.3900	-0.2005
-                            4.3200	-0.1833
-                            5.3000	-0.1490
-                        </tableData>
-                    </table>
+                    <!-- Per rad = flight per deg x 57.3, NASA TN D-2532 fig. 23(a) lower rudder on and fig. 23(b)
+                         lower rudder off (PDF p. 47; upper rudder loses authority at high alpha due to fuselage
+                         blanketing). -->
+                    <ifthen>
+                        <gt><property>fcs/ventral-on</property><value>0.5</value></gt>
+                        <table>
+                            <independentVar>velocities/mach</independentVar>
+                            <tableData>
+                                0.0000	-0.3000
+                                0.6500	-0.2865
+                                0.8000	-0.3094
+                                1.0300	-0.3266
+                                1.2100	-0.3667
+                                1.5300	-0.3151
+                                1.8500	-0.2865
+                                2.2200	-0.2578
+                                2.7800	-0.2406
+                                3.3900	-0.2005
+                                4.3200	-0.1833
+                                5.3000	-0.1490
+                            </tableData>
+                        </table>
+                        <table>
+                            <independentVar lookup="row">velocities/mach</independentVar>
+                            <independentVar lookup="column">aero/alpha-deg</independentVar>
+                            <tableData>
+                                  4.0000	10.0000	16.0000
+                                0.0000	-0.1604	-0.1604	-0.1261
+                                0.8000	-0.1604	-0.1604	-0.1261
+                                1.1000	-0.2063	-0.1891	-0.1604
+                                1.3000	-0.1986	-0.1789	-0.1776
+                                2.0000	-0.1719	-0.1432	-0.1261
+                                3.0000	-0.1375	-0.0974	-0.0688
+                                4.0000	-0.1146	-0.0745	-0.0401
+                                5.0000	-0.0974	-0.0630	-0.0286
+                                6.0000	-0.0859	-0.0573	-0.0286
+                            </tableData>
+                        </table>
+                    </ifthen>
                 </product>
             </function>
         </axis>
