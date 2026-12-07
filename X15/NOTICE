@@ -1,0 +1,52 @@
+The body and control-surface meshes in meshes/ (every file there but x15_gear.glb) are derived from "North American
+X-15 Plane" by cmoreau, published on Sketchfab under the Creative Commons Attribution 4.0 International licence:
+
+  https://sketchfab.com/3d-models/north-american-x-15-plane-bf491206ba844282949734b48b938c53
+  https://creativecommons.org/licenses/by/4.0/
+
+Changes made here: the control surfaces are split off into meshes of their own; the body and the surfaces are brought
+to the X-15's published dimensions, each part reshaped on its own: the fuselage's length from the nose to the base,
+589.6 in, from the flight airplane's contour in Quinn and Olinger, NASA TM X-1705, "Heat-Transfer Measurements
+Obtained on the X-15 Airplane Including Correlations With Wind-Tunnel Results", 1969 (table II), its sections checked
+against the 0.0667-scale model of Hodge and Burbank, NASA TM X-275, "Pressure Distribution of a 0.0667-Scale Model of
+the X-15 Airplane for an Angle-of-Attack Range of 0 to 28 Degrees at Mach Numbers of 2.30, 2.88, and 4.65"; the
+fuselage's width and depth and the spans, chords and sweeps of the wing, the horizontal tail and the fins from
+Jenkins, NASA SP-2007-562, appendix C. The model's stowed main legs are removed, and the body has the nose gear well
+cut into it. The well's lining, in x15_gear.glb, is the body's own skin offset inward and comes under the same
+licence.
+
+The rest of x15_gear.glb, the nose gear, its door, the main legs and skids, is PteroLabs' work, modelled after NASA's
+reports and photographs (NASA does not endorse PteroSim):
+
+  McKay, NASA TM X-207, "Measurements Obtained During the First Landing of the North American X-15 Research
+  Airplane", 1959: the airplane's attitude with the shock struts static and extended (table I).
+
+  McKay and Scott, NASA TM X-518, "Landing-Gear Behavior During Touchdown and Runout for 17 Landings of the X-15
+  Research Airplane", 1961: the gear's layout, the nose strut's 18 in travel and its stowing compressed, the tyre size,
+  the main legs, their drag braces and bungees (fig. 3), the braces' pivots in line with the legs' trunnions (p. 8).
+
+  Wilson, NASA TN D-3331, "Drag and Wear Characteristics of Various Skid Materials on Dissimilar Lakebed Surfaces
+  During the Slideout of the X-15 Airplane", 1966: the main skids and legs.
+
+  McKay and Noll, NASA TN D-3263, "A Summary of the X-15 Landing Loads", 1966: the drag brace (fig. 8).
+
+  Armstrong, AFFTC-TD-69-4 (DTIC AD856451), "Flight Planning and Conduct of the X-15A-2 Envelope Expansion Program",
+  1969: the main gear stowed (fig. 10).
+
+  Jenkins, NASA SP-2007-562, "X-15: Extending the Frontiers of Flight", 2007: the nose gear and its wheels in the
+  photographs on pp. 174 and 178, the drag braces' anchor fittings inside the fuselage (p. 179).
+
+  Storms, "X-15 Hardware Design Challenges", NASA 1991: the nose gear stowed with its strut held short, its pivot
+  over the skin and its door (fig. 17).
+
+  Price, NASA CR-82003, "Design Report - Thermal Protection System X-15A-2", 1968: one nose gear door (table IV-3).
+
+  North American Aviation, T.O. 1X-15-1, X-15 flight manual: the nose gear door, which air on its scoop door opens
+  with the gear, and the main legs turning outward under load on their shock struts (p. 1-37).
+
+  NASA photographs E-5256, E-7411, E-7469 and E-7896, and the Smithsonian National Air and Space Museum's photographs of
+  X-15-1 (56-6670): the gear's place and height under the fuselage, at rest and in flight, the nose door open and
+  closed, the stowed skids and the main legs' fold hinges outside the skin; the skids' walls and the drag brace's rod
+  running into its tube at the skin (E-7896), and the brace's fitting in the skin under the stowed skid (NASM).
+
+The tyre and rim dimensions are those of an 18x4.4 Type VII tyre in the Goodyear Aviation Data Book (2022).

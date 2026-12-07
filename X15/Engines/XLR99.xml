@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!-- Reaction Motors XLR99-RM-1 (NASA Spec. 91M, March 1961; Bellman & DeMar 1961
+     "XLR99 Engine Operating Experience" NTRS 19710070145 p. 2 & Table I; Jenkins
+     NASA SP-2007-562 p. 210). LOX + NH3 at nominal O/F = 1.25:1, Pc = 600 psia,
+     nozzle expansion ratio 9.8:1. Vacuum Isp = 270.0 s at 215.0 lb/s gives
+     50,008 lbf / 232.6 s at SL (Spec 91M: 50,000 lbf / 230 s, PFRT 231 s),
+     56,874 lbf / 264.5 s at 45,000 ft (Spec 91M: 57,000 lbf / 265 s),
+     57,961 lbf at 100,000 ft (SP-2007-562: 57,850 lbf), and ~84 s full burn.
+     Operationally restricted to 40-100% throttle (SP-2007-562 p. 210). -->
+<rocket_engine name="XLR99-RM-1">
+  <isp>                        270.0  </isp>
+  <maxthrottle>                 1.00  </maxthrottle>
+  <minthrottle>                 0.40  </minthrottle>
+  <slfuelflowmax unit="LBS/SEC">  95.56 </slfuelflowmax>
+  <sloxiflowmax unit="LBS/SEC">  119.44 </sloxiflowmax>
+</rocket_engine>
