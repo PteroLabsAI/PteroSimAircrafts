@@ -81,6 +81,7 @@ Third-party licences and notices remain in the directories of the relevant aircr
 - `stork` is a JSBSim model of NASA's six-seat Quadrotor reference vehicle in its turboshaft version, written from
   NASA's published design data (Silva et al., AIAA 2018-3847; Johnson, Silva and Solis 2018; NASA's NDARC files) with
   meshes built from NASA's OpenVSP model of it (NASA does not endorse PteroSim). `stork/NOTICE` lists every source.
-- `X15`'s body and control-surface meshes are derived from [North American X-15 Plane](https://sketchfab.com/3d-models/north-american-x-15-plane-bf491206ba844282949734b48b938c53)
-  by cmoreau, licensed under CC BY 4.0. Its landing gear is modelled after NASA's reports and photographs of the
-  aircraft (NASA does not endorse PteroSim). `X15/NOTICE` lists every source.
+- `X15` and `X15_ventral`'s body and control-surface meshes are derived from [North American X-15 Plane](https://sketchfab.com/3d-models/north-american-x-15-plane-bf491206ba844282949734b48b938c53)
+  by cmoreau, licensed under CC BY 4.0. The landing gear and ventral recovery parachute are modelled after NASA's
+  reports and photographs of the aircraft (NASA does not endorse PteroSim). `X15/NOTICE` and `X15_ventral/NOTICE`
+  list every source.

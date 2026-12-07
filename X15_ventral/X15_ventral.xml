@@ -1,0 +1,443 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="http://jsbsim.sourceforge.net/JSBSim.xsl"?>
+<fdm_config name="X-15 Lower Ventral Fin" version="2.0" release="BETA"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="http://jsbsim.sourceforge.net/JSBSim.xsd">
+
+    <fileheader>
+        <author> PteroLabs </author>
+        <filecreationdate>2026-12-07</filecreationdate>
+        <version>1.0</version>
+        <description> Jettisonable lower movable ventral fin of the North American X-15-1 with pyrotechnic separation pulse and 24-ft recovery parachute </description>
+        <reference refID="NASA-TN-D-3343" author="Edward J. Hopkins, Edwin J. Saltzman, and Donald R. Bellman" title="Flight-Measured Lift and Drag Characteristics of the X-15 Airplane" date="March 1966"/>
+        <reference refID="NASA-SP-2007-562" author="Dennis R. Jenkins" title="X-15: Extending the Frontiers of Flight" date="2007"/>
+        <reference refID="TO-1X-15-1" author="USAF / NASA" title="Utility Flight Manual X-15 Research Airplane" date="1962"/>
+        <reference refID="Knacke-1992" author="T. W. Knacke" title="Parachute Recovery Systems Design Manual (NWC TP 6575)" date="March 1992"/>
+        <note>
+            Geometry matches x15_ventral.glb (derived from X15 lower rudder mesh, centered on its area centroid at
+            4.9915 m aft and 1.4837 m below the X-15 CG). Mass (200 lb) and shell inertia are estimated from the
+            10-deg Inconel-X wedge geometry and packed recovery canopy, as contractor mass logs are unpublished.
+        </note>
+    </fileheader>
+
+    <metrics>
+        <!-- Planform area of the movable lower rudder (NASA TN D-3343 table I); span and chord from x15_ventral.glb. -->
+        <wingarea unit="FT2"> 19.66 </wingarea>
+        <wingspan unit="FT"> 2.21 </wingspan>
+        <chord unit="FT"> 9.29 </chord>
+        <htailarea unit="FT2"> 0 </htailarea>
+        <htailarm unit="FT"> 0 </htailarm>
+        <vtailarea unit="FT2"> 0 </vtailarea>
+        <vtailarm unit="FT"> 0 </vtailarm>
+        <location name="AERORP" unit="IN">
+            <x> 0 </x>
+            <y> 0 </y>
+            <z> 0 </z>
+        </location>
+        <location name="EYEPOINT" unit="IN">
+            <x> 0 </x>
+            <y> 0 </y>
+            <z> 0 </z>
+        </location>
+        <location name="VRP" unit="IN">
+            <x> 0 </x>
+            <y> 0 </y>
+            <z> 0 </z>
+        </location>
+    </metrics>
+
+    <mass_balance negated_crossproduct_inertia="true">
+        <!-- Shell inertia of x15_ventral.glb about its area centroid at 200 lb (6.216 slug), body axes. -->
+        <ixx unit="SLUG*FT2"> 5.1 </ixx>
+        <iyy unit="SLUG*FT2"> 39.7 </iyy>
+        <izz unit="SLUG*FT2"> 37.6 </izz>
+        <ixy unit="SLUG*FT2"> 0 </ixy>
+        <ixz unit="SLUG*FT2"> 0.4 </ixz>
+        <iyz unit="SLUG*FT2"> 0 </iyz>
+        <!-- Estimated: 76.7 ft2 Inconel-X / titanium hot wedge shell + actuator fittings + packed 24-ft chute. -->
+        <emptywt unit="LBS"> 200.0 </emptywt>
+        <location name="CG" unit="IN">
+            <x> 0 </x>
+            <y> 0 </y>
+            <z> 0 </z>
+        </location>
+    </mass_balance>
+
+    <ground_reactions>
+        <!-- Four bottom-edge skidding contacts on x15_ventral.glb (z = -15.56 in below centroid; spring 600 lb/ft gives
+             ~1 in static deflection at 50 lb/corner; damping 80 lb/(ft/s) gives zeta ~1.3, well below 240 Hz Euler limit). -->
+        <contact type="BOGEY" name="Fwd_Left">
+            <location unit="IN"><x> -54.0 </x><y> -2.5 </y><z> -15.56 </z></location>
+            <static_friction> 0.8 </static_friction>
+            <dynamic_friction> 0.6 </dynamic_friction>
+            <rolling_friction> 0.6 </rolling_friction>
+            <spring_coeff unit="LBS/FT"> 600 </spring_coeff>
+            <damping_coeff unit="LBS/FT/SEC"> 80 </damping_coeff>
+            <max_steer unit="DEG"> 0.0 </max_steer>
+            <brake_group> NONE </brake_group>
+            <retractable> 0 </retractable>
+        </contact>
+        <contact type="BOGEY" name="Fwd_Right">
+            <location unit="IN"><x> -54.0 </x><y> 2.5 </y><z> -15.56 </z></location>
+            <static_friction> 0.8 </static_friction>
+            <dynamic_friction> 0.6 </dynamic_friction>
+            <rolling_friction> 0.6 </rolling_friction>
+            <spring_coeff unit="LBS/FT"> 600 </spring_coeff>
+            <damping_coeff unit="LBS/FT/SEC"> 80 </damping_coeff>
+            <max_steer unit="DEG"> 0.0 </max_steer>
+            <brake_group> NONE </brake_group>
+            <retractable> 0 </retractable>
+        </contact>
+        <contact type="BOGEY" name="Aft_Left">
+            <location unit="IN"><x> 36.0 </x><y> -10.5 </y><z> -15.56 </z></location>
+            <static_friction> 0.8 </static_friction>
+            <dynamic_friction> 0.6 </dynamic_friction>
+            <rolling_friction> 0.6 </rolling_friction>
+            <spring_coeff unit="LBS/FT"> 600 </spring_coeff>
+            <damping_coeff unit="LBS/FT/SEC"> 80 </damping_coeff>
+            <max_steer unit="DEG"> 0.0 </max_steer>
+            <brake_group> NONE </brake_group>
+            <retractable> 0 </retractable>
+        </contact>
+        <contact type="BOGEY" name="Aft_Right">
+            <location unit="IN"><x> 36.0 </x><y> 10.5 </y><z> -15.56 </z></location>
+            <static_friction> 0.8 </static_friction>
+            <dynamic_friction> 0.6 </dynamic_friction>
+            <rolling_friction> 0.6 </rolling_friction>
+            <spring_coeff unit="LBS/FT"> 600 </spring_coeff>
+            <damping_coeff unit="LBS/FT/SEC"> 80 </damping_coeff>
+            <max_steer unit="DEG"> 0.0 </max_steer>
+            <brake_group> NONE </brake_group>
+            <retractable> 0 </retractable>
+        </contact>
+    </ground_reactions>
+
+    <propulsion/>
+
+    <external_reactions>
+        <!-- Recovery parachute: 24-ft diameter ring-slot canopy (S = 452.4 ft2, Cd = 0.90, Knacke 1992);
+             terminal descent at 200 lb sea level = 20.3 ft/s (6.2 m/s). Attached at the top seam (z = +10.93 in)
+             so pendulum torque keeps the fin upright beneath the canopy. -->
+        <force name="parachute" frame="WIND">
+            <function>
+                <product>
+                    <property>aero/qbar-psf</property>
+                    <property>fcs/chute-reef-pos-norm</property>
+                    <value>0.90</value>
+                    <value>452.4</value>
+                </product>
+            </function>
+            <location unit="IN">
+                <x> 0 </x>
+                <y> 0 </y>
+                <z> 10.93 </z>
+            </location>
+            <direction>
+                <x> -1 </x>
+                <y> 0 </y>
+                <z> 0 </z>
+            </direction>
+        </force>
+
+        <!-- Pyrotechnic separation charge pulse: 600 lbf downward (+Z body) for 0.05 s (~30 lbf*s impulse -> ~1.5 m/s
+             clean initial separation away from the X-15 tail cone, T.O. 1X-15-1). -->
+        <force name="pyro_kick" frame="BODY">
+            <function>
+                <product>
+                    <property>fcs/ventral-pyro-pulse</property>
+                    <value>600.0</value>
+                </product>
+            </function>
+            <location unit="IN">
+                <x> 0 </x>
+                <y> 0 </y>
+                <z> 10.93 </z>
+            </location>
+            <direction>
+                <x> 0 </x>
+                <y> 0 </y>
+                <z> 1 </z>
+            </direction>
+        </force>
+    </external_reactions>
+
+    <flight_control name="X-15 Ventral Recovery">
+        <!-- Manual trigger (0/1) and automatic subsonic free-fall separation detection (1=armed). -->
+        <property value="0">fcs/chute-cmd-norm</property>
+        <property value="1">fcs/chute-auto-arm</property>
+        <property value="0">fcs/ventral-separated</property>
+        <property value="0">fcs/ventral-landed</property>
+        <property value="0">fcs/chute-reef-pos-norm</property>
+
+        <channel name="Separation and Parachute">
+            <!-- While locked to the X-15 on subsonic approach (<12,000 ft AGL, M < 0.7), gripper constraint rows
+                 enter FGAccelerations::vFrictionForces (forces/fb*-gear-lbs, |F_pin| ~ 200-500 lbf) and any hull
+                 contact enters FGExternalReactions (forces/fb*-external-lbs). When the locks open, both drop to
+                 0 lbf regardless of alpha, beta, or bank angle; a windup-free 0.10 s lag filter (>= 0.60 -> ~92 ms)
+                 latches separation cleanly after arbitrarily long carried flight. -->
+            <fcs_function name="fcs/ventral-freefall-now">
+                <function>
+                    <ifthen>
+                        <and>
+                            <gt><property>fcs/chute-auto-arm</property><value>0.5</value></gt>
+                            <lt><property>gear/unit[0]/WOW</property><value>0.5</value></lt>
+                            <lt><property>gear/unit[2]/WOW</property><value>0.5</value></lt>
+                            <gt><property>position/h-agl-ft</property><value>20.0</value></gt>
+                            <lt><property>position/h-agl-ft</property><value>12000.0</value></lt>
+                            <lt><property>velocities/mach</property><value>0.7</value></lt>
+                            <lt>
+                                <sum>
+                                    <product>
+                                        <property>forces/fbx-gear-lbs</property>
+                                        <property>forces/fbx-gear-lbs</property>
+                                    </product>
+                                    <product>
+                                        <property>forces/fby-gear-lbs</property>
+                                        <property>forces/fby-gear-lbs</property>
+                                    </product>
+                                    <product>
+                                        <property>forces/fbz-gear-lbs</property>
+                                        <property>forces/fbz-gear-lbs</property>
+                                    </product>
+                                    <product>
+                                        <property>forces/fbx-external-lbs</property>
+                                        <property>forces/fbx-external-lbs</property>
+                                    </product>
+                                    <product>
+                                        <property>forces/fby-external-lbs</property>
+                                        <property>forces/fby-external-lbs</property>
+                                    </product>
+                                    <product>
+                                        <property>forces/fbz-external-lbs</property>
+                                        <property>forces/fbz-external-lbs</property>
+                                    </product>
+                                </sum>
+                                <value>100.0</value>
+                            </lt>
+                        </and>
+                        <value>1.0</value>
+                        <value>0.0</value>
+                    </ifthen>
+                </function>
+            </fcs_function>
+
+            <lag_filter name="fcs/ventral-freefall-filt">
+                <input>fcs/ventral-freefall-now</input>
+                <c1>10.0</c1>
+            </lag_filter>
+
+            <switch name="fcs/ventral-separated-latch">
+                <default value="0.0"/>
+                <test logic="OR" value="1.0">
+                    fcs/ventral-separated gt 0.5
+                    fcs/chute-cmd-norm gt 0.5
+                    fcs/ventral-freefall-filt ge 0.60
+                </test>
+                <output>fcs/ventral-separated</output>
+            </switch>
+
+            <integrator name="fcs/ventral-sep-time-sec">
+                <input>fcs/ventral-separated</input>
+                <c1>1.0</c1>
+                <clipto><min>0.0</min><max>1000.0</max></clipto>
+            </integrator>
+
+            <!-- 50 ms pyrotechnic separation pulse and 0.30 s visual trigger (1 -> 0) for future Niagara FX. -->
+            <fcs_function name="fcs/ventral-pyro-pulse">
+                <function>
+                    <ifthen>
+                        <and>
+                            <gt><property>fcs/ventral-separated</property><value>0.5</value></gt>
+                            <le><property>fcs/ventral-sep-time-sec</property><value>0.05</value></le>
+                        </and>
+                        <value>1.0</value>
+                        <value>0.0</value>
+                    </ifthen>
+                </function>
+            </fcs_function>
+
+            <fcs_function name="fcs/ventral-pyro-fx">
+                <function>
+                    <ifthen>
+                        <and>
+                            <gt><property>fcs/ventral-separated</property><value>0.5</value></gt>
+                            <lt><property>fcs/ventral-sep-time-sec</property><value>0.30</value></lt>
+                        </and>
+                        <difference>
+                            <value>1.0</value>
+                            <quotient><property>fcs/ventral-sep-time-sec</property><value>0.30</value></quotient>
+                        </difference>
+                        <value>0.0</value>
+                    </ifthen>
+                </function>
+            </fcs_function>
+
+            <!-- Collapse canopy once the ventral fin touches down on the lakebed. -->
+            <switch name="fcs/ventral-landed-latch">
+                <default value="0.0"/>
+                <test logic="OR" value="1.0">
+                    fcs/ventral-landed gt 0.5
+                </test>
+                <test logic="AND" value="1.0">
+                    fcs/ventral-sep-time-sec gt 2.5
+                    gear/unit[0]/WOW gt 0.5
+                </test>
+                <test logic="AND" value="1.0">
+                    fcs/ventral-sep-time-sec gt 2.5
+                    gear/unit[2]/WOW gt 0.5
+                </test>
+                <output>fcs/ventral-landed</output>
+            </switch>
+
+            <!-- 0.8 s separation clear-of-tail delay -> 0.5 s reefed stage (0.35) -> full inflation (1.0). -->
+            <fcs_function name="fcs/chute-target">
+                <function>
+                    <ifthen>
+                        <or>
+                            <gt><property>fcs/ventral-landed</property><value>0.5</value></gt>
+                            <lt><property>fcs/ventral-sep-time-sec</property><value>0.8</value></lt>
+                        </or>
+                        <value>0.0</value>
+                        <ifthen>
+                            <lt><property>fcs/ventral-sep-time-sec</property><value>1.3</value></lt>
+                            <value>0.35</value>
+                            <value>1.0</value>
+                        </ifthen>
+                    </ifthen>
+                </function>
+            </fcs_function>
+
+            <!-- Smooth rate-limited canopy inflation/collapse (1.5 s full traverse; integrator resets cleanly on ResetToIC)
+                 driving both drag force and x15_chute.glb ChuteDeploy clip. -->
+            <fcs_function name="fcs/chute-reef-rate">
+                <function>
+                    <min>
+                        <max>
+                            <product>
+                                <difference>
+                                    <property>fcs/chute-target</property>
+                                    <property>fcs/chute-reef-pos-norm</property>
+                                </difference>
+                                <value>40.0</value>
+                            </product>
+                            <value>-0.666667</value>
+                        </max>
+                        <value>0.666667</value>
+                    </min>
+                </function>
+            </fcs_function>
+
+            <integrator name="fcs/chute-inflation">
+                <input>fcs/chute-reef-rate</input>
+                <c1>1.0</c1>
+                <clipto><min>0.0</min><max>1.0</max></clipto>
+                <output>fcs/chute-reef-pos-norm</output>
+            </integrator>
+        </channel>
+    </flight_control>
+
+    <aerodynamics>
+        <!-- All-attitude (+-180 deg) trigonometric aerodynamics for a 10-deg blunt wedge fin (chosen, no wind-tunnel
+             free-tumbling dataset): bounded at every alpha/beta including vertical descent under the canopy. -->
+        <axis name="DRAG">
+            <function name="aero/force/Drag_wedge">
+                <product>
+                    <property>aero/qbar-psf</property>
+                    <property>metrics/Sw-sqft</property>
+                    <sum>
+                        <value>0.08</value>
+                        <product>
+                            <value>1.12</value>
+                            <pow><sin><property>aero/alpha-rad</property></sin><value>2</value></pow>
+                        </product>
+                        <product>
+                            <value>1.12</value>
+                            <pow><sin><property>aero/beta-rad</property></sin><value>2</value></pow>
+                        </product>
+                    </sum>
+                </product>
+            </function>
+        </axis>
+
+        <axis name="LIFT">
+            <!-- Slender-body lift on the narrow top/bottom faces (AR ~ 0.13, ~11 ft2 planform / 19.66 ft2 side ref). -->
+            <function name="aero/force/Lift_wedge">
+                <product>
+                    <property>aero/qbar-psf</property>
+                    <property>metrics/Sw-sqft</property>
+                    <value>0.06</value>
+                    <sin><product><value>2.0</value><property>aero/alpha-rad</property></product></sin>
+                </product>
+            </function>
+        </axis>
+
+        <axis name="SIDE">
+            <function name="aero/force/Side_wedge">
+                <product>
+                    <property>aero/qbar-psf</property>
+                    <property>metrics/Sw-sqft</property>
+                    <value>-1.40</value>
+                    <sin><product><value>2.0</value><property>aero/beta-rad</property></product></sin>
+                </product>
+            </function>
+        </axis>
+
+        <axis name="ROLL">
+            <!-- Aero roll damping + canopy shroud sway damping; speed floor 10 ft/s keeps rates finite near rest. -->
+            <function name="aero/moment/Roll_damp">
+                <product>
+                    <property>aero/qbar-psf</property>
+                    <property>metrics/Sw-sqft</property>
+                    <property>metrics/cbarw-ft</property>
+                    <property>velocities/p-aero-rad_sec</property>
+                    <quotient>
+                        <property>metrics/cbarw-ft</property>
+                        <max><property>velocities/vt-fps</property><value>10.0</value></max>
+                    </quotient>
+                    <sum>
+                        <value>-0.40</value>
+                        <product><value>-3.50</value><property>fcs/chute-reef-pos-norm</property></product>
+                    </sum>
+                </product>
+            </function>
+        </axis>
+
+        <axis name="PITCH">
+            <function name="aero/moment/Pitch_damp">
+                <product>
+                    <property>aero/qbar-psf</property>
+                    <property>metrics/Sw-sqft</property>
+                    <property>metrics/cbarw-ft</property>
+                    <property>velocities/q-aero-rad_sec</property>
+                    <quotient>
+                        <property>metrics/cbarw-ft</property>
+                        <max><property>velocities/vt-fps</property><value>10.0</value></max>
+                    </quotient>
+                    <sum>
+                        <value>-0.60</value>
+                        <product><value>-4.00</value><property>fcs/chute-reef-pos-norm</property></product>
+                    </sum>
+                </product>
+            </function>
+        </axis>
+
+        <axis name="YAW">
+            <function name="aero/moment/Yaw_damp">
+                <product>
+                    <property>aero/qbar-psf</property>
+                    <property>metrics/Sw-sqft</property>
+                    <property>metrics/cbarw-ft</property>
+                    <property>velocities/r-aero-rad_sec</property>
+                    <quotient>
+                        <property>metrics/cbarw-ft</property>
+                        <max><property>velocities/vt-fps</property><value>10.0</value></max>
+                    </quotient>
+                    <sum>
+                        <value>-0.60</value>
+                        <product><value>-2.50</value><property>fcs/chute-reef-pos-norm</property></product>
+                    </sum>
+                </product>
+            </function>
+        </axis>
+    </aerodynamics>
+</fdm_config>

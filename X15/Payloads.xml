@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<!--
+  Three pyrotechnic ventral-fin locks on the seam beneath the fixed lower stub (Z = -1.206 m, X from -3.15 to
+  -5.98 m aft of CG): a triangle off one line holds X15_ventral rigidly (6-DOF 3-2-1 rows) and releases all
+  three on one step.
+-->
+<payloads>
+  <gripper name="ventral_fwd" xyz="-3.50 0 -1.21" rpy="0 0 0" radius="0.35"/>
+  <gripper name="ventral_aft_left" xyz="-5.75 -0.24 -1.21" rpy="0 0 0" radius="0.35"/>
+  <gripper name="ventral_aft_right" xyz="-5.75 0.24 -1.21" rpy="0 0 0" radius="0.35"/>
+  <binding stack="ArduPilot" channel="5" type="Gripper" gripper="ventral_fwd" in="-1 1" label="ventral_jettison"/>
+  <binding stack="ArduPilot" channel="5" type="Gripper" gripper="ventral_aft_left" in="-1 1" label="ventral_jettison"/>
+  <binding stack="ArduPilot" channel="5" type="Gripper" gripper="ventral_aft_right" in="-1 1" label="ventral_jettison"/>
+</payloads>

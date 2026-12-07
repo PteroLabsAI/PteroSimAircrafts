@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<visual>
+  <!-- Lower ventral fin centered on its area centroid (4.9915 m aft, 1.4837 m below the X-15 CG).
+       x15_chute.glb deploys a 24-ft NASA orange-and-white ring-slot canopy on fcs/chute-reef-pos-norm. -->
+  <fixture file="meshes/x15_ventral.glb" xyz="0 0 0" rpy="0 0 90"/>
+  <fixture file="meshes/x15_chute.glb" xyz="0 0 0.27" rpy="0 0 90" animation="ChuteDeploy" source="fcs/chute-reef-pos-norm" input="0 1"/>
+</visual>
