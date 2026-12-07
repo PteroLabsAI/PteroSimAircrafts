@@ -864,6 +864,37 @@
                 <output>fcs/throttle-pos-norm[0]</output>
             </actuator>
 
+            <!-- Plume expansion 0..1 from F_vac / (A_e * P_amb) (NTRS 19710070145 p. 216: XLR99 expands to 19,000 ft
+                 ambient pressure = 1014 psf, design ratio = 58050 / (3.80 * 1014) = 15.06 -> 0; full fan at 100x = 1506 -> 1). -->
+            <fcs_function name="fcs/xlr99-plume-expansion">
+                <function>
+                    <max>
+                        <value>0.0</value>
+                        <min>
+                            <value>1.0</value>
+                            <quotient>
+                                <difference>
+                                    <sqrt>
+                                        <quotient>
+                                            <property>propulsion/engine[0]/vacuum-thrust_lbs</property>
+                                            <product>
+                                                <property>propulsion/engine[0]/nozzle-area-sqft</property>
+                                                <max>
+                                                    <property>atmosphere/P-psf</property>
+                                                    <value>1.0</value>
+                                                </max>
+                                            </product>
+                                        </quotient>
+                                    </sqrt>
+                                    <value>3.88</value>
+                                </difference>
+                                <value>34.93</value>
+                            </quotient>
+                        </min>
+                    </max>
+                </function>
+            </fcs_function>
+
             <!-- Emergency jettison drains LOX (83.62 lb/s = 10,034/120) and NH3 (68.33 lb/s = 8,199/120) outer to
                  inner toward the CG over 120 s (T.O. 1X-15-1 Section III; SP-2007-562 p. 200). Every tank external
                  flow is written every step so ResetToInitialConditions leaves no stale drain rate. -->
