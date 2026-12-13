@@ -12,7 +12,6 @@
         <reference refID="NASA-TN-D-3343" author="Edward J. Hopkins, Edwin J. Saltzman, and Donald R. Bellman" title="Flight-Measured Lift and Drag Characteristics of the X-15 Airplane" date="March 1966"/>
         <reference refID="NASA-SP-2007-562" author="Dennis R. Jenkins" title="X-15: Extending the Frontiers of Flight" date="2007"/>
         <reference refID="TO-1X-15-1" author="USAF / NASA" title="Utility Flight Manual X-15 Research Airplane" date="1962"/>
-        <reference refID="Knacke-1992" author="T. W. Knacke" title="Parachute Recovery Systems Design Manual (NWC TP 6575)" date="March 1992"/>
         <note>
             Geometry matches x15_ventral.glb (derived from X15 lower rudder mesh, centered on its area centroid at
             4.9915 m aft and 1.4837 m below the X-15 CG). Mass (192.6 lb) and shell inertia are estimated from the
