@@ -1686,7 +1686,7 @@
                 </traverse>
                 <output>gear/gear-pos-norm</output>
             </kinematic>
-            <!-- x15_gear.glb's GearExtension plays the drawn nose strut's travel, its 18 in stroke (1.5 ft, NASA TM
+            <!-- x15_gear_nose.glb's GearExtension plays the drawn nose strut's travel, its 18 in stroke (1.5 ft, NASA TM
                  X-518 p. 5), over gear-pos-norm 1 to 0.875, the legs and the door still, so the clip stands at the
                  lesser of gear-pos-norm and the strut's stroke: a gear raised on the ground folds on from the stroke it
                  had, which JSBSim stops updating below gear-pos-norm 0.99 (FGLGear). The nose contact's compression c
@@ -1740,6 +1740,82 @@
                             </product>
                         </difference>
                     </min>
+                </function>
+            </fcs_function>
+            <!-- x15_gear_skid_{left,right}.glb's GearExtension maps 0..0.875 to stow..uncompressed down and 0.875..1 to
+                 0..16 in (1.333333 ft: 14.50 in oleo per NASA TM X-518 fig. 3(b) plus 1.50 in structure compliance)
+                 vertical skid rise by outward trunnion swing; fading over gear-pos-norm 0.9..1 drops frozen compression
+                 if the gear is raised on the ground. -->
+            <fcs_function name="fcs/x15-visual-skid-left-pos">
+                <function>
+                    <sum>
+                        <product>
+                            <value>0.875</value>
+                            <property>gear/gear-pos-norm</property>
+                        </product>
+                        <product>
+                            <value>0.125</value>
+                            <min>
+                                <value>1</value>
+                                <max>
+                                    <value>0</value>
+                                    <quotient>
+                                        <difference>
+                                            <property>gear/gear-pos-norm</property>
+                                            <value>0.9</value>
+                                        </difference>
+                                        <value>0.1</value>
+                                    </quotient>
+                                </max>
+                            </min>
+                            <min>
+                                <value>1</value>
+                                <max>
+                                    <value>0</value>
+                                    <quotient>
+                                        <property>gear/unit[1]/compression-ft</property>
+                                        <value>1.333333</value>
+                                    </quotient>
+                                </max>
+                            </min>
+                        </product>
+                    </sum>
+                </function>
+            </fcs_function>
+            <fcs_function name="fcs/x15-visual-skid-right-pos">
+                <function>
+                    <sum>
+                        <product>
+                            <value>0.875</value>
+                            <property>gear/gear-pos-norm</property>
+                        </product>
+                        <product>
+                            <value>0.125</value>
+                            <min>
+                                <value>1</value>
+                                <max>
+                                    <value>0</value>
+                                    <quotient>
+                                        <difference>
+                                            <property>gear/gear-pos-norm</property>
+                                            <value>0.9</value>
+                                        </difference>
+                                        <value>0.1</value>
+                                    </quotient>
+                                </max>
+                            </min>
+                            <min>
+                                <value>1</value>
+                                <max>
+                                    <value>0</value>
+                                    <quotient>
+                                        <property>gear/unit[2]/compression-ft</property>
+                                        <value>1.333333</value>
+                                    </quotient>
+                                </max>
+                            </min>
+                        </product>
+                    </sum>
                 </function>
             </fcs_function>
         </channel>

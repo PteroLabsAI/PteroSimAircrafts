@@ -1,4 +1,4 @@
-The body and control-surface meshes in meshes/ (every file there but x15_gear.glb) are derived from "North American
+The body and control-surface meshes in meshes/ (every file there except x15_gear_*.glb) are derived from "North American
 X-15 Plane" by cmoreau, published on Sketchfab under the Creative Commons Attribution 4.0 International licence (the
 jettisonable lower ventral rudder mesh lives in the sibling X15_ventral vehicle):
 
@@ -13,11 +13,11 @@ against the 0.0667-scale model of Hodge and Burbank, NASA TM X-275, "Pressure Di
 the X-15 Airplane for an Angle-of-Attack Range of 0 to 28 Degrees at Mach Numbers of 2.30, 2.88, and 4.65"; the
 fuselage's width and depth and the spans, chords and sweeps of the wing, the horizontal tail and the fins from
 Jenkins, NASA SP-2007-562, appendix C. The model's stowed main legs are removed, and the body has the nose gear well
-cut into it. The well's lining, in x15_gear.glb, is the body's own skin offset inward and comes under the same
+cut into it. The well's lining, in x15_gear_nose.glb, is the body's own skin offset inward and comes under the same
 licence.
 
-The rest of x15_gear.glb, the nose gear, its door, the main legs and skids, is PteroLabs' work, modelled after NASA's
-reports and photographs (NASA does not endorse PteroSim):
+The rest of x15_gear_nose.glb, together with x15_gear_skid_left.glb and x15_gear_skid_right.glb (the nose gear, its door,
+the main legs and skids), is PteroLabs' work, modelled after NASA's reports and photographs (NASA does not endorse PteroSim):
 
   McKay, NASA TM X-207, "Measurements Obtained During the First Landing of the North American X-15 Research
   Airplane", 1959: the airplane's attitude with the shock struts static and extended (table I).

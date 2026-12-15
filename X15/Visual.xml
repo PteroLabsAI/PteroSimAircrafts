@@ -8,7 +8,9 @@
   <surface file="meshes/x15_elevon_left.glb" xyz="4.6443 1.1056 -0.0289" rpy="0 0 90" source="fcs/x15-visual-left-tail-deg" axis="0 -1 0" hinge="-4.6443 -1.1056 0.0289" limit="35"/>
   <surface file="meshes/x15_elevon_right.glb" xyz="4.6443 -1.1056 -0.0289" rpy="0 0 90" source="fcs/x15-visual-right-tail-deg" axis="0 -1 0" hinge="-4.6443 1.1056 0.0289" limit="35"/>
   <surface file="meshes/x15_rudder_upper.glb" xyz="4.7923 0 -1.1494" rpy="0 0 90" source="fcs/x15-visual-rudder-deg" axis="0 0 -1" hinge="-4.7923 0 1.1494" limit="7.5"/>
-  <fixture file="meshes/x15_gear.glb" xyz="0 0 0" rpy="0 0 90" animation="GearExtension" source="fcs/x15-visual-gear-pos" input="1 0"/>
+  <fixture file="meshes/x15_gear_nose.glb" xyz="0 0 0" rpy="0 0 90" animation="GearExtension" source="fcs/x15-visual-gear-pos" input="1 0"/>
+  <fixture file="meshes/x15_gear_skid_left.glb" xyz="0 0 0" rpy="0 0 90" animation="GearExtension" source="fcs/x15-visual-skid-left-pos" input="1 0"/>
+  <fixture file="meshes/x15_gear_skid_right.glb" xyz="0 0 0" rpy="0 0 90" animation="GearExtension" source="fcs/x15-visual-skid-right-pos" input="1 0"/>
   <!-- XLR99 exhaust exits aft (-X) at the nozzle lip (-6.37 m); NS_RocketPlume emits along +X so yaw 180 points aft. -->
   <effect asset="/Game/PteroSim/FX/NS_RocketPlume" xyz="-6.37 0 0" rpy="0 0 180">
     <param name="Thrust" source="propulsion/engine[0]/thrust-lbs" input="0 58050"/>
