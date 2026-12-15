@@ -65,3 +65,13 @@ param set-default NAV_LOITER_RAD 3500
 param set-default MIS_TAKEOFF_ALT 150
 param set-default RWTO_TKOFF 1
 param set-default RWTO_PSP 5
+# Started in flight: a disarmed fixed wing counts as landed and at rest (FixedwingLandDetector), so the GNSS drift and speed checks
+# (GNSS_CHECK bits 5-8) would keep GNSS out of the estimator, and drifting off its setpoint while disarmed would block the arm.
+param set-default GNSS_CHECK 5663
+param set-default FD_TILT_ERROR -1
+# Flown with no stick: no manual control is ever connected.
+param set-default COM_RC_IN_MODE 4
+# In-flight starts have no initial wind estimate yet, so check only for missing airspeed data.
+param set-default ASPD_DO_CHECKS 1
+# Disable automatic disarmed gyro calibration so steady turns in flight are not learned as gyro offsets (GyroCalibration.cpp).
+param set-default IMU_GYRO_CAL_EN 0
