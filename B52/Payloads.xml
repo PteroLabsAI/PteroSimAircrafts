@@ -5,9 +5,9 @@
   (6-DOF 3-2-1 rows) and releases all three hooks on one step.
 -->
 <payloads>
-  <gripper name="pylon_fwd" xyz="7.156 5.282 -0.78" rpy="0 0 0" radius="0.40" closed="true"/>
-  <gripper name="pylon_aft_left" xyz="3.354 5.082 -0.78" rpy="0 0 0" radius="0.40" closed="true"/>
-  <gripper name="pylon_aft_right" xyz="3.354 5.482 -0.78" rpy="0 0 0" radius="0.40" closed="true"/>
+  <gripper name="pylon_fwd" xyz="5.606 5.282 -0.069" rpy="0 0 0" radius="0.40" closed="true"/>
+  <gripper name="pylon_aft_left" xyz="1.804 5.082 -0.069" rpy="0 0 0" radius="0.40" closed="true"/>
+  <gripper name="pylon_aft_right" xyz="1.804 5.482 -0.069" rpy="0 0 0" radius="0.40" closed="true"/>
   <binding stack="PX4" channel="8" type="Gripper" gripper="pylon_fwd" in="-1 1" label="pylon_release"/>
   <binding stack="PX4" channel="8" type="Gripper" gripper="pylon_aft_left" in="-1 1" label="pylon_release"/>
   <binding stack="PX4" channel="8" type="Gripper" gripper="pylon_aft_right" in="-1 1" label="pylon_release"/>

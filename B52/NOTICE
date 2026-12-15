@@ -35,7 +35,8 @@ flight model remains the B-52F's. NASA does not endorse PteroSim.
 
 The X-15 pylon under the right wing and the notch in the right inboard flap
 are added. The pylon's position follows NASA TN D-723, figure 1(b): the X-15
-hung 17.33 ft right of the centreline with its top 3.58 ft below the wing. Its
+hung 17.33 ft right of the centreline with its centreline 3.58 ft below the
+wing and its upper vertical fin inside the right inboard flap notch. Its
 length, outline, details and three hooks are approximated from NASA
 photographs EC65-885, ECN-14284, EC97-44105-29 and EC01-0079-3. The notch is
 6 ft wide and up to 8 ft deep, ending at the flap's leading edge. FlightGear's
