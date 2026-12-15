@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<!--
+  Three NB-52B X-15 pylon shackle locks under the right wing (X15PylonHook0/1/2Jaw in meshes/flightgear-b52f.glb,
+  17.33 ft = 5.282 m right of centreline): a 3.80 m x 0.40 m non-collinear triangle holds the X-15 rigidly
+  (6-DOF 3-2-1 rows) and releases all three hooks on one step.
+-->
+<payloads>
+  <gripper name="pylon_fwd" xyz="5.606 5.282 -0.069" rpy="0 0 0" radius="0.40" closed="true"/>
+  <gripper name="pylon_aft_left" xyz="1.804 5.082 -0.069" rpy="0 0 0" radius="0.40" closed="true"/>
+  <gripper name="pylon_aft_right" xyz="1.804 5.482 -0.069" rpy="0 0 0" radius="0.40" closed="true"/>
+  <binding stack="PX4" channel="8" type="Gripper" gripper="pylon_fwd" in="-1 1" label="pylon_release"/>
+  <binding stack="PX4" channel="8" type="Gripper" gripper="pylon_aft_left" in="-1 1" label="pylon_release"/>
+  <binding stack="PX4" channel="8" type="Gripper" gripper="pylon_aft_right" in="-1 1" label="pylon_release"/>
+</payloads>
