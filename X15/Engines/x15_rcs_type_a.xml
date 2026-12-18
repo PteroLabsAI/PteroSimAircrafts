@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<!-- X-15-1 Type A nose attitude control rocket (pitch & yaw), 90% H2O2 monopropellant
+     (NASA TN D-2864, Jarvis & Lock 1965, Table I p. 20: nominal rated flow 0.715 lb/s,
+     minimum Isp 159 s at h = 200,000 ft, thrust 113 +- 6 lbf, Pc = 307 psia; proportional
+     metering valve). -->
+<rocket_engine name="X-15 RCS Type A">
+  <isp>                        159.0  </isp>
+  <maxthrottle>                 1.00  </maxthrottle>
+  <minthrottle>                 0.01  </minthrottle>
+  <slfuelflowmax unit="LBS/SEC"> 0.715 </slfuelflowmax>
+</rocket_engine>

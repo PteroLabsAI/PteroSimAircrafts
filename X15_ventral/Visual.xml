@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<visual>
+  <!-- Lower ventral fin centered on its area centroid (4.9915 m aft, 1.4837 m below the X-15 CG). -->
+  <fixture file="meshes/x15_ventral.glb" xyz="0 0 0" rpy="0 0 90"/>
+</visual>
