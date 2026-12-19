@@ -8,9 +8,6 @@
   <gripper name="ventral_fwd" xyz="-3.50 0 -1.21" rpy="0 0 0" radius="0.35" closed="true"/>
   <gripper name="ventral_aft_left" xyz="-5.75 -0.24 -1.21" rpy="0 0 0" radius="0.35" closed="true"/>
   <gripper name="ventral_aft_right" xyz="-5.75 0.24 -1.21" rpy="0 0 0" radius="0.35" closed="true"/>
-  <binding stack="ArduPilot" channel="5" type="Gripper" gripper="ventral_fwd" in="-1 1" label="ventral_jettison"/>
-  <binding stack="ArduPilot" channel="5" type="Gripper" gripper="ventral_aft_left" in="-1 1" label="ventral_jettison"/>
-  <binding stack="ArduPilot" channel="5" type="Gripper" gripper="ventral_aft_right" in="-1 1" label="ventral_jettison"/>
   <binding stack="PX4" channel="5" type="Gripper" gripper="ventral_fwd" in="-1 1" label="ventral_jettison"/>
   <binding stack="PX4" channel="5" type="Gripper" gripper="ventral_aft_left" in="-1 1" label="ventral_jettison"/>
   <binding stack="PX4" channel="5" type="Gripper" gripper="ventral_aft_right" in="-1 1" label="ventral_jettison"/>

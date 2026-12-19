@@ -1,0 +1,47 @@
+# ArduPlane SITL parameters for advanced_plane, flown by PteroSim's Manual on the bundled
+# ArduPlane:
+#   sim_vehicle.py -v ArduPlane --model JSON:<host> --add-param-file=<this file>
+# Self-contained. Trims are JSBSim's at 300 m; lines stay under 99 bytes, as AP_Param reads a
+# defaults file 99 bytes at a time.
+
+# Controls.xml's ArduPilot rows read ArduPlane's own outputs 1-4, aileron, elevator, throttle and
+# rudder (Parameters.cpp:1347-1350), over the sim's full 1000..2000 where its own is 1100..1900
+# (SRV_Channel.cpp:37, 46)
+SERVO1_MIN 1000
+SERVO1_MAX 2000
+SERVO2_MIN 1000
+SERVO2_MAX 2000
+SERVO3_MIN 1000
+SERVO3_MAX 2000
+SERVO4_MIN 1000
+SERVO4_MAX 2000
+# The sim's airspeed comes in the JSON "airspeed" field, which only the SITL sensor reads. It has
+# no offset to learn, and one learnt in the air would read the flight's pressure as zero
+# (AP_Airspeed.cpp:546-553)
+ARSPD_TYPE 100
+ARSPD_USE 1
+ARSPD_SKIP_CAL 1
+# No gyro calibration at boot: started in the air it never sees the aircraft still
+INS_GYR_CAL 0
+# Manual's mode switch: low flies by wire (FBWA, 5), high cruises, holding height and
+# heading (CRUISE, 7)
+FLTMODE1 5
+FLTMODE6 7
+# PX4's defaults for this airframe (FW_AIRSPD_MIN, _TRIM, _MAX); its stall is 7 m/s
+AIRSPEED_MIN 10
+AIRSPEED_CRUISE 15
+AIRSPEED_MAX 20
+# Thrust 104.7 N x throttle^2 against 1.5 N of drag at 15 m/s: sqrt(1.5 / 104.7) = 0.12
+TRIM_THROTTLE 12
+# Its angle of attack in level flight at 15 m/s (JSBSim trim, 1.1 deg)
+PTCH_TRIM_DEG 1
+# FF = 45 / its full-deflection rate, 716 deg/s in roll and 532 in pitch
+# (AP_FW_Controller.cpp:36-105); P and I ArduPlane's defaults scaled with it
+RLL_RATE_FF 0.064
+RLL_RATE_P 0.015
+RLL_RATE_I 0.028
+PTCH_RATE_FF 0.086
+PTCH_RATE_P 0.010
+PTCH_RATE_I 0.037
+# Its elevons already yaw it with the roll (Aero.xml): no rudder mixed in
+KFF_RDDRMIX 0
