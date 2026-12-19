@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<control_bindings stack="PX4">
+<control_bindings stack="PX4" pilot="arduplane">
   <binding channel="0" type="Motor" in="0 1" out="0 1" label="rotor_0"/>
   <binding channel="1" type="Motor" index="1" in="0 1" out="0 1" label="rotor_1"/>
   <binding channel="2" type="Motor" index="2" in="0 1" out="0 1" label="rotor_2"/>
