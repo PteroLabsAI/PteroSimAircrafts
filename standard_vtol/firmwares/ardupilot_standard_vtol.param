@@ -41,3 +41,8 @@ SERVO7_MIN 1000
 SERVO7_MAX 2000
 SERVO8_MIN 1000
 SERVO8_MAX 2000
+
+# Manual's mode switch: low hovers on the lift rotors (QHOVER, 18), high flies on the wing
+# (FBWA, 5)
+FLTMODE1 18
+FLTMODE6 5
