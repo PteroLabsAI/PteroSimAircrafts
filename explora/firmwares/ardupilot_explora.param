@@ -13,6 +13,7 @@
 # SERVO5_TRIM 1552 / SERVO6_TRIM 1495 (the real linkage's standing offset, which would arrive as +0.10 / -0.01 on
 # fcs/servo-0/1-cmd-norm through PWMToServo) are 1500. SERVO6_REVERSED 1 stays: FlightControl.xml's right-elevon gain +1
 # assumes the autopilot has already flipped that channel.
+# FLTMODE1 7 and FLTMODE6 0 are PteroSim Manual's switch, QHOVER 18 and FBWA 5.
 
 # ---- frame: QuadPlane tailsitter, two motors, no thrust vectoring (Q_TAILSIT_VFGAIN = VHGAIN = 0), 60 deg transition angle
 Q_ENABLE 1
