@@ -6,4 +6,5 @@
   <velocityconstant> 12610 </velocityconstant> <!-- rpm/V, identified on the training flights (datasheet 10000) -->
   <coilresistance> 0.52 </coilresistance> <!-- ohm, the winding: Bitcraze 08028-10000KV page, internal resistance 520 mOhm -->
   <noloadcurrent> 0.00 </noloadcurrent> <!-- A, identified on the training flights, at its lower bound (datasheet 0.40 A at 4 V) -->
+  <maxcurrent> 9 </maxcurrent>  <!-- A, no rating found for its ESC: what it draws held at rest with the whole supply across it (throttle-pos-norm 1), a full cell, 4.20 V (Battery.xml, Batteries/LiPo.xml) / coilresistance = 8.1 A rounded up, so the limit never binds and the motor alone sets how fast the rotor answers -->
 </brushless_dc_motor>
