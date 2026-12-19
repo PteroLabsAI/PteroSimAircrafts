@@ -12,5 +12,4 @@
   <coilresistance> 0.117 </coilresistance>    <!-- Ohm, not found: the stock JSBSim F450 value, which names no source -->
   <noloadcurrent> 0.45 </noloadcurrent>       <!-- A, not found: the stock JSBSim F450 value, which names no source -->
   <maxvolts> 14.8 </maxvolts>                 <!-- V, "Max. Thrust 850 g/rotor (14.8 V, Sea Level)", E305 manual -->
-  <maxcurrent> 30 </maxcurrent>  <!-- A, "Max. Allowable Peak Current (3 seconds) 30 A" of its ESC, https://www-v1.dji.com/e305/spec.html -->
 </brushless_dc_motor>
