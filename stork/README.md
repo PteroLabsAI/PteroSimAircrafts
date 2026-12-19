@@ -41,7 +41,8 @@ sim_vehicle.py -v ArduCopter -f quad --model JSON:<host> --add-param-file=firmwa
 
 The turbines run governed from boot. SERVO5 (function 136) holds the drive's governor engaged whether the vehicle is
 armed or not, so the rotors reach speed at flat pitch before the EKF lets it arm, and keep turning after it disarms.
-ArduCopter cannot shut the engines down.
+ArduCopter cannot shut the engines down. Under Manual the bundled ArduCopter flies it with the same parameter file and
+arms without the EKF, within a second of Start: wait 5 s before arming, so the rotors are at speed.
 
 The parameter file tunes the route for passengers: 15 m/s cruise, about 10 deg of tilt or less through turns and
 stops, and a 0.5 m/s descent in LAND. LAND reads its height above home, so to land on a roof, fly to a

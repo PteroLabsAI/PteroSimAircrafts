@@ -13,8 +13,11 @@
   outputs SERVOn_MAX from boot, armed or not (SRV_Channel_aux.cpp), so the rotors reach speed at flat pitch before the EKF lets the machine arm
   (41 s in SITL) and stay governed after it disarms, and ArduCopter's thrust curve holds from its first command. A row tied to arming would run
   the collective to PWM 1940 at 340 rpm (it lifted off at 423 rpm and still made the height), and nothing here needs Lua. ArduCopter
-  cannot shut the engines down. The engine binding, not property=: PteroSim writes each engine's FCS throttle from its engine command every
-  step, over any property binding. Engines 1 and 2, the turbines, need no binding: Systems/stork_drive.xml writes their throttles, and
+  cannot shut the engines down. Under Manual (pilot="arducopter") no EKF waits: manual.parm's AHRS_EKF_TYPE 10 and ARMING_SKIPCHK -1
+  arm it 0.2-0.4 s after SITL boots, and ArduCopter holds the motors only 2 s after arming (ARMING_DELAY_SEC, ArduCopter/motors.cpp:78-94),
+  so arming at once commands collective 2 s into the 4.9 s spin-up, the case the arming-tied row above showed lifting off anyway. Wait 5 s
+  after Manual starts to arm on a governed shaft; no parameter here can make it wait, as manual.parm is read after this vehicle's .param.
+  The engine binding, not property=: PteroSim writes each engine's FCS throttle from its engine command every step, over any property binding. Engines 1 and 2, the turbines, need no binding: Systems/stork_drive.xml writes their throttles, and
   PteroSim starts every engine.
 
   Signs, measured on the FDM alone (trimmed hover at 200 ft, controls frozen, +0.01 rad on one rotor against an unstepped twin, 1 kHz). Moment at 0.05 s, lb ft; ArduPilot's outputs are body FRD, + roll = right down, + pitch = nose UP, + yaw = nose right, and
@@ -28,7 +31,7 @@
   by the engine limit past about 0.42 rad with all four at it (droops to 489 rpm and 6929 lb in total at the stop, sea level). Zero thrust
   at 0.155 rad = PWM 1097; DGW hover at sea level 0.3173 rad = PWM 1522, at 6200 ft 0.3416 rad = PWM 1586.
 -->
-<control_bindings stack="ArduPilot">
+<control_bindings stack="ArduPilot" pilot="arducopter">
   <binding stack="ArduPilot" channel="0" property="propulsion/engine[0]/collective-ctrl-rad" in="0 1" out="0.1175 0.5" label="front_right"/>
   <binding stack="ArduPilot" channel="1" property="propulsion/engine[3]/collective-ctrl-rad" in="0 1" out="0.1175 0.5" label="rear_left"/>
   <binding stack="ArduPilot" channel="2" property="propulsion/engine[1]/collective-ctrl-rad" in="0 1" out="0.1175 0.5" label="front_left"/>
