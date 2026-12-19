@@ -243,10 +243,12 @@ BATT_CAPACITY 5000
 BATT_LOW_VOLT 18.6
 BATT_FS_LOW_ACT 4
 
-# ---- flight modes as flown (dump): 7 CRUISE, 19 QLOITER, 5 FBWA, 17 QSTABILIZE, 12 LOITER, 0 MANUAL
-FLTMODE1 7
+# ---- flight modes as flown (dump): 7 CRUISE, 19 QLOITER, 5 FBWA, 17 QSTABILIZE, 12 LOITER,
+# 0 MANUAL; but Manual's switch flies FLTMODE1 low and FLTMODE6 high, so those two hover on the
+# motors (QHOVER, 18) and fly on the wing (FBWA, 5)
+FLTMODE1 18
 FLTMODE2 19
 FLTMODE3 5
 FLTMODE4 17
 FLTMODE5 12
-FLTMODE6 0
+FLTMODE6 5
