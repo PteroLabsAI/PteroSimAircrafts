@@ -88,9 +88,6 @@ plate's three into collective, longitudinal and lateral cyclic for its rotor. Ya
   external SITL's EKF3 would still be off: it adds a fixed 9.80665 m/s2 gravity (`AP_Math/definitions.h` GRAVITY_MSS)
   and holds its accel bias within `EK3_ACC_BIAS_LIM`, whose documented range ends at 2.5 m/s2, short of the 6.1 m/s2
   Mars leaves. Manual flies on the sim's state, not an EKF (`AHRS_EKF_TYPE 10` in PteroSimHIL's manual.parm).
-- FGRotor's flapping takes no account of `<sense>`, so the two rotors' gyroscopic roll-pitch coupling adds up instead
-  of cancelling (FGRotor.cpp:556-566 at JSBSim d140cd23, a_1 and b_1). On Earth it is about four times the flapping damping: the roll and pitch
-  rate loops in the param file run with no D and 80 Hz filters to keep it from whirling.
 - The motor is far more than hover at Mars density takes; the governor holds the rpm regardless.
 - FGRotor's momentum-theory inflow is singular at zero thrust with no flow through the disc: a rotor held at the
   zero-thrust pitch (12.5 deg root) on the ground and then moved runs away (Earth: NaN within 2 s; Mars: an overspeed
