@@ -20,15 +20,15 @@ initGrnd.xml       standing at the benchmark's site, Lugano
 Controls.xml       autopilot outputs -> motors, PX4 and ArduCopter rows (sidecar)
 Sensors.xml        imu / barometer / gps (sidecar)
 Visual.xml         meshes/: airframe with guards, two propellers, chase camera (sidecar)
-firmwares/         px4_crazyflie_bl (PX4 airframe 22101)
+firmwares/         px4_crazyflie_bl (PX4 airframe 22101), ardupilot_crazyflie_bl.param (ArduCopter)
 LICENSE, NOTICE    GPL-3.0, sources
 ```
 
 ## Run it
 
 PX4: `firmwares/px4_crazyflie_bl` is airframe 22101; install it as a SITL airframe and start with
-`PX4_SYS_AUTOSTART=22101`. ArduCopter takes the motors in this model's order with `FRAME_CLASS 1` and
-`FRAME_TYPE 14` (X, numbered clockwise from front right); no parameter file ships for it.
+`PX4_SYS_AUTOSTART=22101`. ArduCopter: `firmwares/ardupilot_crazyflie_bl.param` sets the frame, the thrust curve, the
+pack and rate gains scaled to its 45 g; PteroSim's Manual flies it on the bundled ArduCopter (`pilot="arducopter"`).
 
 The propeller file uses three FGPropeller features that JSBSim 1.3 does not have: the `C_INPLANE_FORCE` and
 `CT_GROUND_FACTOR` tables, and a rotor inertia below 1e-6 slug ft² taken as given. JSBSim 1.3 reports the tables as

@@ -1,0 +1,46 @@
+# ArduCopter SITL parameters for crazyflie_bl:
+#   sim_vehicle.py -v ArduCopter -f quad --model JSON:<host> --add-param-file=<this>
+# What the frame, the motors, the pack and its 45 g scale are; everything else is ArduCopter's
+# default. With --model JSON the binary loads no frame file, so the frame is here.
+# ArduPilot reads 99 bytes of a line (AP_Param.cpp): keep every line shorter.
+
+# X quad, motors clockwise from front right, 1 and 3 counter-clockwise (AP_MotorsMatrix.cpp
+# setup_quad_matrix, CLOCKWISE_X): Bitcraze's M1-M4, as Controls.xml binds them.
+FRAME_CLASS 1
+FRAME_TYPE 14
+
+# Thrust: bl08028 through Systems/esc.xml on a full pack (Battery.xml starts it full), held
+# down, fitted over MOT_SPIN_MIN..MOT_SPIN_MAX (defaults 0.15, 0.95), least squares: the
+# winding's and the ESC's 1.1 ohm against back-EMF make it concave, expo -0.11, worst 7 % of
+# full thrust at MOT_SPIN_MIN. Full: 213 mN a rotor, T/W 1.93.
+MOT_THST_EXPO -0.11
+# Hover: 45 g (Mass.xml) over four rotors is 110 mN each, duty 0.548, which that curve reads
+# as 0.53. The default 0.35 would sink at take-off until MOT_HOVER_LEARN caught up.
+MOT_THST_HOVER 0.53
+
+# Rate gains: the rate loop's output is normalised thrust (AP_MotorsMatrix.cpp:219, 280), so its
+# loop gain is P times what one unit gives: 467 rad/s2 in roll, 398 in pitch, 44 in yaw here
+# (factors 0.5, thrust at MOT_SPIN_MAX, Mass.xml's inertia, prop5535's kM/kF 5.7 mm), against
+# x500's 202 and 10.6 on ArduCopter's defaults (its prop's C_P D/(2 pi C_T) 16.9 mm, Izz 0.044).
+# Scaled to x500's loop gain. On the defaults it rocks at 148 deg/s rms in the fleet test's
+# hover, on these 0.3 (measured 12-20).
+ATC_RAT_RLL_P 0.058
+ATC_RAT_RLL_I 0.058
+ATC_RAT_RLL_D 0.0016
+ATC_RAT_PIT_P 0.069
+ATC_RAT_PIT_I 0.069
+ATC_RAT_PIT_D 0.0018
+ATC_RAT_YAW_P 0.043
+ATC_RAT_YAW_I 0.0043
+
+# The 1S 350 mAh pack (Battery.xml). PteroSim sends its terminal volts and amps as JSON
+# "battery" (SIM_JSON.h), on the analog pins SITL's board defaults read, so only the monitor
+# type is set.
+BATT_MONITOR 4
+BATT_CAPACITY 350
+# Battery.xml's warn_charge_percent 15 on Batteries/LiPo.xml's curve: 3.66 V at rest. Only a
+# warning: BATT_FS_LOW_ACT stays 0. The default 10.5 V would refuse to arm a 1S pack.
+BATT_LOW_VOLT 3.66
+# A resting volt, so compared with the sag taken out (AP_BattMonitor_Params.h): the 64.5 mOhm
+# cell drops 0.15 V at hover.
+BATT_FS_VOLTSRC 1
