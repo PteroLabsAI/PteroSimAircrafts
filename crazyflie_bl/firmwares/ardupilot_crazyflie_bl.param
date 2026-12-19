@@ -22,7 +22,7 @@ MOT_THST_HOVER 0.53
 # loop gain is P times what one unit gives. Both on a full pack with its sag, at MOT_SPIN_MAX,
 # factors 0.5, rho 1.193: 467 rad/s2 in roll and 398 in pitch here, x500 224 and 223 on
 # ArduCopter's defaults. P, I and D scaled to x500's loop gain: on the defaults it rocks at
-# 148 deg/s rms in the fleet test's hover, on these 0.3 (measured 12-20).
+# 148 deg/s rms in the fleet test's hover, on these 0.24 (measured 12-20).
 ATC_RAT_RLL_P 0.065
 ATC_RAT_RLL_I 0.065
 ATC_RAT_RLL_D 0.0017
