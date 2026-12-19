@@ -6,5 +6,4 @@
   <velocityconstant> 12610 </velocityconstant> <!-- rpm/V, identified on the training flights (datasheet 10000) -->
   <coilresistance> 0.52 </coilresistance> <!-- ohm, the winding: Bitcraze 08028-10000KV page, internal resistance 520 mOhm -->
   <noloadcurrent> 0.00 </noloadcurrent> <!-- A, identified on the training flights, at its lower bound (datasheet 0.40 A at 4 V) -->
-  <maxcurrent> 5 </maxcurrent>  <!-- A, "4 x integrated 1-cell 5A ESCs running BLHeli_S/Bluejay" (Bitcraze, bitcraze.io/products/crazyflie-2-1-brushless/ and its datasheet Rev 3), which says neither continuous nor peak -->
 </brushless_dc_motor>

@@ -7,5 +7,4 @@
   <noloadcurrent> 1.532 </noloadcurrent>
   <!-- 14S rated voltage of the Hobbywing table; Systems/esc_map.xml turns the throttle command into V_motor / 54 -->
   <maxvolts> 54 </maxvolts>
-  <maxcurrent> 80 </maxcurrent>  <!-- A, ESC "Peak current (3 seconds) 80 A (3s)", https://www.hobbywing.com/en/products/x6-plus-g2 -->
 </brushless_dc_motor>

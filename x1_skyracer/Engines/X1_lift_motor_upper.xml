@@ -6,5 +6,4 @@
   <velocityconstant> 5.0923 </velocityconstant>
   <coilresistance unit="OHMS"> 0.06585 </coilresistance>
   <noloadcurrent unit="AMPERES"> 3.757 </noloadcurrent>
-  <maxcurrent unit="AMPERES"> 730 </maxcurrent>  <!-- A, its inverter's limit, 0.06 x 800 V / coilresistance = 728.9 A, and 729.1 A regenerating because Systems/power.xml's upper-noload-rpm 4073.9 rounds Kv x 800 = 4073.8 up, rounded up: twice the rated current (EMRAX 268/348 peak/continuous torque, NOTICE) that Systems/power.xml holds the duty to (drive-headroom), which binds first so the bus power it reads off the duty stays right -->
 </brushless_dc_motor>

@@ -5,5 +5,4 @@
   <coilresistance> 0.10 </coilresistance>       <!-- Ohm, typical 2212 -->
   <noloadcurrent> 0.50 </noloadcurrent>         <!-- A -->
   <maxvolts> 14.8 </maxvolts>                   <!-- 4S LiPo nominal -->
-  <maxcurrent> 148 </maxcurrent>  <!-- A, no rating found for its ESC: what it draws held at rest with the whole supply across it (throttle-pos-norm 1), maxvolts / coilresistance = 148.0 A rounded up, so the limit never binds and the motor alone sets how fast the rotor answers -->
 </brushless_dc_motor>

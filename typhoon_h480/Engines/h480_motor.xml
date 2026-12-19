@@ -1,15 +1,11 @@
 <?xml version='1.0' encoding='utf-8'?>
 <!--
   maxvolts          16.8 V: the POWER 4's four cells full at 4.2 V each (NOTICE).
-  velocityconstant  1000 rpm/V, coilresistance 0.012 ohm, noloadcurrent 0: chosen with the propeller's fit. B&H lists the
-                    motor as 22 x 13 mm, 850 Kv, 200 W at most (bhphotovideo.com/c/product/1311480-REG/yuneec_yuntyhscus_typhoon_h_rtf_in.html/specs), while
-                    Systems/esc_map.xml's full command, 1000 rad/s, takes this propeller 98.63 W: a refit to B&H's motor
-                    moves the map and the propeller with it.
+  velocityconstant  1000 rpm/V, coilresistance 0.012 ohm, noloadcurrent 0: Yuneec publishes no motor data; chosen.
 -->
 <brushless_dc_motor name="h480_motor">
   <maxvolts>16.8</maxvolts>
   <velocityconstant>1000</velocityconstant>
   <coilresistance>0.012</coilresistance>
   <noloadcurrent>0</noloadcurrent>
-  <maxcurrent> 15 </maxcurrent>  <!-- A, its ESC's "Working Current <=15 A" (B&H, bhphotovideo.com/c/product/1311480-REG/yuneec_yuntyhscus_typhoon_h_rtf_in.html/specs), which gives no peak -->
 </brushless_dc_motor>
