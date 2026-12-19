@@ -19,4 +19,5 @@
   <coilresistance> 0.001334 </coilresistance>
   <noloadcurrent> 0.45 </noloadcurrent>
   <maxvolts> 14.8 </maxvolts>
+  <maxcurrent> 11095 </maxcurrent>  <!-- A, no rating found for its ESC: what it draws held at rest with the whole supply across it (throttle-pos-norm 1), maxvolts / coilresistance = 11094.5 A rounded up, so the limit never binds and the motor alone sets how fast the rotor answers -->
 </brushless_dc_motor>
