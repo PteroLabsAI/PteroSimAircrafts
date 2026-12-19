@@ -16,7 +16,7 @@
   cannot shut the engines down. Under Manual (pilot="arducopter") no EKF waits: manual.parm's AHRS_EKF_TYPE 10 and ARMING_SKIPCHK -1
   arm it 0.2-0.4 s after SITL boots, and ArduCopter holds the motors only 2 s after arming (ARMING_DELAY_SEC, ArduCopter/motors.cpp:78-94),
   so arming at once commands collective 2 s into the 4.9 s spin-up, the case the arming-tied row above showed lifting off anyway. Wait 5 s
-  after Manual starts to arm on a governed shaft; no parameter here can make it wait, as manual.parm is read last.
+  after Manual starts to arm on a governed shaft; no parameter here can make it wait, as manual.parm is read after this vehicle's .param.
   The engine binding, not property=: PteroSim writes each engine's FCS throttle from its engine command every step, over any property binding. Engines 1 and 2, the turbines, need no binding: Systems/stork_drive.xml writes their throttles, and
   PteroSim starts every engine.
 

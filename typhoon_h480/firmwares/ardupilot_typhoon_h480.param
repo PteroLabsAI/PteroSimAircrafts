@@ -8,12 +8,6 @@
 FRAME_CLASS 2
 FRAME_TYPE 1
 
-# The full PWM span: the simulator reads a motor as (PWM - 1000) / 1000 (PteroSimHIL
-# ArduPilotProtocol.cpp PWMToMotor), and Systems/esc_map.xml takes 0..1. The default 0 takes
-# RC3's range instead, which is 1100..1900 unless a parm file widens it.
-MOT_PWM_MIN 1000
-MOT_PWM_MAX 2000
-
 # Thrust: Systems/esc_map.xml holds the rotor at command x 1000 rad/s and h480_prop's C_T is one
 # value at rest, so thrust goes as the command squared, 8.55 N a rotor at full. Fitted over
 # MOT_SPIN_MIN..MOT_SPIN_MAX (defaults 0.15, 0.95), least squares: MOT_THST_EXPO 0.647, so the
@@ -26,7 +20,7 @@ MOT_THST_HOVER 0.42
 # Attitude and rate gains stay ArduCopter's defaults, as on x500, whose .param sets none either
 # (SITL's copter-hexa.parm sets only FRAME_CLASS). One unit of roll or pitch output gives this
 # model 161 and 175 rad/s2 (hexa X factors normalised to 0.5, thrust at MOT_SPIN_MAX, Mass.xml's
-# inertia with the pack and the CGO3), x500 202: 0.8 and 0.87 of its loop gain. Not flown yet.
+# inertia with the pack and the CGO3), x500 202: 0.8 and 0.87 of its loop gain.
 
 # The POWER 4 pack (Battery.xml). PteroSim sends its terminal volts and amps as JSON "battery"
 # (SIM_JSON.h), which SITL puts on the analog pins its board defaults read (sitl.h: 13, 12,
@@ -46,11 +40,8 @@ SERVO10_FUNCTION 29
 SERVO10_REVERSED 1
 SERVO10_MIN 1000
 SERVO10_MAX 2000
-LGR_ENABLE 1
-# Deploy at boot: the default (wait for the pilot) leaves the output at the retract end
-# (SRV_Channel.cpp pwm_from_range, reversed). AUTO and GUIDED raise them after take-off, LAND
-# and RTL lower them (LGR_OPTIONS default 3).
-LGR_STARTUP 2
+# Down at boot: before its first move the output sits at SERVO10_MIN (SRV_Channel.cpp
+# pwm_from_range). AUTO and GUIDED raise them after take-off, LAND and RTL lower them.
 
 # The CGO3 as a servo mount (MNT1_TYPE 1) on SERVO7-9, Payloads.xml channels 6-8, the channels
 # PX4 drives it on. MNT1_DEFLT_MODE 2: MAVLink targeting (AP_Mount_Params.cpp). Each MIN/MAX is
