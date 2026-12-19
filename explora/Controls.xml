@@ -20,7 +20,7 @@
   Servo2 (right elevon) on channels 0..3. With the airframe's control-surface torques +1 is trailing edge up on both
   elevons, so the left one lands on servo-0 as is and the right one is inverted (servo-1: +1 = trailing edge down).
 -->
-<control_bindings stack="ArduPilot">
+<control_bindings stack="ArduPilot" pilot="arduplane">
   <binding stack="ArduPilot" channel="4" property="fcs/servo-0-cmd-norm" in="-1 1" out="-1 1" label="elevon_left"/>
   <binding stack="ArduPilot" channel="5" property="fcs/servo-1-cmd-norm" in="-1 1" out="-1 1" label="elevon_right"/>
   <binding stack="ArduPilot" channel="8" type="Motor" index="0" in="0 1" out="0 1" label="motor_left"/>
