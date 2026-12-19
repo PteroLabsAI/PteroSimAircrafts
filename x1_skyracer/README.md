@@ -61,7 +61,7 @@ The model needs PteroLabs' JSBSim fork (PteroLabsAI/jsbsim) for the lift fans' i
 - The fan blades, the motors and the power electronics are sized for this model; they are not X1's. The blades are
   twisted NACA 4409 sections, 13 and 17 per lift pair and 11 per pusher (`Engines/`).
 - The aerodynamics come from a vortex-lattice model and handbook drag, and the airframe is unstable in pitch: it flies
-  on the autopilot, with no Manual pilot in `Controls.xml`.
+  on the autopilot.
 - The lift fans' ram drag grows with speed, so level speed stays well below the design's published estimates, which
   come from a different power model.
 - The attitude gains in `firmwares/` are worked out from the design's inertia and fan lag, not tuned on a craft.
