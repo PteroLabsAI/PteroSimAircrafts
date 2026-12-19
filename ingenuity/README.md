@@ -83,12 +83,10 @@ plate's three into collective, longitudinal and lateral cyclic for its rotor. Ya
 
 - The collective ranges disagree: 0..25 deg of root pitch here against `H_COL_ANG_MAX 15` in the param file.
 - ArduCopter's collective reaches 18.5 deg of root pitch (`H_COL_MAX 1740`), short of the hover on Mars (about
-  21.8 deg, lever 0.75 above): under ArduPilot it hovers on Earth (about 14 deg), not on Mars. A wider collective
-  would not be enough: ArduPilot's EKF integrates a fixed 9.80665 m/s2 gravity (`AP_Math/definitions.h` GRAVITY_MSS,
-  `AP_NavEKF3_core.cpp` delVelNav.z) and holds its accel bias within `EK3_ACC_BIAS_LIM` (2.5 m/s2 at most), short of
-  the 6.1 m/s2 Mars leaves, so Mars under ArduPilot needs a firmware change first.
+  21.8 deg, lever 0.75 above): under ArduPilot it hovers on Earth (about 14 deg), not on Mars. A wider range
+  (`H_COL_MAX`/`H_COL2_MAX` 2000, `H_COL_ANG_MAX 25`) is not flown: no test starts on Mars without its tiles.
 - FGRotor's flapping takes no account of `<sense>`, so the two rotors' gyroscopic roll-pitch coupling adds up instead
-  of cancelling (FGRotor.cpp, a_1 and b_1). On Earth it is about four times the flapping damping: the roll and pitch
+  of cancelling (FGRotor.cpp:556-566 at JSBSim d140cd23, a_1 and b_1). On Earth it is about four times the flapping damping: the roll and pitch
   rate loops in the param file run with no D and 80 Hz filters to keep it from whirling.
 - The motor is far more than hover at Mars density takes; the governor holds the rpm regardless.
 - FGRotor's momentum-theory inflow is singular at zero thrust with no flow through the disc: a rotor held at the

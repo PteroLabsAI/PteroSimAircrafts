@@ -138,7 +138,7 @@ ATC_RAT_PIT_FF 0.15
 ATC_RAT_PIT_P 0.06
 ATC_RAT_PIT_I 0.15
 # Roll and pitch rate damping with little lag: on Earth the rotors' flapping turns a roll rate
-# into a pitch moment (FGRotor.cpp:477-487, the same sign on both rotors), and a loop that lags
+# into a pitch moment (FGRotor.cpp:556-566, the same sign on both rotors), and a loop that lags
 # lets the two axes whirl. Measured in PteroSim at 240 Hz: with D 0.005 and 20 Hz filters it
 # whirls at 12 Hz once off the gear; D 0 and 80 Hz filters keep it level.
 ATC_RAT_RLL_D 0
