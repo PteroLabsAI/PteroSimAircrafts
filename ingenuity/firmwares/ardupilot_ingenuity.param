@@ -1,25 +1,30 @@
-# ArduPilot (ArduCopter heli-dual) SITL parameters for ingenuity (NASA Ingenuity coaxial helicopter):
+# ArduPilot (ArduCopter heli-dual) SITL parameters for ingenuity (NASA Ingenuity coaxial
+# helicopter):
 #   sim_vehicle.py -v ArduCopter -f heli-dual --model JSON:<host> --add-param-file=<this file>
-# Self-contained: with --model JSON the binary loads no frame defaults (standard_vtol / explora convention), so this file
-# carries the two files sim_vehicle would otherwise layer for -f heli-dual (Tools/autotest/pysim/vehicleinfo.json:
-# default_params/copter-heli.parm then default_params/copter-heli-dual.parm, ArduPilot b7ba8bca02, 2025-08-09) with the
-# vehicle's own values last. Everything not listed is ArduCopter's own default.
+# Self-contained: with --model JSON the binary loads no frame defaults (standard_vtol / explora
+# convention), so this file carries the two files sim_vehicle would otherwise layer for -f
+# heli-dual (Tools/autotest/pysim/vehicleinfo.json: default_params/copter-heli.parm then
+# default_params/copter-heli-dual.parm, ArduPilot b7ba8bca02, 2025-08-09) with the vehicle's own
+# values last. Everything not listed is ArduCopter's own default.
 #
-# Vehicle values (the last block; it restates every copter-heli-dual.parm key) are PteroLabs' SITL set for this model:
-# coaxial dual (FRAME_CLASS 11, H_DUAL_MODE 2), yaw by differential collective only (H_YAW_SCALER 0, H_DCP_SCALER -0.25),
-# no weathervaning, and rate gains chosen for the model. Not from NASA: the real Ingenuity flies its own JPL flight
-# software, not ArduPilot.
+# Vehicle values (the last block; it restates every copter-heli-dual.parm key) are PteroLabs' SITL
+# set for this model: coaxial dual (FRAME_CLASS 11, H_DUAL_MODE 2), yaw by differential collective
+# only (H_YAW_SCALER 0, H_DCP_SCALER -0.25), no weathervaning, and rate gains chosen for the
+# model. Not from NASA: the real Ingenuity flies its own JPL flight software, not ArduPilot.
 #
-# Collective: H_COL_ANG_MIN 0 / H_COL_ANG_MAX 15 are the pitch range ArduPilot assumes; Systems/rotor_control.xml maps the
-# same command to 0..25 deg of root pitch (the two disagree, see README.md). H_COL_ZERO_THRST 13.2 is the model's zero
-# thrust, 0.75 x the blade twist, not a NASA number.
+# Collective: H_COL_ANG_MIN 0 / H_COL_ANG_MAX 15 are the pitch range ArduPilot assumes;
+# Systems/rotor_control.xml maps the same command to 0..25 deg of root pitch (the two disagree,
+# see README.md). H_COL_ZERO_THRST 13.2 is the model's zero thrust, 0.75 x the blade twist, not a
+# NASA number.
 #
-# Channel map (channel = SERVOn - 1), the functions heli-dual assigns by default, written out so Controls.xml can cite them:
-#   SERVO1..3 = Motor1..3 (33..35)  swashplate 1 (upper rotor)  -> channels 0..2 -> fcs/upper-swash-servo0..2
-#   SERVO4..6 = Motor4..6 (36..38)  swashplate 2 (lower rotor)  -> channels 3..5 -> fcs/lower-swash-servo0..2
-#   SERVO8    = HeliRSC (31)        rotor speed control         -> channel 7   -> both motors
+# Channel map (SERVOn -> channel n - 1 -> property), the functions heli-dual assigns by default,
+# written out so Controls.xml can cite them:
+#   SERVO1..3 Motor1..3 (33..35)  swashplate 1 (upper rotor)  -> 0..2 -> fcs/upper-swash-servo0..2
+#   SERVO4..6 Motor4..6 (36..38)  swashplate 2 (lower rotor)  -> 3..5 -> fcs/lower-swash-servo0..2
+#   SERVO8    HeliRSC (31)        rotor speed control         -> 7    -> both motors
 
-# ---- ArduPilot default_params/copter-heli.parm (SITL heli defaults; INS offsets make SITL treat the IMU as calibrated)
+# ---- ArduPilot default_params/copter-heli.parm (SITL heli defaults; INS offsets make SITL treat
+# the IMU as calibrated)
 BATT_MONITOR 4.0000
 COMPASS_OFS2_X 5.0000
 COMPASS_OFS2_Y 13.0000
@@ -56,12 +61,12 @@ INS_ACC3SCAL_Z 1.000
 ATC_INPUT_TC 0.20
 ATC_ANG_RLL_P 4
 ATC_RAT_PIT_FLTD 0
-ATC_RAT_PIT_FLTE 20
+# ATC_RAT_PIT_FLTE 20: ingenuity's own value below
 ATC_RAT_PIT_FLTT 20
 ATC_RAT_PIT_ILMI 0.1
 ATC_RAT_PIT_IMAX 0.4
 ATC_RAT_RLL_FLTD 0
-ATC_RAT_RLL_FLTE 20
+# ATC_RAT_RLL_FLTE 20: ingenuity's own value below
 ATC_RAT_RLL_FLTT 20
 ATC_RAT_RLL_ILMI 0.1
 ATC_RAT_RLL_IMAX 0.4
@@ -128,12 +133,24 @@ H_YAW_SCALER 0
 H_CYC_MAX 1000
 ATC_RAT_RLL_FF 0.15
 ATC_RAT_RLL_P 0.06
-ATC_RAT_RLL_D 0.005
 ATC_RAT_RLL_I 0.15
 ATC_RAT_PIT_FF 0.15
 ATC_RAT_PIT_P 0.06
-ATC_RAT_PIT_D 0.005
 ATC_RAT_PIT_I 0.15
+# Roll and pitch rate damping with little lag: on Earth the rotors' flapping turns a roll rate
+# into a pitch moment (FGRotor.cpp:477-487, the same sign on both rotors), and a loop that lags
+# lets the two axes whirl. Measured in PteroSim at 240 Hz: with D 0.005 and 20 Hz filters it
+# whirls at 12 Hz once off the gear; D 0 and 80 Hz filters keep it level.
+ATC_RAT_RLL_D 0
+ATC_RAT_PIT_D 0
+ATC_RAT_RLL_FLTE 80
+ATC_RAT_PIT_FLTE 80
+INS_GYRO_FILTER 80
+# AltHold's vertical acceleration loop a quarter of TradHeli's default (P 0.028, I 0.1,
+# AC_PosControl.cpp:58-69): a degree of collective here is about 10 N on 18 N of weight on Earth,
+# and at the default AltHold swung the collective end to end at 4 Hz (measured in PteroSim)
+PSC_D_ACC_P 0.007
+PSC_D_ACC_I 0.025
 ATC_ANG_PIT_P 4.5
 ATC_ANG_YAW_P 4.5
 ATC_RAT_YAW_D 0.0015

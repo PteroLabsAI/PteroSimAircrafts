@@ -37,8 +37,11 @@
                 PteroSim sets the FCS throttle command and starts the engine on the first command above 0.01; a
                 property= binding would do neither). Above 0.5 Systems/orca_governor.xml holds 243.5 rpm, below it the
                 value is the N1 command, 0 = ground idle. H_RSC_SETPOINT 100 and H_RSC_IDLE 0 use exactly that.
+
+  pilot="arducopter-heli": under Manual the bundled ArduCopter heli flies it with firmwares/ardupilot_orca.param,
+  through the rows that name ArduPilot.
 -->
-<control_bindings stack="ArduPilot">
+<control_bindings stack="ArduPilot" pilot="arducopter-heli">
   <binding stack="ArduPilot" channel="0" property="propulsion/engine[0]/lateral-ctrl-rad" in="-1 1" out="-0.35 0.35" label="h1_roll"/>
   <binding stack="ArduPilot" channel="1" property="propulsion/engine[0]/longitudinal-ctrl-rad" in="-1 1" out="-0.35 0.35" invert="1" label="h1_pitch"/>
   <binding stack="ArduPilot" channel="2" property="propulsion/engine[0]/collective-ctrl-rad" in="0 1" out="0 0.5" label="h1_collective"/>

@@ -11,7 +11,7 @@
     Servo input s in [-1,1]. Inverse demix (undoing 2x-1 transform):
       coll  = (s0 + s1 + s2 + 3) / 6       range [0, 1]
       pitch = (s0 + s1 - 2*s2) / 6          range ~ [-0.45, 0.45]
-      roll  = (-s0 + s1) / 3.464            range ~ [-0.39, 0.39]
+      roll  = (s0 - s1) / 3.464             range ~ [-0.39, 0.39]
 
     Collective demix [0,1] maps to blade root pitch (collective-offset-rad + collective-range-rad * demix, below).
 
@@ -79,17 +79,16 @@
       </function>
     </fcs_function>
 
-    <!-- Lateral (roll) = (-s0 + s1) / 3.464 -->
+    <!-- Lateral (roll) = (s0 - s1) / 3.464: servo 0 is ArduPilot's Motor1 at -60 deg, the left side, which a right roll
+         raises (AP_MotorsHeli_Swash.cpp add_servo_angle, roll factor cos(angle + 90)); positive lateral-ctrl-rad rolls
+         FGRotor right (orca/Controls.xml, measured) -->
     <fcs_function name="fcs/upper/demix/lateral">
       <function>
         <quotient>
-          <sum>
-            <product>
-              <value> -1.0 </value>
-              <property> fcs/upper-swash-servo0 </property>
-            </product>
+          <difference>
+            <property> fcs/upper-swash-servo0 </property>
             <property> fcs/upper-swash-servo1 </property>
-          </sum>
+          </difference>
           <value> 3.46410 </value>
         </quotient>
       </function>
@@ -177,13 +176,10 @@
     <fcs_function name="fcs/lower/demix/lateral">
       <function>
         <quotient>
-          <sum>
-            <product>
-              <value> -1.0 </value>
-              <property> fcs/lower-swash-servo0 </property>
-            </product>
+          <difference>
+            <property> fcs/lower-swash-servo0 </property>
             <property> fcs/lower-swash-servo1 </property>
-          </sum>
+          </difference>
           <value> 3.46410 </value>
         </quotient>
       </function>
