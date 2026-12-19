@@ -14,11 +14,12 @@ Aero.xml          rotor drag
 Engines/          h480_motor (brushless motor), h480_prop (thrust and power tables)
 Systems/          esc_map.xml: command to motor duty; skid_retract.xml: the skids follow the gear command
 Battery.xml       the POWER 4 pack (sidecar); Batteries/LiPo.xml is its cell curve
-Controls.xml      PX4 outputs to the motors and the skids (sidecar)
-Payloads.xml      the CGO3+ gimbal and its PX4 outputs (sidecar)
+Controls.xml      PX4 and ArduCopter outputs to the motors and the skids (sidecar)
+Payloads.xml      the CGO3+ gimbal and its PX4 and ArduCopter outputs (sidecar)
 Sensors.xml       imu, gps, barometer and the CGO3+ camera (sidecar)
 Visual.xml        meshes (sidecar)
-firmwares/        px4_typhoon_h480: the PX4 airframe; run_px4_sitl.sh starts PX4 SITL with it
+firmwares/        px4_typhoon_h480: the PX4 airframe; run_px4_sitl.sh starts PX4 SITL with it;
+                  ardupilot_typhoon_h480.param: ArduCopter hexa X, which Manual flies it with
 LICENSE.PX4, LICENSE.gimbal, NOTICE  BSD 3-Clause for the PX4 material and the CGO3 meshes, sources
 ```
 
@@ -38,6 +39,9 @@ starts PX4 on it; when PX4 exits it names the folder that keeps the run's flight
 
 PX4's outputs 1-6 drive the motors, 7-9 the CGO3's roll, pitch and yaw, and 10 the skids. PX4 raises the skids above
 2 m in its auto modes (takeoff, hold, mission, return) and lowers them to land; with no autopilot they stay down.
+
+Under Manual the bundled ArduCopter flies it with `firmwares/ardupilot_typhoon_h480.param`, on the same outputs: 1-6
+the motors, 7-9 the CGO3 as a servo mount, 10 the skids, down from boot, raised after take-off in AUTO and GUIDED.
 
 ## What is modelled
 
