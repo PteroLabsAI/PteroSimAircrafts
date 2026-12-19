@@ -21,5 +21,5 @@
   <coilresistance> 0.065 </coilresistance>
   <noloadcurrent> 0.5 </noloadcurrent>
   <maxvolts> 14.8 </maxvolts>
-  <maxcurrent> 259 </maxcurrent>  <!-- A, no rating found for its ESC: what it draws held at rest with the whole supply across it (throttle-pos-norm 1), a full 4S pack, 4 x 4.20 V (Battery.xml, Batteries/LiPo.xml) / coilresistance = 258.5 A rounded up, so the limit never binds and the motor alone sets how fast the rotor answers -->
+  <maxcurrent> 30 </maxcurrent>  <!-- A, the 10 s peak of T-Motor's Air 20A, the ESC T-Motor matches the MN3510 family with on its one page for KV360, KV630 and KV700 (with a 15x5 propeller, not this 13x4.4) ("Matching Guide: T-MOTOR P15*5 Prop / Air 20A 3-4S ESC", store.tmotor.com/product/mn3510-motor-navigator-type.html; its "Peak Current(10s) 30A" on T-Motor's Air Gear spec, which pairs the same ESC, uav-en.tmotor.com/2023/Air-Gear_0328/858.html) -->
 </brushless_dc_motor>
