@@ -50,9 +50,10 @@ param set-default PWM_MAIN_FUNC6 106
 
 # The ESC map makes a rotor's speed follow the command, so its thrust goes as the command squared.
 param set-default THR_MDL_FAC 1
-# MPC_THR_HOVER is thrust, before THR_MDL_FAC: the command 0.6106 holds the 1.95 kg takeoff weight in this model, which
-# is 0.6106^2 = 0.373 of full thrust. PX4's first guess before it learns the hover (MPC_USE_HTE).
-param set-default MPC_THR_HOVER 0.373
+# MPC_THR_HOVER is thrust, before THR_MDL_FAC: the command 0.618 holds the 1.95 kg takeoff weight in this model (the
+# ESC map leaves the motor's idle drop out), which is 0.618^2 = 0.382 of full thrust. PX4's first guess before it learns
+# the hover (MPC_USE_HTE).
+param set-default MPC_THR_HOVER 0.382
 
 # The rate loop of PX4's own Typhoon H480 airframe (6011_gazebo-classic_typhoon_h480).
 param set-default MC_PITCHRATE_P 0.08

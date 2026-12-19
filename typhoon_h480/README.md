@@ -47,6 +47,8 @@ the motors, 7-9 the CGO3 as a servo mount, 10 the skids, down from boot, raised 
 
 - Mass: Yuneec gives 1.950 kg at takeoff and 0.255 kg for the CGO3+. The installed pack's 0.550 kg is estimated from a
   teardown of the stock pack; the inertia is scaled from the source model's links.
+- Motors: 850 KV and 200 W, from Yuneec's listing; the coil resistance and idle current are those of T-Motor's AIR2213 on
+  the same 22x13 stator, rescaled to 850 KV. At the full command each draws 9.2 A.
 - Propellers: the thrust coefficient is the source model's, 8.55 N a rotor at 1000 rad/s. Shaft power and reaction
   torque come from APC's 10x4.5MR data near the hover speed.
 - Battery: the POWER 4 is 4S, 14.8 V, 5400 mAh. PteroSim drains it by the motors' current and the avionics, sags its
