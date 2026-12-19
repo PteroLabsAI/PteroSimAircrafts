@@ -7,7 +7,7 @@
   Both autopilots send the ten engines in the model's own order, so channel n drives engine n. ArduPilot maps its
   OctaQuad X motors onto these outputs in its parameter file; PX4 assigns motor n+1 to output n.
 -->
-<control_bindings stack="ArduPilot">
+<control_bindings stack="ArduPilot" pilot="arduplane">
   <binding stack="ArduPilot PX4" channel="0" type="Motor" index="0" label="FL upper"/>
   <binding stack="ArduPilot PX4" channel="1" type="Motor" index="1" label="FL lower"/>
   <binding stack="ArduPilot PX4" channel="2" type="Motor" index="2" label="FR upper"/>
