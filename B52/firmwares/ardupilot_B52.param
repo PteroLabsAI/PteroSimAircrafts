@@ -1,11 +1,13 @@
-# ArduPlane SITL parameters for the B-52, flown by PteroSim's Manual on the bundled ArduPlane:
-#   sim_vehicle.py -v ArduPlane --model JSON:<host> --add-param-file=<this file>
-# Self-contained. Trims are JSBSim's at 300 m and 124 t; lines stay under 99 bytes, as AP_Param
-# reads a defaults file 99 bytes at a time.
+# ArduPlane SITL parameters for the B-52, flown by PteroSim's Manual on the bundled ArduPlane.
+# Manual loads no plane.parm (sim_vehicle.py's default frame would), so one's own run flies
+# these gains with:
+#   arduplane -w --model JSON:<host> --defaults <this file>
+# Trims are JSBSim's at 300 m and 124 t; lines stay under 99 bytes, as AP_Param reads a
+# defaults file 99 bytes at a time.
 
-# Controls.xml's ArduPilot rows read ArduPlane's own outputs 1-4, aileron, elevator, throttle and
-# rudder (Parameters.cpp:1347-1350), over the sim's full 1000..2000 where its own is 1100..1900
-# (SRV_Channel.cpp:37, 46)
+# Controls.xml's ArduPilot rows read ArduPlane's own outputs 1-4, aileron, elevator, throttle
+# and rudder (Parameters.cpp:1347-1350), over the sim's full 1000..2000 where its own is
+# 1100..1900 (SRV_Channel.cpp:37, 46)
 SERVO1_MIN 1000
 SERVO1_MAX 2000
 SERVO2_MIN 1000
@@ -14,8 +16,8 @@ SERVO3_MIN 1000
 SERVO3_MAX 2000
 SERVO4_MIN 1000
 SERVO4_MAX 2000
-# The sim's airspeed comes in the JSON "airspeed" field, which only the SITL sensor reads. It has
-# no offset to learn, and one learnt in the air would read the flight's pressure as zero
+# The sim's airspeed comes in the JSON "airspeed" field, which only the SITL sensor reads. It
+# has no offset to learn, and one learnt in the air would read the flight's pressure as zero
 # (AP_Airspeed.cpp:546-553)
 ARSPD_TYPE 100
 ARSPD_USE 1
@@ -33,7 +35,8 @@ AIRSPEED_CRUISE 105
 AIRSPEED_MAX 155
 # Throttle that holds 105 m/s level with the gear down, as it flies here (JSBSim trim 0.519)
 TRIM_THROTTLE 52
-# The gains below are sized at cruise; scaled at the default 15 m/s all would be 7 times strong
+# The gains below are sized at cruise: at the default 15 m/s FF would be a seventh there and P
+# and I a 49th (Attitude.cpp:8-39, AP_FW_Controller.cpp:55-66)
 SCALING_SPEED 105
 # Limits as px4_B52 (FW_R_LIM 35, FW_P_LIM_MAX 16, FW_P_LIM_MIN -12)
 ROLL_LIMIT_DEG 35
@@ -44,8 +47,8 @@ RLL2SRV_TCONST 1.0
 PTCH2SRV_TCONST 1.0
 # About half its full-deflection rates, 28.8 deg/s in roll and 11.1 in pitch (chosen margin)
 RLL2SRV_RMAX 15
-PTCH2SRV_RMAX_UP 10
-PTCH2SRV_RMAX_DN 10
+PTCH2SRV_RMAX_UP 6
+PTCH2SRV_RMAX_DN 6
 # FF = 45 / its full-deflection rate (AP_FW_Controller.cpp:36-105); P and I ArduPlane's defaults
 # scaled with it (AP_RollController.cpp:149-154, AP_PitchController.cpp:165-170)
 RLL_RATE_FF 1.59

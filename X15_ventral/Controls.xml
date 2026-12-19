@@ -1,4 +1,0 @@
-<?xml version="1.0"?>
-<control_bindings>
-  <binding stack="ArduPilot" channel="4" property="fcs/chute-cmd-norm" in="-1 1" out="0 1" label="chute_deploy"/>
-</control_bindings>

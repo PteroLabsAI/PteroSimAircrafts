@@ -3,8 +3,7 @@
   Which channel from the autopilot drives what on this vehicle.
 
     stack (on control_bindings)  which autopilot is flying it now; Manual when a player flies it
-    pilot (on control_bindings)  who flies it when a player does, under Manual: direct, the sticks
-                                 straight to the rows that drive under Manual; or arducopter,
+    pilot (on control_bindings)  who flies it when a player does, under Manual: arducopter,
                                  arducopter-heli or arduplane, the bundled ArduPilot of that name with
                                  the vehicle's firmwares/ardupilot_*.param, driving the rows stack
                                  ArduPilot drives

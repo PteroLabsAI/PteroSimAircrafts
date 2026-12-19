@@ -4,7 +4,8 @@
   <binding stack="ArduPilot" channel="1" type="Elevator" in="-1 1" out="-1 1" label="elevon_pitch"/>
   <binding stack="ArduPilot" channel="2" type="Motor" index="0" in="0 1" out="0 1" label="xlr99"/>
   <binding stack="ArduPilot" channel="3" type="Rudder" in="-1 1" out="-1 1" label="rudder"/>
-  <binding stack="ArduPilot" channel="4" property="gear/gear-cmd-norm" in="-1 1" out="0 1" label="landing_gear"/>
+  <!-- Reversed, as SERVO5 is in ardupilot_x15.param: no pulse reads gear down. -->
+  <binding stack="ArduPilot" channel="4" property="gear/gear-cmd-norm" in="-1 1" out="0 1" invert="1" label="landing_gear"/>
   <binding stack="PX4" channel="0" type="Motor" index="0" in="0 1" out="0 1" label="xlr99"/>
   <binding stack="PX4" channel="1" type="Elevator" in="-1 1" out="-1 1" label="elevon_pitch"/>
   <binding stack="PX4" channel="2" type="Aileron" in="-1 1" out="-1 1" label="elevon_roll"/>

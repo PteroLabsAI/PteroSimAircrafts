@@ -1,12 +1,13 @@
 # ArduPlane SITL parameters for advanced_plane, flown by PteroSim's Manual on the bundled
-# ArduPlane:
-#   sim_vehicle.py -v ArduPlane --model JSON:<host> --add-param-file=<this file>
-# Self-contained. Trims are JSBSim's at 300 m; lines stay under 99 bytes, as AP_Param reads a
-# defaults file 99 bytes at a time.
+# ArduPlane. Manual loads no plane.parm (sim_vehicle.py's default frame would), so one's own
+# run flies these gains with:
+#   arduplane -w --model JSON:<host> --defaults <this file>
+# Trims are JSBSim's at 300 m; lines stay under 99 bytes, as AP_Param reads a defaults file
+# 99 bytes at a time.
 
-# Controls.xml's ArduPilot rows read ArduPlane's own outputs 1-4, aileron, elevator, throttle and
-# rudder (Parameters.cpp:1347-1350), over the sim's full 1000..2000 where its own is 1100..1900
-# (SRV_Channel.cpp:37, 46)
+# Controls.xml's ArduPilot rows read ArduPlane's own outputs 1-4, aileron, elevator, throttle
+# and rudder (Parameters.cpp:1347-1350), over the sim's full 1000..2000 where its own is
+# 1100..1900 (SRV_Channel.cpp:37, 46)
 SERVO1_MIN 1000
 SERVO1_MAX 2000
 SERVO2_MIN 1000
@@ -15,8 +16,8 @@ SERVO3_MIN 1000
 SERVO3_MAX 2000
 SERVO4_MIN 1000
 SERVO4_MAX 2000
-# The sim's airspeed comes in the JSON "airspeed" field, which only the SITL sensor reads. It has
-# no offset to learn, and one learnt in the air would read the flight's pressure as zero
+# The sim's airspeed comes in the JSON "airspeed" field, which only the SITL sensor reads. It
+# has no offset to learn, and one learnt in the air would read the flight's pressure as zero
 # (AP_Airspeed.cpp:546-553)
 ARSPD_TYPE 100
 ARSPD_USE 1
