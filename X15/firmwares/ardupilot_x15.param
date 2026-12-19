@@ -1,7 +1,56 @@
-# ArduPlane SITL. RC5 low deploys the gear and RC5 high retracts it.
+# ArduPlane SITL parameters for the X-15, also flown by PteroSim's Manual on the bundled
+# ArduPlane, whose manual.parm, read after this file, takes RC5 for its mode switch. Lines stay
+# under 99 bytes: AP_Param reads a defaults file 99 bytes at a time.
+
+# Controls.xml's ArduPilot rows read ArduPlane's own outputs 1-4, aileron, elevator, throttle
+# and rudder (Parameters.cpp:1347-1350), over the sim's full 1000..2000 where its own is
+# 1100..1900 (SRV_Channel.cpp:37, 46)
+SERVO1_MIN 1000
+SERVO1_MAX 2000
+SERVO2_MIN 1000
+SERVO2_MAX 2000
+SERVO3_MIN 1000
+SERVO3_MAX 2000
+SERVO4_MIN 1000
+SERVO4_MAX 2000
+# The sim's airspeed comes in the JSON "airspeed" field, which only the SITL sensor reads. It
+# has no offset to learn, and one learnt in the air would read the flight's pressure as zero
+# (AP_Airspeed.cpp:546-553)
+ARSPD_TYPE 100
+ARSPD_USE 1
+ARSPD_SKIP_CAL 1
+# No gyro calibration at boot: started in the air it never sees the aircraft still
+INS_GYR_CAL 0
+# Manual's mode switch: low flies by wire (FBWA, 5), high on rates alone (ACRO, 4), as its
+# dampers flew it: no throttle holds a height for CRUISE, as the XLR99 runs 40-100% or not at
+# all (XLR99.xml)
+FLTMODE1 5
+FLTMODE6 4
+# It glides on none, as it came home: 40% speeds it up at cruise
+TRIM_THROTTLE 0
+# Envelope and limits as px4_X15 (FW_AIRSPD_MIN, _TRIM, _MAX; FW_R_LIM, FW_P_LIM_*; FW_*_RMAX)
+AIRSPEED_MIN 90
+AIRSPEED_CRUISE 150
+AIRSPEED_MAX 300
+ROLL_LIMIT_DEG 60
+PTCH_LIM_MAX_DEG 35
+PTCH_LIM_MIN_DEG -35
+RLL2SRV_RMAX 40
+PTCH2SRV_RMAX_UP 20
+PTCH2SRV_RMAX_DN 20
+# Gains scale with SCALING_SPEED over airspeed, FF once and P and I squared (Attitude.cpp:8-39,
+# AP_FW_Controller.cpp:55-66): at the default 15 m/s FF would be a tenth at cruise, P and I a
+# hundredth
+SCALING_SPEED 150
+
+# Gear on output 5, down at boot as the sim starts it (AP_LandingGear.cpp:134-145, 162-200):
+# Manual has no gear switch, its RC5 being the mode switch. One's own run deploys it on RC5 low
+# and retracts it on RC5 high. Reversed, as its Controls.xml row is, so that the no pulse SITL
+# sends while it boots (RCOutput.cpp:52) reads gear down
 RC5_OPTION 29
 SERVO5_FUNCTION 29
 SERVO5_MIN 1000
 SERVO5_MAX 2000
+SERVO5_REVERSED 1
 LGR_ENABLE 1
-LGR_STARTUP 1
+LGR_STARTUP 2

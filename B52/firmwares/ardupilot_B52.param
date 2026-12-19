@@ -1,0 +1,70 @@
+# ArduPlane SITL parameters for the B-52, flown by PteroSim's Manual on the bundled ArduPlane.
+# Manual loads no plane.parm (sim_vehicle.py's default frame would), so one's own run flies
+# these gains with:
+#   arduplane -w --model JSON:<host> --defaults <this file>
+# Trims are JSBSim's at 300 m and 124 t; lines stay under 99 bytes, as AP_Param reads a
+# defaults file 99 bytes at a time.
+
+# Controls.xml's ArduPilot rows read ArduPlane's own outputs 1-4, aileron, elevator, throttle
+# and rudder (Parameters.cpp:1347-1350), over the sim's full 1000..2000 where its own is
+# 1100..1900 (SRV_Channel.cpp:37, 46)
+SERVO1_MIN 1000
+SERVO1_MAX 2000
+SERVO2_MIN 1000
+SERVO2_MAX 2000
+SERVO3_MIN 1000
+SERVO3_MAX 2000
+SERVO4_MIN 1000
+SERVO4_MAX 2000
+# The sim's airspeed comes in the JSON "airspeed" field, which only the SITL sensor reads. It
+# has no offset to learn, and one learnt in the air would read the flight's pressure as zero
+# (AP_Airspeed.cpp:546-553)
+ARSPD_TYPE 100
+ARSPD_USE 1
+ARSPD_SKIP_CAL 1
+# No gyro calibration at boot: started in the air it never sees the aircraft still
+INS_GYR_CAL 0
+# Manual's mode switch: low flies by wire (FBWA, 5), high cruises, holding height and
+# heading (CRUISE, 7)
+FLTMODE1 5
+FLTMODE6 7
+# 1 g stall 60 m/s EAS: the floor 20% above it (AIRSPEED_MIN's description); cruise where it
+# trims level, the X-15's launch speed; the top as px4_B52's FW_AIRSPD_MAX
+AIRSPEED_MIN 72
+AIRSPEED_CRUISE 105
+AIRSPEED_MAX 155
+# Throttle that holds 105 m/s level with the gear down, as it flies here (JSBSim trim 0.519)
+TRIM_THROTTLE 52
+# The gains below are sized at cruise: at the default 15 m/s FF would be a seventh there and P
+# and I a 49th (Attitude.cpp:8-39, AP_FW_Controller.cpp:55-66)
+SCALING_SPEED 105
+# Limits as px4_B52 (FW_R_LIM 35, FW_P_LIM_MAX 16, FW_P_LIM_MIN -12)
+ROLL_LIMIT_DEG 35
+PTCH_LIM_MAX_DEG 16
+PTCH_LIM_MIN_DEG -12
+# Its roll time constant is 0.76 s (JSBSim at 105 m/s), slower than the default 0.5 asks
+RLL2SRV_TCONST 1.0
+PTCH2SRV_TCONST 1.0
+# About half its full-deflection rates, 28.8 deg/s in roll and 11.1 in pitch (chosen margin)
+RLL2SRV_RMAX 15
+PTCH2SRV_RMAX_UP 6
+PTCH2SRV_RMAX_DN 6
+# FF = 45 / its full-deflection rate (AP_FW_Controller.cpp:36-105); P and I ArduPlane's defaults
+# scaled with it (AP_RollController.cpp:149-154, AP_PitchController.cpp:165-170)
+RLL_RATE_FF 1.59
+RLL_RATE_P 0.37
+RLL_RATE_I 0.69
+PTCH_RATE_FF 4.1
+PTCH_RATE_P 0.48
+PTCH_RATE_I 1.78
+# Rudder that cancels the ailerons' yaw: |Cn_da / Cn_dr| = 0.008 / 0.035 (Aero.xml)
+KFF_RDDRMIX 0.23
+# Climb and sink as px4_B52 (FW_T_CLMB_MAX, FW_T_SINK_MAX); its idle sink with the gear down,
+# estimated
+TECS_CLMB_MAX 10
+TECS_SINK_MIN 8
+TECS_SINK_MAX 10
+# A slow height loop for a slow airframe, as the c172p's (chosen)
+TECS_TIME_CONST 15
+# px4_B52's NPFG_PERIOD
+NAVL1_PERIOD 35

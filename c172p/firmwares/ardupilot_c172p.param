@@ -1,5 +1,6 @@
 # ArduPlane parameters for the c172p, layered over ArduPilot's Tools/autotest/models/plane.parm:
 #   sim_vehicle.py -v ArduPlane --model JSON:<host> --add-param-file Tools/autotest/models/plane.parm --add-param-file <this file>
+# PteroSim's Manual loads no plane.parm: what this file needs of it is at the end.
 # plane.parm is written for a small RC plane (cruise 22 m/s, minimum 10 m/s); a 172 stalls above that.
 # The simulator's airspeed sensor arrives in the JSON "airspeed" field, which only the SITL sensor type reads.
 ARSPD_TYPE 100
@@ -81,3 +82,25 @@ LAND_PITCH_DEG 5
 LAND_FLARE_ALT 3
 LAND_FLARE_SEC 2
 LAND_DISARMDELAY 10
+
+# What this file takes from plane.parm, for the bundled SITL: the throttle's full 1000..2000
+# (plane.parm:25-26) and no gyro calibration at boot (plane.parm:81). The surfaces and flaps get
+# it too, as ArduPilot's own 1100..1900 (SRV_Channel.cpp:37, 46) would leave them a tenth out
+SERVO1_MIN 1000
+SERVO1_MAX 2000
+SERVO2_MIN 1000
+SERVO2_MAX 2000
+SERVO3_MIN 1000
+SERVO3_MAX 2000
+SERVO4_MIN 1000
+SERVO4_MAX 2000
+SERVO5_MIN 1000
+SERVO5_MAX 2000
+INS_GYR_CAL 0
+# Its SITL pressure has no offset to learn, and one learnt in the air would read the flight's
+# pressure as zero (AP_Airspeed.cpp:546-553)
+ARSPD_SKIP_CAL 1
+# Manual's mode switch: low flies by wire (FBWA, 5), high cruises, holding height and
+# heading (CRUISE, 7)
+FLTMODE1 5
+FLTMODE6 7
