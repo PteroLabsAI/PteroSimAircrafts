@@ -59,7 +59,9 @@ AIR2213, a motor on the same 22x13 stator, its resistance rescaled from
   https://uav-en.tmotor.com/2023/Air-Gear_0328/858.html
 
 The pack's resistance and avionics draw are simulator settings. The rotor thrust
-coefficient comes from Gazebo. Shaft power and reaction torque are
+coefficient comes from Gazebo. The rotor drag coefficient does not: it is sized
+so that the manual's fastest speed, 70 km/h, takes its whole 35 degree maximum
+roll angle in level flight (Aero.xml). Shaft power and reaction torque are
 estimated using the static figure of merit of APC's 10x4.5MR model near
 the hover RPM. That propeller is a performance reference. The 1000 rad/s
 full-command calibration is a simulation estimate. Endurance depends
