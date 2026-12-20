@@ -49,7 +49,16 @@ positions. The 1.145 kg remainder includes airframe, drivetrain and
 landing gear. Its inertia is scaled from the corresponding Gazebo
 links. Component locations and computed CG are simulation estimates.
 The generic LiPo open-circuit curve is credited in Batteries/LiPo.xml.
-Resistance and avionics draw are simulator settings. The rotor thrust
+The motor's 850 KV and 200 W come from Yuneec's listing, quoted by a
+Typhoon H owner; B&H Photo's listing of the motor gives the same and its
+ESC's working current, 15 A or less. Its coil resistance and idle current come from T-Motor's
+AIR2213, a motor on the same 22x13 stator, its resistance rescaled from
+1000 to 850 KV (Engines/h480_motor.xml).
+
+  https://yuneecpilots.com/threads/typhoon-h-motor-size.21337/
+  https://uav-en.tmotor.com/2023/Air-Gear_0328/858.html
+
+The pack's resistance and avionics draw are simulator settings. The rotor thrust
 coefficient comes from Gazebo. Shaft power and reaction torque are
 estimated using the static figure of merit of APC's 10x4.5MR model near
 the hover RPM. That propeller is a performance reference. The 1000 rad/s

@@ -1,11 +1,17 @@
 <?xml version='1.0' encoding='utf-8'?>
 <!--
   maxvolts          16.8 V: the POWER 4's four cells full at 4.2 V each (NOTICE).
-  velocityconstant  1000 rpm/V, coilresistance 0.012 ohm, noloadcurrent 0: Yuneec publishes no motor data; chosen.
+  velocityconstant  850 rpm/V: Yuneec's listing of the motor, "22x13MM constant velocity 850KV 200 watt max" (NOTICE).
+  coilresistance    0.180 ohm: Yuneec gives none. T-Motor's AIR2213, the same 22x13 stator, has 130 mohm at 1000 KV (NOTICE);
+                    wound for 850 KV with the same copper it takes 1000/850 times the turns of 850/1000 the section:
+                    0.130 x (1000/850)^2.
+  noloadcurrent     0.5 A: the AIR2213's idle current at 10 V, not rescaled.
+  At the ESC's full command (Systems/esc_map.xml) the motor draws 9.2 A and 118 W, inside Yuneec's 200 W and the 15 A
+  working current B&H Photo's listing gives the Typhoon H's ESC (NOTICE).
 -->
 <brushless_dc_motor name="h480_motor">
   <maxvolts>16.8</maxvolts>
-  <velocityconstant>1000</velocityconstant>
-  <coilresistance>0.012</coilresistance>
-  <noloadcurrent>0</noloadcurrent>
+  <velocityconstant>850</velocityconstant>
+  <coilresistance>0.180</coilresistance>
+  <noloadcurrent>0.5</noloadcurrent>
 </brushless_dc_motor>

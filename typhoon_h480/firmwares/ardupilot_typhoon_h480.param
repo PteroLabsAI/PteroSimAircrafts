@@ -13,14 +13,18 @@ FRAME_TYPE 1
 # MOT_SPIN_MIN..MOT_SPIN_MAX (defaults 0.15, 0.95), least squares: MOT_THST_EXPO 0.647, so the
 # default 0.65 stays. Worst error 2.5 % of full thrust, the thrust the rotor still makes at
 # MOT_SPIN_MIN; 1.7 % above it.
-# Hover: 1.950 kg (Mass.xml) over six rotors is 3.19 N each, command 0.611, which that curve
-# reads as 0.417. The default 0.35 would sink at take-off until MOT_HOVER_LEARN caught up.
-MOT_THST_HOVER 0.42
+# Hover: 1.950 kg (Mass.xml) over six rotors is 3.19 N each, command 0.618 (the ESC map leaves the
+# motor's idle drop out), which that curve reads as 0.427. The default 0.35 would sink at take-off
+# until MOT_HOVER_LEARN caught up.
+MOT_THST_HOVER 0.43
 
 # Attitude and rate gains stay ArduCopter's defaults, as on x500, whose .param sets none either
 # (SITL's copter-hexa.parm sets only FRAME_CLASS). One unit of roll or pitch output gives this
 # model 161 and 175 rad/s2 (hexa X factors normalised to 0.5, thrust at MOT_SPIN_MAX, Mass.xml's
-# inertia with the pack and the CGO3), x500 202: 0.8 and 0.87 of its loop gain.
+# inertia with the pack and the CGO3), x500 202: 0.8 and 0.87 of its loop gain. Its rotors lag
+# more: about 0.12 s to spin up (the coil, Engines/h480_motor.xml, and the propeller's chosen
+# inertia) against x500's 0.035 s; with these gains it still hangs level and holds its height in
+# PteroSim.HIL.ArduPilot.EveryVtolTakesOff.
 
 # The POWER 4 pack (Battery.xml). PteroSim sends its terminal volts and amps as JSON "battery"
 # (SIM_JSON.h), which SITL puts on the analog pins its board defaults read (sitl.h: 13, 12,
