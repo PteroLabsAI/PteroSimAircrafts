@@ -61,12 +61,12 @@ INS_ACC3SCAL_Z 1.000
 ATC_INPUT_TC 0.20
 ATC_ANG_RLL_P 4
 ATC_RAT_PIT_FLTD 0
-# ATC_RAT_PIT_FLTE 20: ingenuity's own value below
+ATC_RAT_PIT_FLTE 20
 ATC_RAT_PIT_FLTT 20
 ATC_RAT_PIT_ILMI 0.1
 ATC_RAT_PIT_IMAX 0.4
 ATC_RAT_RLL_FLTD 0
-# ATC_RAT_RLL_FLTE 20: ingenuity's own value below
+ATC_RAT_RLL_FLTE 20
 ATC_RAT_RLL_FLTT 20
 ATC_RAT_RLL_ILMI 0.1
 ATC_RAT_RLL_IMAX 0.4
@@ -137,20 +137,12 @@ ATC_RAT_RLL_I 0.15
 ATC_RAT_PIT_FF 0.15
 ATC_RAT_PIT_P 0.06
 ATC_RAT_PIT_I 0.15
-# Roll and pitch rate damping with little lag: on Earth the rotors' flapping turns a roll rate
-# into a pitch moment (FGRotor.cpp:556-566, the same sign on both rotors), and a loop that lags
-# lets the two axes whirl. Measured in PteroSim at 240 Hz: with D 0.005 and 20 Hz filters it
-# whirls at 12 Hz once off the gear; D 0 and 80 Hz filters keep it level.
+# No rate D: the 0.005 it had on both axes (copter-heli-dual.parm's pitch value) suits a far
+# heavier heli; on this 0.010 kg m2 body the derivative loop gain is above one and both axes
+# whirl at 15-30 Hz (pure JSBSim under a copy of AC_AttitudeControl_Heli's rate loop whirls
+# above D 0.002). Hovering in PteroSim at 240 Hz, roll rate rms: 49 deg/s at D 0.005, 0.3 at 0.
 ATC_RAT_RLL_D 0
 ATC_RAT_PIT_D 0
-ATC_RAT_RLL_FLTE 80
-ATC_RAT_PIT_FLTE 80
-INS_GYRO_FILTER 80
-# AltHold's vertical acceleration loop a quarter of TradHeli's default (P 0.028, I 0.1,
-# AC_PosControl.cpp:58-69): a degree of collective here is about 10 N on 18 N of weight on Earth,
-# and at the default AltHold swung the collective end to end at 4 Hz (measured in PteroSim)
-PSC_D_ACC_P 0.007
-PSC_D_ACC_I 0.025
 ATC_ANG_PIT_P 4.5
 ATC_ANG_YAW_P 4.5
 ATC_RAT_YAW_D 0.0015
