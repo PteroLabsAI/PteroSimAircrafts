@@ -16,6 +16,10 @@ SCR_ENABLE 1
 # No fixed-wing flight: -1 turns Q-assist off (arming refuses the default 0), RTL flies QRTL.
 Q_ASSIST_SPEED -1
 Q_RTL_MODE 3
+# Manual's mode switch: low hovers holding the height (QHOVER, 18), high the place too
+# (QLOITER, 19)
+FLTMODE1 18
+FLTMODE6 19
 
 # Controls.xml channel N drives engine N. Each fan takes the OctaQuad X motor at its corner
 # with its spin (the Lua file's table); motors 1-4 spin as the lower fans.

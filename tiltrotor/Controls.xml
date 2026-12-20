@@ -6,7 +6,7 @@
   order their joint controllers state. The PX4 airframe generated beside this uses the same order,
   which is the only reason the two ends agree.
 -->
-<control_bindings stack="PX4">
+<control_bindings stack="PX4" pilot="arduplane">
   <binding channel="0" type="Motor" index="0" label="rotor_0"/>
   <binding channel="1" type="Motor" index="1" label="rotor_1"/>
   <binding channel="2" type="Motor" index="2" label="rotor_2"/>
