@@ -21,11 +21,16 @@ ARSPD_USE 1
 ARSPD_SKIP_CAL 1
 # No gyro calibration at boot: started in the air it never sees the aircraft still
 INS_GYR_CAL 0
-# Manual's mode switch: low flies by wire (FBWA, 5), high on rates alone (ACRO, 4), as its
-# dampers flew it: no throttle holds a height for CRUISE, as the XLR99 runs 40-100% or not at
-# all (XLR99.xml)
+# Manual's mode switch, its six positions (ArduPlane/mode.h:39-64), CRUISE not among them:
+# no throttle holds a height, as the XLR99 runs 40-100% or not at all (XLR99.xml). By wire
+# (FBWA), on rates alone as its dampers flew it (ACRO), levelling on centred sticks
+# (STABILIZE), limited (TRAINING), direct (MANUAL), home (RTL)
 FLTMODE1 5
-FLTMODE6 4
+FLTMODE2 4
+FLTMODE3 2
+FLTMODE4 3
+FLTMODE5 0
+FLTMODE6 11
 # It glides on none, as it came home: 40% speeds it up at cruise
 TRIM_THROTTLE 0
 # Envelope and limits as px4_X15 (FW_AIRSPD_MIN, _TRIM, _MAX; FW_R_LIM, FW_P_LIM_*; FW_*_RMAX)

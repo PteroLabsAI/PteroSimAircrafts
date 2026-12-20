@@ -24,10 +24,15 @@ ARSPD_USE 1
 ARSPD_SKIP_CAL 1
 # No gyro calibration at boot: started in the air it never sees the aircraft still
 INS_GYR_CAL 0
-# Manual's mode switch: low flies by wire (FBWA, 5), high cruises, holding height and
-# heading (CRUISE, 7)
+# Manual's mode switch, its six positions (ArduPlane/mode.h:39-64): by wire (FBWA), cruising
+# on height and heading (CRUISE), by wire holding height (FBWB), direct (MANUAL), circling
+# (LOITER), home (RTL)
 FLTMODE1 5
-FLTMODE6 7
+FLTMODE2 7
+FLTMODE3 6
+FLTMODE4 0
+FLTMODE5 12
+FLTMODE6 11
 # 1 g stall 60 m/s EAS: the floor 20% above it (AIRSPEED_MIN's description); cruise where it
 # trims level, the X-15's launch speed; the top as px4_B52's FW_AIRSPD_MAX
 AIRSPEED_MIN 72

@@ -100,7 +100,12 @@ INS_GYR_CAL 0
 # Its SITL pressure has no offset to learn, and one learnt in the air would read the flight's
 # pressure as zero (AP_Airspeed.cpp:546-553)
 ARSPD_SKIP_CAL 1
-# Manual's mode switch: low flies by wire (FBWA, 5), high cruises, holding height and
-# heading (CRUISE, 7)
+# Manual's mode switch, its six positions (ArduPlane/mode.h:39-64): by wire (FBWA), cruising
+# on height and heading (CRUISE), by wire holding height (FBWB), direct (MANUAL), circling
+# (LOITER), home (RTL)
 FLTMODE1 5
-FLTMODE6 7
+FLTMODE2 7
+FLTMODE3 6
+FLTMODE4 0
+FLTMODE5 12
+FLTMODE6 11

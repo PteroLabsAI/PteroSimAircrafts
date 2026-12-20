@@ -79,7 +79,12 @@ Q_A_RATE_P_MAX 45
 Q_A_RATE_R_MAX 70
 Q_A_RATE_Y_MAX 45
 
-# Manual's mode switch: low hovers on the lift rotors (QHOVER, 18), high flies on the wing
-# (FBWA, 5)
+# Manual's mode switch, its six positions (ArduPlane/mode.h:39-64): hovering on its rotors
+# (QHOVER), on the wing (FBWA), hovering in place (QLOITER), cruising on height and heading
+# (CRUISE), home on its rotors (QRTL), down (QLAND)
 FLTMODE1 18
-FLTMODE6 5
+FLTMODE2 5
+FLTMODE3 19
+FLTMODE4 7
+FLTMODE5 21
+FLTMODE6 20
