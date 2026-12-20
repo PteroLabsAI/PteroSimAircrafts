@@ -51,6 +51,7 @@ the motors, 7-9 the CGO3 as a servo mount, 10 the skids, down from boot, raised 
   the same 22x13 stator, rescaled to 850 KV. At the full command each draws 9.2 A.
 - Propellers: the thrust coefficient is the source model's, 8.55 N a rotor at 1000 rad/s. Shaft power and reaction
   torque come from APC's 10x4.5MR data near the hover speed.
+- Drag: rotor drag alone, sized so the manual's fastest speed, 70 km/h, takes its whole 35 degree roll limit.
 - Battery: the POWER 4 is 4S, 14.8 V, 5400 mAh. PteroSim drains it by the motors' current and the avionics, sags its
   voltage under load and sends it to PX4.
 - Skids: they swing up 55 degrees in 1.18 s on PX4's gear output, and their pads leave the ground with them.
@@ -58,6 +59,6 @@ the motors, 7-9 the CGO3 as a servo mount, 10 the skids, down from boot, raised 
 
 ## Known limits
 
-- The airframe has rotor drag only; the body's own drag is not modelled.
+- The airframe has rotor drag only, carrying the body's drag too: it grows with speed in proportion, not squared.
 - The ESC is a static map set to 1000 rad/s at the full command; its speed loop is not modelled.
 - Yuneec publishes the gimbal's rates, the skids' travel and the pack's resistance nowhere, so those values are chosen.
