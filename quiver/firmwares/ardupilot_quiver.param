@@ -56,7 +56,7 @@ ATC_RAT_YAW_P 1.6
 ATC_RAT_YAW_SMAX 50
 ATC_RATE_FF_ENAB 1
 ATC_RATE_Y_MAX 30
-# deg/s: Acro's full pedal, 202.5 by default, heeds no other yaw limit (mode_acro.cpp:129)
+# deg/s: Acro's full pedal, 202.5 by default, heeds no other yaw rate limit (mode_acro.cpp:129)
 ACRO_Y_RATE 30
 ATC_THR_MIX_MAN 0.1
 ATC_THR_MIX_MAX 0.5
