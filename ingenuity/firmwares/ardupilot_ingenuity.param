@@ -150,6 +150,8 @@ ATC_RAT_YAW_P 0.5
 ATC_HOVR_ROL_TRM 0
 PILOT_Y_RATE_TC 0.08
 PILOT_Y_RATE 120
+# deg/s: Acro's full pedal, 202.5 by default, heeds no other yaw limit (mode_acro.cpp:129)
+ACRO_Y_RATE 120
 ATC_RAT_YAW_FF 0.1
 ATC_RAT_YAW_I 0.1
 H_RSC_SETPOINT 70

@@ -65,6 +65,9 @@ THR_SLEWRATE 30
 PTCH2SRV_RMAX_UP 30
 PTCH2SRV_RMAX_DN 30
 RLL2SRV_RMAX 60
+# The same limits in ACRO, which heeds none of them and asks 180 deg/s by default
+ACRO_ROLL_RATE 60
+ACRO_PITCH_RATE 30
 # Take-off mode holds the wings level until TKOFF_LVL_ALT or TKOFF_DIST from the start, whichever comes first, then
 # navigates to the loiter point TKOFF_DIST ahead. A 172 rolls several hundred metres before it lifts off, so the
 # distance must reach well past lift-off or the navigation turns the aircraft a few metres above the runway.
