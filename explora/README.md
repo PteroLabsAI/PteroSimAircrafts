@@ -17,7 +17,7 @@ Propulsion.xml       2 motors, thrust along body +X
 Engines/             T-Motor MN4012 480KV + 14x8 propeller (QPROP tables)
 Controls.xml         autopilot outputs -> JSBSim bindings (ArduPlane and PX4 rows)
 Sensors.xml          imu / baro / gps / airspeed
-Visual.xml           meshes/: airframe + motors, elevons, propellers, chase camera
+Visual.xml           meshes/: airframe + motors, elevons, propellers
 firmwares/           ardupilot_explora.param (ArduPlane SITL), px4_explora (PX4 airframe 22006)
 LICENSE, NOTICE      GPL-3.0, sources
 ```
