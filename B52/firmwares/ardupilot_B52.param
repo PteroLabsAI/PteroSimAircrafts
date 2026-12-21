@@ -25,11 +25,11 @@ ARSPD_SKIP_CAL 1
 # No gyro calibration at boot: started in the air it never sees the aircraft still
 INS_GYR_CAL 0
 # Manual's mode switch, its six positions (ArduPlane/mode.h:39-64): by wire (FBWA), cruising
-# on height and heading (CRUISE), by wire holding height (FBWB), direct (MANUAL), circling
+# on height and heading (CRUISE), on rates alone (ACRO), direct (MANUAL), circling
 # (LOITER), home (RTL)
 FLTMODE1 5
 FLTMODE2 7
-FLTMODE3 6
+FLTMODE3 4
 FLTMODE4 0
 FLTMODE5 12
 FLTMODE6 11
