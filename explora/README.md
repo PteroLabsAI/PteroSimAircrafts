@@ -28,8 +28,8 @@ For the ArduPlane SITL profile, set **Physics Hz** to at least **300** in PteroS
 `hz="300"` in the installed `Sensors.xml` before opening the aircraft. The profile sets
 `SCHED_LOOP_RATE=300`. The shipped sensor file uses 240 Hz for the default PteroSim session.
 
-Run ArduPlane with the team's parameter file translated to current names. Its flight modes 1 and 6 are
-PteroSim Manual's switch, QHOVER and FBWA, where the team's dump had CRUISE and MANUAL.
+Run ArduPlane with the team's parameter file translated to current names. Its flight modes 1-6 are
+PteroSim Manual's switch, one a position.
 
 ```
 sim_vehicle.py -v ArduPlane --model JSON:<host> --add-param-file=firmwares/ardupilot_explora.param

@@ -13,7 +13,7 @@
 # SERVO5_TRIM 1552 / SERVO6_TRIM 1495 (the real linkage's standing offset, which would arrive as +0.10 / -0.01 on
 # fcs/servo-0/1-cmd-norm through PWMToServo) are 1500. SERVO6_REVERSED 1 stays: FlightControl.xml's right-elevon gain +1
 # assumes the autopilot has already flipped that channel.
-# FLTMODE1 7 and FLTMODE6 0 are PteroSim Manual's switch, QHOVER 18 and FBWA 5.
+# FLTMODE1-6 are PteroSim Manual's switch, one a position (the flight modes block).
 
 # ---- frame: QuadPlane tailsitter, two motors, no thrust vectoring (Q_TAILSIT_VFGAIN = VHGAIN = 0), 60 deg transition angle
 Q_ENABLE 1
@@ -244,12 +244,13 @@ BATT_CAPACITY 5000
 BATT_LOW_VOLT 18.6
 BATT_FS_LOW_ACT 4
 
-# ---- flight modes as flown (dump): 7 CRUISE, 19 QLOITER, 5 FBWA, 17 QSTABILIZE, 12 LOITER,
-# 0 MANUAL; but Manual's switch flies FLTMODE1 low and FLTMODE6 high, so those two hover on the
-# motors (QHOVER, 18) and fly on the wing (FBWA, 5)
+# ---- flight modes; the dump flew CRUISE, QLOITER, FBWA, QSTABILIZE, LOITER, MANUAL
+# Manual's mode switch, its six positions (ArduPlane/mode.h:39-64): hovering on its rotors
+# (QHOVER), on the wing (FBWA), hovering in place (QLOITER), cruising on height and heading
+# (CRUISE), home on its rotors (QRTL), down (QLAND)
 FLTMODE1 18
-FLTMODE2 19
-FLTMODE3 5
-FLTMODE4 17
-FLTMODE5 12
-FLTMODE6 5
+FLTMODE2 5
+FLTMODE3 19
+FLTMODE4 7
+FLTMODE5 21
+FLTMODE6 20

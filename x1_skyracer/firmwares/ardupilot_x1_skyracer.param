@@ -16,10 +16,15 @@ SCR_ENABLE 1
 # No fixed-wing flight: -1 turns Q-assist off (arming refuses the default 0), RTL flies QRTL.
 Q_ASSIST_SPEED -1
 Q_RTL_MODE 3
-# Manual's mode switch: low hovers holding the height (QHOVER, 18), high the place too
-# (QLOITER, 19)
+# Manual's mode switch, its six positions (ArduPlane/mode.h:39-64), all on the rotors, as it
+# has no wing to fly on: holding the height (QHOVER), the place too (QLOITER), levelling on
+# centred sticks (QSTABILIZE), on rates (QACRO), home (QRTL), down (QLAND)
 FLTMODE1 18
-FLTMODE6 19
+FLTMODE2 19
+FLTMODE3 17
+FLTMODE4 23
+FLTMODE5 21
+FLTMODE6 20
 
 # Controls.xml channel N drives engine N. Each fan takes the OctaQuad X motor at its corner
 # with its spin (the Lua file's table); motors 1-4 spin as the lower fans.
