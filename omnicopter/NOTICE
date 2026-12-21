@@ -1,17 +1,21 @@
-The cage mesh and rotor geometry are from the PX4 Gazebo Classic Omnicopter
-by Jaeyoung Lim. The cage mesh was converted to GLB.
+Flight model
+  Dario Brescianini, "Increasing the Maneuverability of Multirotor Vehicles: Attitude Control, an Omni-Directional
+  Multirotor Vehicle, and Trajectory Generation", Diss. ETH No. 25116, ETH Zurich, 2018, chapter 4:
+  https://www.research-collection.ethz.ch/handle/20.500.11850/337944
+  D. Brescianini and R. D'Andrea, "Design, modeling and control of an omni-directional aerial vehicle", ICRA 2016.
+  UIUC Propeller Data Site, volume 1, APC 8x4E: https://m-selig.ae.illinois.edu/props/volume-1/propDB-volume-1.html
 
-The visual propellers use the centered F450 mesh from this repository
-(F450/meshes/F450_prop.glb), scaled to the Omnicopter's 128 mm rotor
-diameter and given a local rotation clip for PteroSim.
+Cage mesh (meshes/cage.glb)
+  From the PX4 Gazebo Classic Omnicopter by Jaeyoung Lim, converted to GLB. Its motors were moved out to the prototype's
+  0.184 m from the centre and its outer frame to the prototype's 0.45 m edge.
+  PX4-SITL_gazebo-classic, revision ab7dbc572b4519238f8263ef4a288e6eb80a6076:
+  https://github.com/PX4/PX4-SITL_gazebo-classic/tree/ab7dbc572b4519238f8263ef4a288e6eb80a6076/models/omnicopter
+  https://github.com/PX4/PX4-SITL_gazebo-classic/blob/ab7dbc572b4519238f8263ef4a288e6eb80a6076/package.xml (BSD)
 
-PX4-SITL_gazebo-classic, revision ab7dbc572b4519238f8263ef4a288e6eb80a6076:
-- https://github.com/PX4/PX4-SITL_gazebo-classic/tree/ab7dbc572b4519238f8263ef4a288e6eb80a6076/models/omnicopter
-- https://github.com/PX4/PX4-SITL_gazebo-classic/blob/ab7dbc572b4519238f8263ef4a288e6eb80a6076/package.xml (BSD)
+Propeller meshes (meshes/prop_cw.glb, meshes/prop_ccw.glb)
+  Made for this model: an 8x4.5 inch helix with a symmetric section. The blade's outline is not the Graupner's.
 
-The PX4 startup profile adapts 10019_gazebo-classic_omnicopter from
-PX4-Autopilot at 91e37e39cb1b8ef7ac6ed0928b9fee53468be9e1. The geometry,
-moment coefficients and motor output curve are matched to the JSBSim model.
-See LICENSE for the PX4 BSD 3-Clause copyright and terms.
-
-https://github.com/PX4/PX4-Autopilot/blob/91e37e39cb1b8ef7ac6ed0928b9fee53468be9e1/ROMFS/px4fmu_common/init.d-posix/airframes/10019_gazebo-classic_omnicopter
+PX4 airframe (firmwares/px4_omnicopter)
+  Adapts 10019_gazebo-classic_omnicopter from PX4-Autopilot at 91e37e39cb1b8ef7ac6ed0928b9fee53468be9e1:
+  https://github.com/PX4/PX4-Autopilot/blob/91e37e39cb1b8ef7ac6ed0928b9fee53468be9e1/ROMFS/px4fmu_common/init.d-posix/airframes/10019_gazebo-classic_omnicopter
+  See LICENSE for PX4's BSD 3-Clause copyright and terms.

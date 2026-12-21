@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
-<!-- SDF collision cube dimensions. No lifting surface is defined. -->
 <metrics>
-  <wingarea unit="M2">0.25</wingarea>
-  <wingspan unit="M">0.5</wingspan>
-  <chord unit="M">0.5</chord>
+  <!-- Aero.xml's reference area: the frame's silhouette, the mean over 12 random directions. Its span and chord are the cube's edge. -->
+  <wingarea unit="M2"> 0.0706 </wingarea>
+  <wingspan unit="M"> 0.45 </wingspan>
+  <chord unit="M"> 0.45 </chord>
 </metrics>

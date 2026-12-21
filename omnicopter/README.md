@@ -1,38 +1,49 @@
-# Omnicopter
+# Omnicopter (omnicopter)
 
-The PX4 Gazebo Classic Omnicopter has eight tilted, reversible propellers
-inside a protective cage. The eight motors can generate force and torque
-on all three body axes. See [NOTICE](NOTICE) for the source model and meshes.
+A JSBSim model of ETH Zurich's Omnicopter: a 0.45 m cube of carbon tubes, 0.892 kg, with eight fixed-pitch propellers that
+turn both ways. Their shafts point eight different ways, so the vehicle can push and turn along every axis and hover at any
+attitude, on its side or upside down. Its mass, motors and propellers are those Dario Brescianini identified in his PhD thesis
+(ETH Zurich, 2018, chapter 4). `NOTICE` names every source.
 
-## PteroSim and PX4 SITL
+```
+omnicopter.xml     main file
+Metrics.xml        reference area of the frame's drag, size
+Mass.xml           0.892 kg, inertia
+Gear.xml           the cube's eight corners: it can land on any side
+Aero.xml           the frame's drag
+Propulsion.xml     eight motors in PX4's order, which is the thesis's
+Engines/           titan_2208 (brushless DC motor), graupner_3d_8x45 (propeller that turns both ways)
+Battery.xml        4S 1800 mAh LiPo pack (sidecar)
+Batteries/         LiPo: the cell's resting volts by charge (sidecar)
+Controls.xml       PX4 outputs -> motors, backwards to forwards (sidecar)
+Sensors.xml        imu / barometer / gps (sidecar)
+Visual.xml         meshes/: cage, two propellers, chase camera (sidecar)
+firmwares/         px4_omnicopter (PX4 airframe)
+```
 
-Spawn the configurable aircraft named `omnicopter` and select the PX4 flight stack.
-The physics rate must be at least 240 Hz. The IMU, including its magnetic field,
-runs at 240 Hz, the barometer at 48 Hz and the GPS at 5 Hz. At the default
-physics rate each sensor has an even sample interval.
+## Run it
 
-Use the supplied [PX4 airframe](firmwares/px4_omnicopter) in a PX4 POSIX SITL
-build with the MAVLink simulator interface. Install it under
-`etc/init.d-posix/airframes` in the SITL root filesystem as
-`19601_pterosim_omnicopter`, then launch SITL with
-`PX4_SIM_MODEL=pterosim_omnicopter`. The PteroSim PX4 connector listens on
-TCP 4560 for the first aircraft. Motor functions 101 through 108 map to
-signed HIL channels 0 through 7.
+Install `firmwares/px4_omnicopter` as `etc/init.d-posix/airframes/19601_pterosim_omnicopter` in PX4's SITL root and start PX4
+with `PX4_SIM_MODEL=pterosim_omnicopter`. PX4's multicopter controller pushes along the vehicle's own up axis only, so under it
+the Omnicopter flies as an ordinary multirotor. Hovering at any attitude needs a controller that commands the whole thrust
+vector, such as the one in the thesis.
 
-PX4's standard multicopter controller uses the vertical thrust axis for
-normal position control. Testing independent lateral force requires a
-controller that commands the full body thrust vector.
+A propeller that turns backwards needs PteroLabs' JSBSim: the stock one ignores `<bidirectional>` and stops it at zero.
 
-## Model details
+## Where the numbers come from
 
-The JSBSim model combines the SDF body, rotor, IMU and GPS masses and
-inertias. Contact points follow the eight feet of the cage mesh. Each
-rotor applies signed quadratic thrust at its SDF mount, with first-order
-motor response, axial airspeed attenuation and shaft reaction torque.
-The rotor clips are driven by phase from the corresponding signed rotor
-speed with the original 10:1 visual slowdown.
+| group | value | source |
+|---|---|---|
+| mass, inertia | 0.892 kg; 0.0116, 0.0113, 0.0113 kg m² | thesis, table 4.1 |
+| layout | motors 0.184 m from the centre, shafts by eq. (4.12); 0.45 m edge | thesis, section 4.3 |
+| propeller | Graupner 3D 8x4.5, symmetric; 4.721e-06 N and 6.976e-08 N m per (rad/s)², the same both ways | thesis, table 4.2, Fig. 4.8 |
+| loss in flight | 14.2 % of the thrust, 19.5 % of the torque | thesis, p. 83 |
+| thrust and power against the advance ratio | shape of APC 8x4E, ending at J = pitch/diameter | UIUC propeller database; no data exist for a symmetric propeller |
+| rotor drag in the disk's plane | 0.646 of the thrust per unit of mu | taken over from crazyflie_bl |
+| motor | 1160 rpm/V, 0.243 ohm, 0.147 A at no load; rotor 3.41e-05 kg m² | thesis, tables 4.1 and 4.3 |
+| full command | 6.25 N from a rotor held still | thesis, table 4.1 |
+| battery | Thunder Power TP1800-4SM70 | thesis, p. 64; its resistance and the avionics' draw are chosen |
+| frame drag | Cd 1.1 on 0.0706 m², the mesh's mean silhouette | Hoerner, cylinders across the flow |
 
-The model uses zero as the neutral command for all eight rotors. It omits
-the Gazebo Classic armed-only offset on channel 3, rotor transverse drag,
-and wind-induced rolling moments. Each rotor's axial airspeed is measured
-at the aircraft origin.
+It hovers for about eleven minutes on a full pack; the thesis reports about seven. The speed controllers' own losses are not
+modelled, nor is their slower open-loop start each time a motor reverses.
