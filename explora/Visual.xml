@@ -12,8 +12,7 @@
   propeller turns the same way with its unsigned rpm: about +X the right-hand blade rises, anticlockwise seen
   from behind, which is JSBSim sense -1 (motor_right); motor_left, sense +1, turns about -X.
   The motor bells (44.7 x 32.5 mm, T-Motor MN4012 page), the propeller hub (28 x 16 mm) and the blade section
-  (cambered plate on the QPROP chord and blade angle) are visual approximations. The chase block is
-  quadtailsitter's, the other tail-sitting vehicle.
+  (cambered plate on the QPROP chord and blade angle) are visual approximations.
 -->
 <visual>
   <fixture file="meshes/airframe.glb" xyz="0 0 -0.0224" rpy="0 0 0"/>
@@ -23,6 +22,4 @@
   <propeller file="meshes/prop_right.glb" xyz="0 0 0" rpy="0 -90 0" motor="motor_right" axis="1 0 0"/>
   <surface file="meshes/elevon_left.glb" xyz="0 0 0" rpy="0 0 0" source="left-aileron" axis="0 -1 0" hinge="-0.13599 -0.33004 -0.00958" limit="45"/>
   <surface file="meshes/elevon_right.glb" xyz="0 0 0" rpy="0 0 0" source="right-aileron" axis="0 -1 0" hinge="-0.13599 0.32996 -0.00958" limit="45"/>
-
-  <chase xyz="0 0 0" rpy="0 -90 0" length="3"/>
 </visual>
