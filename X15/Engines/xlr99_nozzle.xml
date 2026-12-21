@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<!-- XLR99-RM-1 nozzle (expansion ratio 9.8:1, NTRS 19710070145 p. 2;
+     exit area 3.80 ft^2 matches the 7,000 lbf SL-to-45,000 ft and 7,850 lbf
+     SL-to-100,000 ft thrust rise in FGNozzle: F = F_vac - P_amb * A_e). -->
+<nozzle name="X-15 XLR99 Nozzle">
+  <area unit="FT2"> 3.80 </area>
+</nozzle>

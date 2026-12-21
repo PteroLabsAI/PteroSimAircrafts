@@ -18,8 +18,11 @@
   Channels 8..12 are for flying by hand (fly_ingenuity.py, or anything that calls set_controls): they feed the
   stability system in Systems/ingenuity_manual.xml, which takes the six servos over while channel 8 is above 0.75.
   They belong to no stack, so an autopilot's unassigned outputs leave them at 0 and the system stays off.
+
+  pilot="arducopter-heli": under Manual the bundled ArduCopter heli flies it with firmwares/ardupilot_ingenuity.param,
+  through the rows that name ArduPilot.
 -->
-<control_bindings stack="ArduPilot">
+<control_bindings stack="ArduPilot" pilot="arducopter-heli">
   <binding stack="ArduPilot" channel="0" property="fcs/upper-swash-servo0" in="-1 1" out="-1 1" label="upper_swash_servo0"/>
   <binding stack="ArduPilot" channel="1" property="fcs/upper-swash-servo1" in="-1 1" out="-1 1" label="upper_swash_servo1"/>
   <binding stack="ArduPilot" channel="2" property="fcs/upper-swash-servo2" in="-1 1" out="-1 1" label="upper_swash_servo2"/>

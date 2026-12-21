@@ -6,7 +6,7 @@
   order their joint controllers state. The PX4 airframe generated beside this uses the same order,
   which is the only reason the two ends agree.
 -->
-<control_bindings stack="PX4">
+<control_bindings stack="PX4" pilot="arduplane">
   <binding channel="0" type="Motor" index="0" label="rotor_0"/>
   <binding channel="1" type="Motor" index="1" label="rotor_1"/>
   <binding channel="2" type="Motor" index="2" label="rotor_2"/>
@@ -14,6 +14,9 @@
   <binding channel="4" property="fcs/servo-0-cmd-norm" in="-1 1" out="-1 1" label="left_elevon"/>
   <binding channel="5" property="fcs/servo-1-cmd-norm" in="-1 1" out="-1 1" label="right_elevon"/>
   <binding channel="6" property="fcs/servo-2-cmd-norm" in="-1 1" out="-1 1" label="elevator"/>
-  <binding channel="7" property="fcs/servo-3-cmd-norm" in="-1 1" out="-1 1" label="motor_0"/>
-  <binding channel="8" property="fcs/servo-4-cmd-norm" in="-1 1" out="-1 1" label="motor_2"/>
+  <binding stack="PX4" channel="7" property="fcs/servo-3-cmd-norm" in="-1 1" out="-1 1" label="motor_0"/>
+  <binding stack="PX4" channel="8" property="fcs/servo-4-cmd-norm" in="-1 1" out="-1 1" label="motor_2"/>
+  <!-- ArduPlane drives a tilt one-sided, 0 to 1000 from hover (tiltrotor.cpp:194-195): its PWM 1000, tilt 0, and no pulse both read -1, the 0 deg rest. -->
+  <binding stack="ArduPilot" channel="7" property="fcs/servo-3-cmd-norm" in="0 1" out="-1 1" label="motor_0"/>
+  <binding stack="ArduPilot" channel="8" property="fcs/servo-4-cmd-norm" in="0 1" out="-1 1" label="motor_2"/>
 </control_bindings>

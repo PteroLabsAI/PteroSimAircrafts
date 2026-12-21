@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<aerodynamics>
+  <!--
+    Rotor drag only: each rotor pushes back on the air crossing its disc, F = -k w v, summed over the six (the source
+    model's motor plugin). k = 1.3212e-4 N per rad/s per m/s, 9.48038e-7 lbf per rpm per ft/s, is the most drag under
+    which every speed the manual gives is flown level within its 35 degree maximum roll angle: the fastest, 70 km/h
+    (Follow Me mode), takes the full 35 degrees and its Home Mode warning's 16.5 m/s takes 27, solved with h480_prop's
+    thrust table. The source model's rotorDragCoefficient, 8.06428e-4, gives 4.7 m/s at 35 degrees. The body's own
+    drag is not modelled: k carries it.
+  -->
+  <axis name="X">
+    <function name="aero/force/rotor-drag-x">
+      <product>
+        <value>-9.48038e-07</value>
+        <property>velocities/u-aero-fps</property>
+        <sum>
+          <property>propulsion/engine[0]/propeller-rpm</property>
+          <property>propulsion/engine[1]/propeller-rpm</property>
+          <property>propulsion/engine[2]/propeller-rpm</property>
+          <property>propulsion/engine[3]/propeller-rpm</property>
+          <property>propulsion/engine[4]/propeller-rpm</property>
+          <property>propulsion/engine[5]/propeller-rpm</property>
+        </sum>
+      </product>
+    </function>
+  </axis>
+  <axis name="Y">
+    <function name="aero/force/rotor-drag-y">
+      <product>
+        <value>-9.48038e-07</value>
+        <property>velocities/v-aero-fps</property>
+        <sum>
+          <property>propulsion/engine[0]/propeller-rpm</property>
+          <property>propulsion/engine[1]/propeller-rpm</property>
+          <property>propulsion/engine[2]/propeller-rpm</property>
+          <property>propulsion/engine[3]/propeller-rpm</property>
+          <property>propulsion/engine[4]/propeller-rpm</property>
+          <property>propulsion/engine[5]/propeller-rpm</property>
+        </sum>
+      </product>
+    </function>
+  </axis>
+</aerodynamics>

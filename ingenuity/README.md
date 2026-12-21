@@ -27,11 +27,18 @@ LICENSE, NOTICE      GPL-3.0, sources
 
 ## Run it
 
-Under ArduPilot:
+For the ArduCopter SITL profile, set **Physics Hz** to **1000** in PteroSim and set the IMU's
+`hz="400"` in the installed `Sensors.xml` before opening the aircraft. ArduCopter's default
+`SCHED_LOOP_RATE` is 400 Hz. The shipped sensor file uses 240 Hz for the default PteroSim session.
 
 ```
 sim_vehicle.py -v ArduCopter -f heli-dual --model JSON:<host> --add-param-file=firmwares/ardupilot_ingenuity.param
 ```
+
+Under Manual (`pilot="arducopter-heli"`) the bundled ArduCopter heli flies it with the same parameter file. The arm
+switch also turns the motor interlock on: the rotor starts 2 s after arming (ArduCopter's arming delay) and AltHold
+lifts off only once ArduPilot's default `H_RSC_RUNUP_TIME` (10 s) has run, so the lever does nothing for the first
+12 s.
 
 By hand (spawn it, start the simulation, then; needs the `pterosim` SDK and `pygame`):
 
@@ -75,6 +82,12 @@ plate's three into collective, longitudinal and lateral cyclic for its rotor. Ya
 ## Known limits
 
 - The collective ranges disagree: 0..25 deg of root pitch here against `H_COL_ANG_MAX 15` in the param file.
+- ArduCopter's collective reaches 18.5 deg of root pitch (`H_COL_MAX 1740`), short of the hover on Mars (about
+  21.8 deg, lever 0.75 above): under ArduPilot it hovers on Earth (about 14 deg), not on Mars. A wider range
+  (`H_COL_MAX`/`H_COL2_MAX` 2000, `H_COL_ANG_MAX 25`) is not flown: no test starts on Mars without its tiles. An
+  external SITL's EKF3 would still be off: it adds a fixed 9.80665 m/s2 gravity (`AP_Math/definitions.h` GRAVITY_MSS)
+  and holds its accel bias within `EK3_ACC_BIAS_LIM`, whose documented range ends at 2.5 m/s2, short of the 6.1 m/s2
+  Mars leaves. Manual flies on the sim's state, not an EKF (`AHRS_EKF_TYPE 10` in PteroSimHIL's manual.parm).
 - The motor is far more than hover at Mars density takes; the governor holds the rpm regardless.
 - FGRotor's momentum-theory inflow is singular at zero thrust with no flow through the disc: a rotor held at the
   zero-thrust pitch (12.5 deg root) on the ground and then moved runs away (Earth: NaN within 2 s; Mars: an overspeed

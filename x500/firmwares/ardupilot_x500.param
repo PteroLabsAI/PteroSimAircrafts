@@ -1,14 +1,19 @@
-# ArduCopter SITL parameters for x500: sim_vehicle.py -v ArduCopter -f quad --model JSON:<host> --add-param-file=<this>.
-# Only what the frame, the motors and the gimbal are; everything else is ArduCopter's own default.
+# ArduCopter SITL parameters for x500:
+#   sim_vehicle.py -v ArduCopter -f quad --model JSON:<host> --add-param-file=<this>
+# Only what the frame, the motors and the gimbal are; everything else is ArduCopter's default.
+# ArduPilot reads 99 bytes of a line (AP_Param.cpp): keep every line shorter.
 FRAME_CLASS 1
 FRAME_TYPE 1
 
-# The MN3510 and 13x4.4 through Systems/esc_map.xml, held down, fitted over MOT_SPIN_MIN..MOT_SPIN_MAX: thrust is
-# 0.88 x + 0.12 x^2 of the throttle x within 5 % of full thrust. ArduCopter's default 0.65 is off by up to 15 %.
+# The MN3510 and 13x4.4 through Systems/esc_map.xml, held down, fitted over
+# MOT_SPIN_MIN..MOT_SPIN_MAX: thrust is 0.88 x + 0.12 x^2 of the throttle x within 5 % of full
+# thrust. ArduCopter's default 0.65 is off by up to 15 %.
 MOT_THST_EXPO 0.12
 
-# The CGO3 as a servo mount (MNT1_TYPE 1) on SERVO5-7, which are Controls.xml channels 4-6, aimed over MAVLink
-# (MNT1_DEFLT_MODE 3). Each MIN/MAX is the binding's out=: ArduPilot maps the angle to PWM linearly across it.
+# The CGO3 as a servo mount (MNT1_TYPE 1) on SERVO5-7, which are Controls.xml channels 4-6,
+# aimed by RC channels (MNT1_DEFLT_MODE 3, RC Targeting: AP_Mount_Params.cpp:21) until a
+# MAVLink aim switches it.
+# Each MIN/MAX is the binding's out=: ArduPilot maps the angle to PWM linearly across it.
 MNT1_TYPE 1
 MNT1_DEFLT_MODE 3
 MNT1_ROLL_MIN -45
@@ -21,8 +26,8 @@ SERVO5_FUNCTION 8
 SERVO6_FUNCTION 7
 SERVO7_FUNCTION 6
 
-# The full PWM span: the simulator reads (PWM - 1500) / 500, and ArduPilot's default 1100..1900 would trim a
-# fifth off every travel.
+# The full PWM span: the simulator reads (PWM - 1500) / 500, and ArduPilot's default
+# 1100..1900 would trim a fifth off every travel.
 SERVO5_MIN 1000
 SERVO5_MAX 2000
 SERVO6_MIN 1000

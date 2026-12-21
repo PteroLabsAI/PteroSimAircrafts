@@ -19,7 +19,8 @@
          immersed part, r its origin's distance behind the hub along the flight path; with tan(chi/2) = mu / (|lambda|
          + sqrt(mu^2 + lambda^2)) and mu = |(u, v)| / Omega R that is (15 pi / 32) (x u + y v) / (R Omega R (|lambda|
          + sqrt(mu^2 + lambda^2)))
-       - with no flow down through the disc (lambda >= 0) nothing is immersed
+       - with no flow down through the disc (lambda >= 0), or a rotor that does not turn, nothing is immersed: a stopped
+         rotor (engine cut, as by a blade strike) has Omega R = 0, which the terms above divide by
      The NOTAR slot is cut into segments, each with its own wake speed, Cmu and Cy (the force is nonlinear in the wake
      speed, so an average over the slot is biased): vi times the hover radial shape of the mean downwash (blade-element
      momentum theory with Prandtl tip loss), read at the disc radius its wake came from, the wake contracting with
@@ -74,7 +75,10 @@
   <!-- ========== Rotor wake ========== -->
 
   <function name="aero/wake/flowing-down">
-    <lt><property> propulsion/engine[0]/inflow-ratio </property><value> 0.0 </value></lt>
+    <and>
+      <lt><property> propulsion/engine[0]/inflow-ratio </property><value> 0.0 </value></lt>
+      <gt><property> propulsion/engine[0]/rotor-rpm </property><value> 0.0 </value></gt>
+    </and>
   </function>
 
   <function name="aero/wake/tip-speed-fps">

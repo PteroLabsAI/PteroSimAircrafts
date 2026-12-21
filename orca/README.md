@@ -27,15 +27,21 @@ LICENSE, NOTICE GPL-3.0, sources
 
 ## Run it
 
-Under ArduPilot, with PteroSim's physics at 1 kHz (at 240 Hz ArduCopter's 400 Hz loop and gyro checks refuse to arm):
+For the ArduCopter SITL profile, set **Physics Hz** to **1000** in PteroSim and set the IMU's
+`hz="400"` in the installed `Sensors.xml` before opening the aircraft. At 240 Hz, ArduCopter's
+400 Hz loop and gyro checks refuse to arm. The shipped sensor file uses 240 Hz for the default PteroSim session.
 
 ```
 sim_vehicle.py -v ArduCopter -f heli --model JSON:<host> --add-param-file=firmwares/ardupilot_orca.param
 ```
 
-Arm once the EKF uses GPS; armed earlier, it drifts. The param file sets `TKOFF_SLEW_TIME 5`: with ArduPilot's 2 s
-take-off slew the collective pull droops the rotor to 81 %, the anti-torque (which goes as rpm squared) runs out
-and the heading swings 34 deg; at 5 s the rotor holds 89 % and the heading 6 deg.
+Under Manual (`pilot="arducopter-heli"`) the bundled ArduCopter heli flies it with the same parameter file and no
+EKF. The arm switch also turns the motor interlock on: the rotor starts 2 s after arming (ArduCopter's arming delay)
+and AltHold lifts off only once `H_RSC_RUNUP_TIME` (5 s) has run, so the lever does nothing for the first 7 s.
+
+With an external SITL, arm once the EKF uses GPS; armed earlier, it drifts. The param file sets `TKOFF_SLEW_TIME 5`:
+with ArduPilot's 2 s take-off slew the collective pull droops the rotor to 81 %, the anti-torque (which goes as rpm
+squared) runs out and the heading swings 34 deg; at 5 s the rotor holds 89 % and the heading 6 deg.
 
 ## Control mapping (ArduCopter single heli, H_SW_TYPE 1)
 

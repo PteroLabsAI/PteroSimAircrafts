@@ -1,0 +1,70 @@
+# ArduCopter SITL parameters for typhoon_h480:
+#   sim_vehicle.py -v ArduCopter -f hexa --model JSON:<host> --add-param-file=<this>
+# Only what the frame, the motors, the pack, the skids and the gimbal are; everything else is
+# ArduCopter's own default. With --model JSON the binary loads no frame file, so it is here.
+# ArduPilot reads 99 bytes of a line (AP_Param.cpp): keep every line shorter.
+
+# Hexa X (AP_MotorsMatrix.cpp setup_hexa_matrix); Controls.xml says which rotor is which motor.
+FRAME_CLASS 2
+FRAME_TYPE 1
+
+# Thrust: Systems/esc_map.xml holds the rotor at command x 1000 rad/s and h480_prop's C_T is one
+# value at rest, so thrust goes as the command squared, 8.55 N a rotor at full. Fitted over
+# MOT_SPIN_MIN..MOT_SPIN_MAX (defaults 0.15, 0.95), least squares: MOT_THST_EXPO 0.647, so the
+# default 0.65 stays. Worst error 2.5 % of full thrust, the thrust the rotor still makes at
+# MOT_SPIN_MIN; 1.7 % above it.
+# Hover: 1.950 kg (Mass.xml) over six rotors is 3.19 N each, command 0.618 (the ESC map leaves the
+# motor's idle drop out), which that curve reads as 0.427. The default 0.35 would sink at take-off
+# until MOT_HOVER_LEARN caught up.
+MOT_THST_HOVER 0.43
+
+# Attitude and rate gains stay ArduCopter's defaults, as on x500, whose .param sets none either
+# (SITL's copter-hexa.parm sets only FRAME_CLASS). One unit of roll or pitch output gives this
+# model 161 and 175 rad/s2 (hexa X factors normalised to 0.5, thrust at MOT_SPIN_MAX, Mass.xml's
+# inertia with the pack and the CGO3), x500 202: 0.8 and 0.87 of its loop gain. Its rotors lag
+# more: about 0.12 s to spin up (the coil, Engines/h480_motor.xml, and the propeller's chosen
+# inertia) against x500's 0.035 s; with these gains it still hangs level and holds its height in
+# PteroSim.HIL.ArduPilot.EveryVtolTakesOff.
+
+# The POWER 4 pack (Battery.xml). PteroSim sends its terminal volts and amps as JSON "battery"
+# (SIM_JSON.h), which SITL puts on the analog pins its board defaults read (sitl.h: 13, 12,
+# 10.1, 17), so only the monitor type is set. 0 is no monitor.
+BATT_MONITOR 4
+# 5400 mAh, one cell in parallel (Battery.xml)
+BATT_CAPACITY 5400
+# Battery.xml's warn_charge_percent 15 on Batteries/LiPo.xml's curve: 3.66 V a cell, four in
+# series. Only a warning: BATT_FS_LOW_ACT stays 0.
+BATT_LOW_VOLT 14.6
+
+# The skids on SERVO10, Controls.xml channel 9, the row PX4's channel 9 uses. Landing gear
+# (29) outputs SERVO10_MAX to deploy and SERVO10_MIN to retract, swapped when reversed
+# (SRV_Channel.cpp get_limit_pwm). Reversed, deploy is PWM 1000, which reads 0 like the no-pulse
+# SITL sends before its first output (SITL_State.cpp), so the row's invert puts both down.
+SERVO10_FUNCTION 29
+SERVO10_REVERSED 1
+SERVO10_MIN 1000
+SERVO10_MAX 2000
+# Down at boot: before its first move the output sits at SERVO10_MIN (SRV_Channel.cpp
+# pwm_from_range). AUTO and GUIDED raise them after take-off, LAND and RTL lower them.
+
+# The CGO3 as a servo mount (MNT1_TYPE 1) on SERVO7-9, Payloads.xml channels 6-8, the channels
+# PX4 drives it on. MNT1_DEFLT_MODE 2: MAVLink targeting (AP_Mount_Params.cpp). Each MIN/MAX is
+# the binding's out=: ArduPilot maps the angle to PWM linearly across it.
+MNT1_TYPE 1
+MNT1_DEFLT_MODE 2
+MNT1_ROLL_MIN -45
+MNT1_ROLL_MAX 45
+MNT1_PITCH_MIN -90
+MNT1_PITCH_MAX 90
+MNT1_YAW_MIN -180
+MNT1_YAW_MAX 180
+SERVO7_FUNCTION 8
+SERVO8_FUNCTION 7
+SERVO9_FUNCTION 6
+# The full PWM span: the simulator reads a servo as (PWM - 1500) / 500.
+SERVO7_MIN 1000
+SERVO7_MAX 2000
+SERVO8_MIN 1000
+SERVO8_MAX 2000
+SERVO9_MIN 1000
+SERVO9_MAX 2000

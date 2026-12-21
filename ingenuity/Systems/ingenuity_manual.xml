@@ -14,7 +14,7 @@
      Loop: cyclic = K_RATE * (K_ANG * (angle_cmd - angle) - rate), the gains chosen for a 0.010 kg m2 body under
      this rotor's hub moments; yaw by differential collective (upper - lower), the sign that ArduPilot's negative
      H_DCP_SCALER stands for on this pair of senses. The cyclic is limited as rotor_control.xml limits it.
-     Servos: the inverse of rotor_control.xml's demix, coll (s0+s1+s2+3)/6, pitch (s0+s1-2 s2)/6, roll (-s0+s1)/3.464. -->
+     Servos: the inverse of rotor_control.xml's demix, coll (s0+s1+s2+3)/6, pitch (s0+s1-2 s2)/6, roll (s0-s1)/3.464. -->
 <system name="ingenuity manual stability">
 
   <!-- The swashplate servo inputs, declared here because this system runs first; Controls.xml writes them, the
@@ -97,7 +97,7 @@
       <clipto><min> -fcs/manual/yaw-limit-norm </min><max> fcs/manual/yaw-limit-norm </max></clipto>
     </fcs_function>
 
-    <!-- servo = 2 coll - 1 + pitch -/+ 1.732 roll  |  2 coll - 1 - 2 pitch -->
+    <!-- servo = 2 coll - 1 + pitch +/- 1.732 roll  |  2 coll - 1 - 2 pitch -->
     <fcs_function name="fcs/manual/upper-base">
       <function>
         <sum>
@@ -119,11 +119,11 @@
     </fcs_function>
 
     <fcs_function name="fcs/manual/upper-servo0">
-      <function><sum><property> fcs/manual/upper-base </property><property> fcs/manual/pitch-cyclic-rad </property><product><value> -1.0 </value><property> fcs/manual/roll-term </property></product></sum></function>
+      <function><sum><property> fcs/manual/upper-base </property><property> fcs/manual/pitch-cyclic-rad </property><property> fcs/manual/roll-term </property></sum></function>
       <clipto><min> -1.0 </min><max> 1.0 </max></clipto>
     </fcs_function>
     <fcs_function name="fcs/manual/upper-servo1">
-      <function><sum><property> fcs/manual/upper-base </property><property> fcs/manual/pitch-cyclic-rad </property><property> fcs/manual/roll-term </property></sum></function>
+      <function><sum><property> fcs/manual/upper-base </property><property> fcs/manual/pitch-cyclic-rad </property><product><value> -1.0 </value><property> fcs/manual/roll-term </property></product></sum></function>
       <clipto><min> -1.0 </min><max> 1.0 </max></clipto>
     </fcs_function>
     <fcs_function name="fcs/manual/upper-servo2">
@@ -131,11 +131,11 @@
       <clipto><min> -1.0 </min><max> 1.0 </max></clipto>
     </fcs_function>
     <fcs_function name="fcs/manual/lower-servo0">
-      <function><sum><property> fcs/manual/lower-base </property><property> fcs/manual/pitch-cyclic-rad </property><product><value> -1.0 </value><property> fcs/manual/roll-term </property></product></sum></function>
+      <function><sum><property> fcs/manual/lower-base </property><property> fcs/manual/pitch-cyclic-rad </property><property> fcs/manual/roll-term </property></sum></function>
       <clipto><min> -1.0 </min><max> 1.0 </max></clipto>
     </fcs_function>
     <fcs_function name="fcs/manual/lower-servo1">
-      <function><sum><property> fcs/manual/lower-base </property><property> fcs/manual/pitch-cyclic-rad </property><property> fcs/manual/roll-term </property></sum></function>
+      <function><sum><property> fcs/manual/lower-base </property><property> fcs/manual/pitch-cyclic-rad </property><product><value> -1.0 </value><property> fcs/manual/roll-term </property></product></sum></function>
       <clipto><min> -1.0 </min><max> 1.0 </max></clipto>
     </fcs_function>
     <fcs_function name="fcs/manual/lower-servo2">

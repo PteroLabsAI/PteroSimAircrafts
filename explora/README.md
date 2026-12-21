@@ -17,14 +17,19 @@ Propulsion.xml       2 motors, thrust along body +X
 Engines/             T-Motor MN4012 480KV + 14x8 propeller (QPROP tables)
 Controls.xml         autopilot outputs -> JSBSim bindings (ArduPlane and PX4 rows)
 Sensors.xml          imu / baro / gps / airspeed
-Visual.xml           meshes/: airframe + motors, elevons, propellers, chase camera
+Visual.xml           meshes/: airframe + motors, elevons, propellers
 firmwares/           ardupilot_explora.param (ArduPlane SITL), px4_explora (PX4 airframe 22006)
 LICENSE, NOTICE      GPL-3.0, sources
 ```
 
 ## Run it
 
-ArduPlane, with the team's parameter file translated to current names (the file's header says what was left out):
+For the ArduPlane SITL profile, set **Physics Hz** to at least **300** in PteroSim and set the IMU's
+`hz="300"` in the installed `Sensors.xml` before opening the aircraft. The profile sets
+`SCHED_LOOP_RATE=300`. The shipped sensor file uses 240 Hz for the default PteroSim session.
+
+Run ArduPlane with the team's parameter file translated to current names. Its flight modes 1-6 are
+PteroSim Manual's switch, one a position.
 
 ```
 sim_vehicle.py -v ArduPlane --model JSON:<host> --add-param-file=firmwares/ardupilot_explora.param

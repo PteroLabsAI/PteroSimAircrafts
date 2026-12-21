@@ -31,7 +31,7 @@ so JSBSim loads the new definition.
 | Preview | Directory | Model | Summary |
 | --- | --- | --- | --- |
 | <img src="docs/previews/advanced_plane.jpg" width="320" alt="Fixed-wing aircraft"> | `advanced_plane` | Fixed-wing aircraft | A pusher-prop aircraft with wheeled landing gear, elevons, rudder, and flaps. |
-| <img src="docs/previews/B52.jpg" width="320" alt="Boeing B-52 Stratofortress"> | `B52` | Boeing B-52 Stratofortress | An eight-jet aircraft with tandem main gear, manual stick control, a PX4 SITL profile, and approximate B-52F flight dynamics derived from FlightGear. |
+| <img src="docs/previews/B52.jpg" width="320" alt="Boeing B-52 Stratofortress"> | `B52` | Boeing B-52 Stratofortress | An eight-jet aircraft with tandem main gear, ArduPlane and PX4 profiles, Manual flying the ArduPlane one, and approximate B-52F flight dynamics derived from FlightGear. |
 | <img src="docs/previews/c172p.jpg" width="320" alt="Cessna 172P Skyhawk"> | `c172p` | Cessna 172P Skyhawk | A four-seat single-piston trainer with tricycle gear, flaps, and PX4 and ArduPlane profiles; its meshes are FlightGear's c172p. |
 | <img src="docs/previews/explora.jpg" width="320" alt="eXplora Tailsitter VTOL"> | `explora` | eXplora Tailsitter VTOL | A 3D-printed dual-motor tailsitter flying wing with two elevons, built from the open-source eXplora design files, with ArduPlane and PX4 profiles. |
 | <img src="docs/previews/F450.jpg" width="320" alt="DJI F450"> | `F450` | DJI F450 | A baseline quadcopter using an F450 frame, DJI E305 motors, and 9450 propellers. |
@@ -43,6 +43,7 @@ so JSBSim loads the new definition.
 | <img src="docs/previews/standard_vtol.jpg" width="320" alt="Standard VTOL"> | `standard_vtol` | Standard VTOL | A fixed-wing VTOL with four lift rotors and a separate pusher propeller. |
 | <img src="docs/previews/stork.jpg" width="320" alt="Stork"> | `stork` | Stork | A six-seat air taxi modelled on NASA's Quadrotor reference vehicle: four articulated rotors on one cross-shafted drive, two turboshafts, collective control only, meshes built from NASA's OpenVSP model in four liveries, and an ArduCopter quad profile. |
 | <img src="docs/previews/tiltrotor.jpg" width="320" alt="Tiltrotor"> | `tiltrotor` | Tiltrotor | A convertible aircraft with tilting nacelles: rotor mode for take-off and fixed-wing mode for forward flight. |
+| <img src="docs/previews/typhoon_h480.jpg" width="320" alt="Yuneec Typhoon H480"> | `typhoon_h480` | Yuneec Typhoon H480 | Yuneec's 1.95 kg camera hexacopter: skids PX4 raises in flight, the CGO3+ camera on a three-axis gimbal, the POWER 4 pack and a PX4 profile; its meshes are rebuilt from PX4's Gazebo Classic model. |
 | <img src="docs/previews/x1_skyracer.jpg" width="320" alt="X1 SkyRacer"> | `x1_skyracer` | X1 SkyRacer | Mac McAlpine's two-seat flying car race design for X1 Racing: a propane series hybrid with eight lift fans in four coaxial ducts, two pushers and no control surfaces, with ArduPlane and PX4 profiles. |
 | <img src="docs/previews/x500.jpg" width="320" alt="X500"> | `x500` | X500 | An X500 quadcopter with a CGO3 camera gimbal, PX4 and ArduPilot profiles, and a Python manual-flight pilot. |
 | <img src="docs/previews/ZLT-NT.jpg" width="320" alt="Zeppelin NT"> | `ZLT-NT` | Zeppelin NT | A Zeppelin NT airship with three steerable engine nacelles, plus manual and automatic flight scripts. |
@@ -86,3 +87,7 @@ Third-party licences and notices remain in the directories of the relevant aircr
 - `stork` is a JSBSim model of NASA's six-seat Quadrotor reference vehicle in its turboshaft version, written from
   NASA's published design data (Silva et al., AIAA 2018-3847; Johnson, Silva and Solis 2018; NASA's NDARC files) with
   meshes built from NASA's OpenVSP model of it (NASA does not endorse PteroSim). `stork/NOTICE` lists every source.
+- `X15` and `X15_ventral`'s body and control-surface meshes are derived from [North American X-15 Plane](https://sketchfab.com/3d-models/north-american-x-15-plane-bf491206ba844282949734b48b938c53)
+  by cmoreau, licensed under CC BY 4.0. The landing gear is modelled after NASA's
+  reports and photographs of the aircraft (NASA does not endorse PteroSim). `X15/NOTICE` and `X15_ventral/NOTICE`
+  list every source.

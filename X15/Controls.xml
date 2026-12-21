@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<control_bindings stack="Manual" pilot="arduplane">
+  <binding stack="ArduPilot" channel="0" type="Aileron" in="-1 1" out="-1 1" label="elevon_roll"/>
+  <binding stack="ArduPilot" channel="1" type="Elevator" in="-1 1" out="-1 1" label="elevon_pitch"/>
+  <binding stack="ArduPilot" channel="2" type="Motor" index="0" in="0 1" out="0 1" label="xlr99"/>
+  <binding stack="ArduPilot" channel="3" type="Rudder" in="-1 1" out="-1 1" label="rudder"/>
+  <!-- One-sided and reversed, as SERVO5 is in ardupilot_x15.param: deploy's 1000 and no pulse both read 0, gear down. -->
+  <binding stack="ArduPilot" channel="4" property="gear/gear-cmd-norm" in="0 1" out="0 1" invert="1" label="landing_gear"/>
+  <binding stack="PX4" channel="0" type="Motor" index="0" in="0 1" out="0 1" label="xlr99"/>
+  <binding stack="PX4" channel="1" type="Elevator" in="-1 1" out="-1 1" label="elevon_pitch"/>
+  <binding stack="PX4" channel="2" type="Aileron" in="-1 1" out="-1 1" label="elevon_roll"/>
+  <binding stack="PX4" channel="3" type="Rudder" in="-1 1" out="-1 1" label="rudder"/>
+  <!-- Actuator sets rest at 0 while PX4 is disarmed: gear up, ventral on, flaps and speedbrakes in. -->
+  <binding stack="PX4" channel="4" property="gear/gear-cmd-norm" in="0 1" out="0 1" label="landing_gear"/>
+  <binding stack="PX4" channel="5" property="fcs/ventral-on" in="-1 0" out="0 1" label="ventral_jettison"/>
+  <binding stack="PX4" channel="6" property="fcs/flap-cmd-norm" in="0 1" out="0 1" label="flaps"/>
+  <binding stack="PX4" channel="7" property="fcs/speedbrake-cmd-norm" in="0 1" out="0 1" label="speedbrakes"/>
+</control_bindings>

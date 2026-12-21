@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<!-- X-15-1 Type A nose RCS nozzle (NASA TN D-2864 Table I p. 20:
+     exit area 2.074 sq in = 0.014403 ft^2, area ratio 9.401). -->
+<nozzle name="X-15 RCS Type A Nozzle">
+  <area unit="FT2"> 0.014403 </area>
+</nozzle>
