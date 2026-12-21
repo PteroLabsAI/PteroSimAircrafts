@@ -13,10 +13,10 @@
   outputs SERVOn_MAX from boot, armed or not (SRV_Channel_aux.cpp), so the rotors reach speed at flat pitch before the EKF lets the machine arm
   (41 s in SITL) and stay governed after it disarms, and ArduCopter's thrust curve holds from its first command. A row tied to arming would run
   the collective to PWM 1940 at 340 rpm (it lifted off at 423 rpm and still made the height), and nothing here needs Lua. ArduCopter
-  cannot shut the engines down. Under Manual (pilot="arducopter") no EKF waits: manual.parm's AHRS_EKF_TYPE 10 and ARMING_SKIPCHK -1
-  arm it 0.2-0.4 s after SITL boots, and ArduCopter holds the motors only 2 s after arming (ARMING_DELAY_SEC, ArduCopter/motors.cpp:78-94),
-  so arming at once commands collective 2 s into the 4.9 s spin-up, the case the arming-tied row above showed lifting off anyway. Wait 5 s
-  after Manual starts to arm on a governed shaft; no parameter here can make it wait, as manual.parm is read after this vehicle's .param.
+  cannot shut the engines down. Under Manual (pilot="arducopter") PteroSim starts every engine as SITL arms and stops them all as it
+  disarms, so the shaft spins up from rest after the arm, and ArduCopter holds the motors only 2 s after arming (ARMING_DELAY_SEC,
+  ArduCopter/motors.cpp:78-94): collective comes 2 s into the 4.9 s spin-up, the case the arming-tied row above showed lifting off anyway.
+  Wait 5 s after arming to lift on a governed shaft; no parameter here can make it wait, as manual.parm is read after this vehicle's .param.
   The engine binding, not property=: PteroSim writes each engine's FCS throttle from its engine command every step, over any property binding. Engines 1 and 2, the turbines, need no binding: Systems/stork_drive.xml writes their throttles, and
   PteroSim starts every engine.
 
