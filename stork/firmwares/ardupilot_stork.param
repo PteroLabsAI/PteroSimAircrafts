@@ -88,6 +88,8 @@ ATC_ACC_Y_MAX 9
 # hover. A saturated yaw ignores it
 ATC_RATE_Y_MAX 15
 PILOT_Y_RATE 15
+# deg/s: Acro's full pedal, 202.5 by default, heeds no other yaw rate limit (mode_acro.cpp:129)
+ACRO_Y_RATE 15
 # chosen, no evidence: the nose follows the route slowly, 90 deg in 9 s. Flown: peak
 # 12.8 deg/s and 2.3 deg past the new leg's bearing, against 18.4 and 3.5 at 15
 ATC_RATE_WPY_MAX 10

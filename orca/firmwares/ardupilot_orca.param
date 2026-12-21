@@ -228,6 +228,8 @@ ATC_ACC_P_MAX 58
 ATC_ACC_Y_MAX 25
 # deg/s: a 30 deg/s yaw stops in 1.2 s and 18 deg at 25 deg/s^2
 ATC_RATE_Y_MAX 30
+# deg/s: Acro's full pedal, 202.5 by default, heeds no other yaw rate limit (mode_acro.cpp:129)
+ACRO_Y_RATE 30
 # on the gear the 3 deg nose-up level drives ~10 deg of aft cyclic through the take-off ramp and
 # rolls the machine back; 0.3 of the pitch gains leaves ~2.5 deg, the disc about level over the
 # shaft's 3 deg forward tilt

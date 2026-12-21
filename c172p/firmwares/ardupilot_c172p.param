@@ -65,6 +65,9 @@ THR_SLEWRATE 30
 PTCH2SRV_RMAX_UP 30
 PTCH2SRV_RMAX_DN 30
 RLL2SRV_RMAX 60
+# The same limits in ACRO, which heeds none of them and asks 180 deg/s by default
+ACRO_ROLL_RATE 60
+ACRO_PITCH_RATE 30
 # Take-off mode holds the wings level until TKOFF_LVL_ALT or TKOFF_DIST from the start, whichever comes first, then
 # navigates to the loiter point TKOFF_DIST ahead. A 172 rolls several hundred metres before it lifts off, so the
 # distance must reach well past lift-off or the navigation turns the aircraft a few metres above the runway.
@@ -101,11 +104,11 @@ INS_GYR_CAL 0
 # pressure as zero (AP_Airspeed.cpp:546-553)
 ARSPD_SKIP_CAL 1
 # Manual's mode switch, its six positions (ArduPlane/mode.h:39-64): by wire (FBWA), cruising
-# on height and heading (CRUISE), by wire holding height (FBWB), direct (MANUAL), circling
+# on height and heading (CRUISE), on rates alone (ACRO), direct (MANUAL), circling
 # (LOITER), home (RTL)
 FLTMODE1 5
 FLTMODE2 7
-FLTMODE3 6
+FLTMODE3 4
 FLTMODE4 0
 FLTMODE5 12
 FLTMODE6 11

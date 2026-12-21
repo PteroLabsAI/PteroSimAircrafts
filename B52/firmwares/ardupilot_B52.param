@@ -25,11 +25,11 @@ ARSPD_SKIP_CAL 1
 # No gyro calibration at boot: started in the air it never sees the aircraft still
 INS_GYR_CAL 0
 # Manual's mode switch, its six positions (ArduPlane/mode.h:39-64): by wire (FBWA), cruising
-# on height and heading (CRUISE), by wire holding height (FBWB), direct (MANUAL), circling
+# on height and heading (CRUISE), on rates alone (ACRO), direct (MANUAL), circling
 # (LOITER), home (RTL)
 FLTMODE1 5
 FLTMODE2 7
-FLTMODE3 6
+FLTMODE3 4
 FLTMODE4 0
 FLTMODE5 12
 FLTMODE6 11
@@ -54,6 +54,9 @@ PTCH2SRV_TCONST 1.0
 RLL2SRV_RMAX 15
 PTCH2SRV_RMAX_UP 6
 PTCH2SRV_RMAX_DN 6
+# ACRO asks 180 deg/s at full stick by default: here those full-deflection rates
+ACRO_ROLL_RATE 28
+ACRO_PITCH_RATE 11
 # FF = 45 / its full-deflection rate (AP_FW_Controller.cpp:36-105); P and I ArduPlane's defaults
 # scaled with it (AP_RollController.cpp:149-154, AP_PitchController.cpp:165-170)
 RLL_RATE_FF 1.59
