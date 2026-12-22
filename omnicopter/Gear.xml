@@ -1,58 +1,171 @@
 <?xml version="1.0"?>
-<!-- The cube's eight corners: it may come down on any side. Spring: 1 mm of give under the weight on four corners, chosen;
-     damping: critical for a quarter of the mass, 2 sqrt(k m/4). Friction: chosen, the corners are printed nylon. -->
+<!-- The cube's eight corners, each by the three tips of its cut-off block (meshes/cage.glb): it may come down on any side, edge or
+     corner. Spring: 1 mm of give under the weight on four tips, chosen; damping: critical for a quarter of the mass, 2 sqrt(k m/4).
+     Friction: chosen, the corners are printed nylon. -->
 <ground_reactions>
-  <contact type="STRUCTURE" name="lower front left">
-    <location unit="M"> <x> -0.225 </x> <y> -0.225 </y> <z> -0.225 </z> </location>
+  <contact type="STRUCTURE" name="lower front left, end">
+    <location unit="M"> <x> -0.225 </x> <y> -0.204465 </y> <z> -0.204465 </z> </location>
     <static_friction> 0.5 </static_friction>
     <dynamic_friction> 0.4 </dynamic_friction>
     <spring_coeff unit="N/M"> 2200 </spring_coeff>
     <damping_coeff unit="N/M/SEC"> 44 </damping_coeff>
   </contact>
-  <contact type="STRUCTURE" name="lower front right">
-    <location unit="M"> <x> -0.225 </x> <y> 0.225 </y> <z> -0.225 </z> </location>
+  <contact type="STRUCTURE" name="lower front left, side">
+    <location unit="M"> <x> -0.204465 </x> <y> -0.225 </y> <z> -0.204465 </z> </location>
     <static_friction> 0.5 </static_friction>
     <dynamic_friction> 0.4 </dynamic_friction>
     <spring_coeff unit="N/M"> 2200 </spring_coeff>
     <damping_coeff unit="N/M/SEC"> 44 </damping_coeff>
   </contact>
-  <contact type="STRUCTURE" name="lower aft left">
-    <location unit="M"> <x> 0.225 </x> <y> -0.225 </y> <z> -0.225 </z> </location>
+  <contact type="STRUCTURE" name="lower front left, face">
+    <location unit="M"> <x> -0.204465 </x> <y> -0.204465 </y> <z> -0.225 </z> </location>
     <static_friction> 0.5 </static_friction>
     <dynamic_friction> 0.4 </dynamic_friction>
     <spring_coeff unit="N/M"> 2200 </spring_coeff>
     <damping_coeff unit="N/M/SEC"> 44 </damping_coeff>
   </contact>
-  <contact type="STRUCTURE" name="lower aft right">
-    <location unit="M"> <x> 0.225 </x> <y> 0.225 </y> <z> -0.225 </z> </location>
+  <contact type="STRUCTURE" name="lower front right, end">
+    <location unit="M"> <x> -0.225 </x> <y> 0.204465 </y> <z> -0.204465 </z> </location>
     <static_friction> 0.5 </static_friction>
     <dynamic_friction> 0.4 </dynamic_friction>
     <spring_coeff unit="N/M"> 2200 </spring_coeff>
     <damping_coeff unit="N/M/SEC"> 44 </damping_coeff>
   </contact>
-  <contact type="STRUCTURE" name="upper front left">
-    <location unit="M"> <x> -0.225 </x> <y> -0.225 </y> <z> 0.225 </z> </location>
+  <contact type="STRUCTURE" name="lower front right, side">
+    <location unit="M"> <x> -0.204465 </x> <y> 0.225 </y> <z> -0.204465 </z> </location>
     <static_friction> 0.5 </static_friction>
     <dynamic_friction> 0.4 </dynamic_friction>
     <spring_coeff unit="N/M"> 2200 </spring_coeff>
     <damping_coeff unit="N/M/SEC"> 44 </damping_coeff>
   </contact>
-  <contact type="STRUCTURE" name="upper front right">
-    <location unit="M"> <x> -0.225 </x> <y> 0.225 </y> <z> 0.225 </z> </location>
+  <contact type="STRUCTURE" name="lower front right, face">
+    <location unit="M"> <x> -0.204465 </x> <y> 0.204465 </y> <z> -0.225 </z> </location>
     <static_friction> 0.5 </static_friction>
     <dynamic_friction> 0.4 </dynamic_friction>
     <spring_coeff unit="N/M"> 2200 </spring_coeff>
     <damping_coeff unit="N/M/SEC"> 44 </damping_coeff>
   </contact>
-  <contact type="STRUCTURE" name="upper aft left">
-    <location unit="M"> <x> 0.225 </x> <y> -0.225 </y> <z> 0.225 </z> </location>
+  <contact type="STRUCTURE" name="lower aft left, end">
+    <location unit="M"> <x> 0.225 </x> <y> -0.204465 </y> <z> -0.204465 </z> </location>
     <static_friction> 0.5 </static_friction>
     <dynamic_friction> 0.4 </dynamic_friction>
     <spring_coeff unit="N/M"> 2200 </spring_coeff>
     <damping_coeff unit="N/M/SEC"> 44 </damping_coeff>
   </contact>
-  <contact type="STRUCTURE" name="upper aft right">
-    <location unit="M"> <x> 0.225 </x> <y> 0.225 </y> <z> 0.225 </z> </location>
+  <contact type="STRUCTURE" name="lower aft left, side">
+    <location unit="M"> <x> 0.204465 </x> <y> -0.225 </y> <z> -0.204465 </z> </location>
+    <static_friction> 0.5 </static_friction>
+    <dynamic_friction> 0.4 </dynamic_friction>
+    <spring_coeff unit="N/M"> 2200 </spring_coeff>
+    <damping_coeff unit="N/M/SEC"> 44 </damping_coeff>
+  </contact>
+  <contact type="STRUCTURE" name="lower aft left, face">
+    <location unit="M"> <x> 0.204465 </x> <y> -0.204465 </y> <z> -0.225 </z> </location>
+    <static_friction> 0.5 </static_friction>
+    <dynamic_friction> 0.4 </dynamic_friction>
+    <spring_coeff unit="N/M"> 2200 </spring_coeff>
+    <damping_coeff unit="N/M/SEC"> 44 </damping_coeff>
+  </contact>
+  <contact type="STRUCTURE" name="lower aft right, end">
+    <location unit="M"> <x> 0.225 </x> <y> 0.204465 </y> <z> -0.204465 </z> </location>
+    <static_friction> 0.5 </static_friction>
+    <dynamic_friction> 0.4 </dynamic_friction>
+    <spring_coeff unit="N/M"> 2200 </spring_coeff>
+    <damping_coeff unit="N/M/SEC"> 44 </damping_coeff>
+  </contact>
+  <contact type="STRUCTURE" name="lower aft right, side">
+    <location unit="M"> <x> 0.204465 </x> <y> 0.225 </y> <z> -0.204465 </z> </location>
+    <static_friction> 0.5 </static_friction>
+    <dynamic_friction> 0.4 </dynamic_friction>
+    <spring_coeff unit="N/M"> 2200 </spring_coeff>
+    <damping_coeff unit="N/M/SEC"> 44 </damping_coeff>
+  </contact>
+  <contact type="STRUCTURE" name="lower aft right, face">
+    <location unit="M"> <x> 0.204465 </x> <y> 0.204465 </y> <z> -0.225 </z> </location>
+    <static_friction> 0.5 </static_friction>
+    <dynamic_friction> 0.4 </dynamic_friction>
+    <spring_coeff unit="N/M"> 2200 </spring_coeff>
+    <damping_coeff unit="N/M/SEC"> 44 </damping_coeff>
+  </contact>
+  <contact type="STRUCTURE" name="upper front left, end">
+    <location unit="M"> <x> -0.225 </x> <y> -0.204465 </y> <z> 0.204465 </z> </location>
+    <static_friction> 0.5 </static_friction>
+    <dynamic_friction> 0.4 </dynamic_friction>
+    <spring_coeff unit="N/M"> 2200 </spring_coeff>
+    <damping_coeff unit="N/M/SEC"> 44 </damping_coeff>
+  </contact>
+  <contact type="STRUCTURE" name="upper front left, side">
+    <location unit="M"> <x> -0.204465 </x> <y> -0.225 </y> <z> 0.204465 </z> </location>
+    <static_friction> 0.5 </static_friction>
+    <dynamic_friction> 0.4 </dynamic_friction>
+    <spring_coeff unit="N/M"> 2200 </spring_coeff>
+    <damping_coeff unit="N/M/SEC"> 44 </damping_coeff>
+  </contact>
+  <contact type="STRUCTURE" name="upper front left, face">
+    <location unit="M"> <x> -0.204465 </x> <y> -0.204465 </y> <z> 0.225 </z> </location>
+    <static_friction> 0.5 </static_friction>
+    <dynamic_friction> 0.4 </dynamic_friction>
+    <spring_coeff unit="N/M"> 2200 </spring_coeff>
+    <damping_coeff unit="N/M/SEC"> 44 </damping_coeff>
+  </contact>
+  <contact type="STRUCTURE" name="upper front right, end">
+    <location unit="M"> <x> -0.225 </x> <y> 0.204465 </y> <z> 0.204465 </z> </location>
+    <static_friction> 0.5 </static_friction>
+    <dynamic_friction> 0.4 </dynamic_friction>
+    <spring_coeff unit="N/M"> 2200 </spring_coeff>
+    <damping_coeff unit="N/M/SEC"> 44 </damping_coeff>
+  </contact>
+  <contact type="STRUCTURE" name="upper front right, side">
+    <location unit="M"> <x> -0.204465 </x> <y> 0.225 </y> <z> 0.204465 </z> </location>
+    <static_friction> 0.5 </static_friction>
+    <dynamic_friction> 0.4 </dynamic_friction>
+    <spring_coeff unit="N/M"> 2200 </spring_coeff>
+    <damping_coeff unit="N/M/SEC"> 44 </damping_coeff>
+  </contact>
+  <contact type="STRUCTURE" name="upper front right, face">
+    <location unit="M"> <x> -0.204465 </x> <y> 0.204465 </y> <z> 0.225 </z> </location>
+    <static_friction> 0.5 </static_friction>
+    <dynamic_friction> 0.4 </dynamic_friction>
+    <spring_coeff unit="N/M"> 2200 </spring_coeff>
+    <damping_coeff unit="N/M/SEC"> 44 </damping_coeff>
+  </contact>
+  <contact type="STRUCTURE" name="upper aft left, end">
+    <location unit="M"> <x> 0.225 </x> <y> -0.204465 </y> <z> 0.204465 </z> </location>
+    <static_friction> 0.5 </static_friction>
+    <dynamic_friction> 0.4 </dynamic_friction>
+    <spring_coeff unit="N/M"> 2200 </spring_coeff>
+    <damping_coeff unit="N/M/SEC"> 44 </damping_coeff>
+  </contact>
+  <contact type="STRUCTURE" name="upper aft left, side">
+    <location unit="M"> <x> 0.204465 </x> <y> -0.225 </y> <z> 0.204465 </z> </location>
+    <static_friction> 0.5 </static_friction>
+    <dynamic_friction> 0.4 </dynamic_friction>
+    <spring_coeff unit="N/M"> 2200 </spring_coeff>
+    <damping_coeff unit="N/M/SEC"> 44 </damping_coeff>
+  </contact>
+  <contact type="STRUCTURE" name="upper aft left, face">
+    <location unit="M"> <x> 0.204465 </x> <y> -0.204465 </y> <z> 0.225 </z> </location>
+    <static_friction> 0.5 </static_friction>
+    <dynamic_friction> 0.4 </dynamic_friction>
+    <spring_coeff unit="N/M"> 2200 </spring_coeff>
+    <damping_coeff unit="N/M/SEC"> 44 </damping_coeff>
+  </contact>
+  <contact type="STRUCTURE" name="upper aft right, end">
+    <location unit="M"> <x> 0.225 </x> <y> 0.204465 </y> <z> 0.204465 </z> </location>
+    <static_friction> 0.5 </static_friction>
+    <dynamic_friction> 0.4 </dynamic_friction>
+    <spring_coeff unit="N/M"> 2200 </spring_coeff>
+    <damping_coeff unit="N/M/SEC"> 44 </damping_coeff>
+  </contact>
+  <contact type="STRUCTURE" name="upper aft right, side">
+    <location unit="M"> <x> 0.204465 </x> <y> 0.225 </y> <z> 0.204465 </z> </location>
+    <static_friction> 0.5 </static_friction>
+    <dynamic_friction> 0.4 </dynamic_friction>
+    <spring_coeff unit="N/M"> 2200 </spring_coeff>
+    <damping_coeff unit="N/M/SEC"> 44 </damping_coeff>
+  </contact>
+  <contact type="STRUCTURE" name="upper aft right, face">
+    <location unit="M"> <x> 0.204465 </x> <y> 0.204465 </y> <z> 0.225 </z> </location>
     <static_friction> 0.5 </static_friction>
     <dynamic_friction> 0.4 </dynamic_friction>
     <spring_coeff unit="N/M"> 2200 </spring_coeff>
