@@ -2,17 +2,17 @@
 <!--
   The autopilots' outputs 1-8 to Propulsion.xml's rotors in order, -1 full backwards to 1 full forwards: PX4's Motor 1-8, all
   reversible (CA_R_REV 255), and ArduCopter's Motor1-8 on SERVO1-8, as firmwares/ardupilot_omnicopter.lua declares them.
-  out  the share of the pack's voltage at full command: 0.728 of 16.8 V turns a rotor held still at 1151 rad/s, where it gives the
-       6.25 N the thesis states as the most it asks of one.
+  out  the share of the pack's voltage at full command: 0.697 of 16.8 V turns a rotor held still at 1151 rad/s, the speed at which
+       the thesis's gave the most it was asked for, 6.25 N on its stand. With the losses in flight it gives 5.4 N.
   pilot="arducopter": under Manual the bundled ArduCopter flies it with firmwares/ardupilot_omnicopter.param and .lua.
 -->
 <control_bindings stack="PX4" pilot="arducopter">
-  <binding stack="ArduPilot PX4" channel="0" type="Motor" index="0" in="-1 1" out="-0.728 0.728" label="rotor_0"/>
-  <binding stack="ArduPilot PX4" channel="1" type="Motor" index="1" in="-1 1" out="-0.728 0.728" label="rotor_1"/>
-  <binding stack="ArduPilot PX4" channel="2" type="Motor" index="2" in="-1 1" out="-0.728 0.728" label="rotor_2"/>
-  <binding stack="ArduPilot PX4" channel="3" type="Motor" index="3" in="-1 1" out="-0.728 0.728" label="rotor_3"/>
-  <binding stack="ArduPilot PX4" channel="4" type="Motor" index="4" in="-1 1" out="-0.728 0.728" label="rotor_4"/>
-  <binding stack="ArduPilot PX4" channel="5" type="Motor" index="5" in="-1 1" out="-0.728 0.728" label="rotor_5"/>
-  <binding stack="ArduPilot PX4" channel="6" type="Motor" index="6" in="-1 1" out="-0.728 0.728" label="rotor_6"/>
-  <binding stack="ArduPilot PX4" channel="7" type="Motor" index="7" in="-1 1" out="-0.728 0.728" label="rotor_7"/>
+  <binding stack="ArduPilot PX4" channel="0" type="Motor" index="0" in="-1 1" out="-0.697 0.697" label="rotor_0"/>
+  <binding stack="ArduPilot PX4" channel="1" type="Motor" index="1" in="-1 1" out="-0.697 0.697" label="rotor_1"/>
+  <binding stack="ArduPilot PX4" channel="2" type="Motor" index="2" in="-1 1" out="-0.697 0.697" label="rotor_2"/>
+  <binding stack="ArduPilot PX4" channel="3" type="Motor" index="3" in="-1 1" out="-0.697 0.697" label="rotor_3"/>
+  <binding stack="ArduPilot PX4" channel="4" type="Motor" index="4" in="-1 1" out="-0.697 0.697" label="rotor_4"/>
+  <binding stack="ArduPilot PX4" channel="5" type="Motor" index="5" in="-1 1" out="-0.697 0.697" label="rotor_5"/>
+  <binding stack="ArduPilot PX4" channel="6" type="Motor" index="6" in="-1 1" out="-0.697 0.697" label="rotor_6"/>
+  <binding stack="ArduPilot PX4" channel="7" type="Motor" index="7" in="-1 1" out="-0.697 0.697" label="rotor_7"/>
 </control_bindings>

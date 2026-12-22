@@ -25,13 +25,15 @@ firmwares/         ardupilot_omnicopter.param and .lua (ArduCopter), px4_omnicop
 
 ArduCopter flies it as what it is, on its scripted 6-DoF frame: `firmwares/ardupilot_omnicopter.param`, with the mixer in
 `firmwares/ardupilot_omnicopter.lua`. PteroSim's Manual starts it (`pilot="arducopter"`). It moves and holds its place without
-leaning, and takes off the way up it lies, on its side or upside down too.
+leaning, and takes off the way up it lies, on its side or upside down too. The physics rate must be at least 240 Hz: slower,
+it shakes once turned over. Command it by position or velocity: a MAVLink attitude target (`SET_ATTITUDE_TARGET`) stops
+ArduCopter on this frame (`AC_AttitudeControl_Multi_6DoF`).
 
 | key | mode | the Omnicopter |
 |---|---|---|
 | 1, 2 | AltHold, Loiter | keeps the attitude Acro left it in |
 | 3 | Acro | the sticks turn it over, its thrust stays straight up |
-| 4 | Stabilize | levels when switched to |
+| 4 | Stabilize | levels when switched to in the air |
 | 5, 6 | RTL, Land | levels and comes down |
 
 PX4: install `firmwares/px4_omnicopter` as `etc/init.d-posix/airframes/19601_pterosim_omnicopter` in PX4's SITL root and start PX4
@@ -51,9 +53,9 @@ A propeller that turns backwards needs PteroLabs' JSBSim: the stock one ignores 
 | thrust and power against the advance ratio | shape of APC 8x4E, ending at J = pitch/diameter | UIUC propeller database; no data exist for a symmetric propeller |
 | rotor drag in the disk's plane | 0.646 of the thrust per unit of mu | taken over from crazyflie_bl |
 | motor | 1160 rpm/V, 0.243 ohm, 0.147 A at no load; rotor 3.41e-05 kg m² | thesis, tables 4.1 and 4.3 |
-| full command | 6.25 N from a rotor held still | thesis, table 4.1 |
+| full command | 1151 rad/s: 6.25 N on the stand, 5.4 N with the losses in flight | thesis, table 4.1 |
 | battery | Thunder Power TP1800-4SM70 | thesis, p. 64; its resistance and the avionics' draw are chosen |
 | frame drag | Cd 1.1 on 0.0706 m², the mesh's mean silhouette | Hoerner, cylinders across the flow |
 
-It hovers for about eleven minutes on a full pack; the thesis reports about seven. The speed controllers' own losses are not
+It hovers for about nine and a half minutes on a full pack; the thesis reports about seven. The speed controllers' own losses are not
 modelled, nor is their slower open-loop start each time a motor reverses.

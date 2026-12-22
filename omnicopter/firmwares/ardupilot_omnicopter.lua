@@ -1,7 +1,7 @@
 -- The Omnicopter for ArduCopter's scripted 6-DoF frame: its eight rotors, and which way up it flies.
 -- It moves and holds its place without leaning. In Acro the sticks turn it over while its thrust stays
 -- straight up; AltHold and Loiter keep the attitude they left it in, a change to Stabilize, RTL or Land
--- levels it. It takes off the way up it lies.
+-- levels it in the air. It takes off the way up it lies.
 
 local FRAME_CLASS_6DOF = 16
 if param:get('FRAME_CLASS') ~= FRAME_CLASS_6DOF then
@@ -51,7 +51,7 @@ function update()
   end
   -- Throttle down and still: it has come down on a face and must not push against the ground for another attitude.
   local velocity = ahrs:get_velocity_NED()
-  local still = armed and throttle:norm_input() < THROTTLE_DOWN and velocity and velocity:length() < STILL_M_S
+  local still = mode == last_mode and armed and throttle:norm_input() < THROTTLE_DOWN and velocity and velocity:length() < STILL_M_S
   still_ticks = still and still_ticks + 1 or 0
   if still_ticks == LIES_AFTER_TICKS then
     keep_attitude()

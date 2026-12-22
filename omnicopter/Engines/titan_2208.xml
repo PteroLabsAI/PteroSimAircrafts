@@ -3,7 +3,7 @@
   MRM Titan 2208, sold as 1100 KV, with its DYS SN20A speed controller, as the thesis identified them together (table 4.3):
   velocityconstant  1160 rpm/V: ke = 8.230e-3 V/(rad/s).
   coilresistance    0.243 ohm: ke/(Jrot R) = 992.6 (rad/s^2)/V with Jrot = 3.41e-5 kg m^2. It sets how fast the rotor answers. The
-                    thesis's steady-state curve would ask for 0.39 ohm; with this one a given voltage turns the rotor 5 % faster at hover.
+                    thesis's steady-state curve would ask for 0.39 ohm; with this one a given voltage turns the rotor 6 to 7 % faster at hover.
   noloadcurrent     0.147 A: the curve's 0.0358 V over that resistance.
   maxvolts          four cells at 4.2 V; the pack (Battery.xml) writes its own volts over it.
   Not modelled: below 178 rad/s the speed controller commutates open-loop, so the real motor takes 0.45 s and not 0.20 s over a

@@ -5,20 +5,11 @@
 
 # The scripted 6-DoF frame (AP_MotorsMatrix_6DoF_Scripting): rotors that turn both ways.
 FRAME_CLASS 16
-FRAME_TYPE 0
 SCR_ENABLE 1
-SERVO1_FUNCTION 33
-SERVO2_FUNCTION 34
-SERVO3_FUNCTION 35
-SERVO4_FUNCTION 36
-SERVO5_FUNCTION 37
-SERVO6_FUNCTION 38
-SERVO7_FUNCTION 39
-SERVO8_FUNCTION 40
 
 # Thrust over command, held still, fitted at 30-70 %. Hover: 0.892 kg on 24.8 N at full command.
 MOT_THST_EXPO 0.78
-MOT_THST_HOVER 0.35
+MOT_THST_HOVER 0.385
 # This frame reads it as the thrust under which a rotor does not reverse (thousandths): the
 # 0.15 N the thesis gives as the least a turning rotor makes.
 MOT_YAW_HEADROOM 28
@@ -45,7 +36,11 @@ ATC_RAT_YAW_D 0.0025
 ATC_ANG_RLL_P 3.5
 ATC_ANG_PIT_P 3.5
 ATC_ANG_YAW_P 3.5
-# Turning over: at most 90 deg/s, and Acro's full stick the same.
+# It arms lying on any side. The check that refuses a leaning vehicle is one of the inertial
+# sensors' group, 16.
+ARMING_SKIPCHK 16
+# Turning over: at most 90 deg/s, and Acro's full stick the same. The trainer would level it.
+ACRO_TRAINER 0
 ATC_RATE_R_MAX 90
 ATC_RATE_P_MAX 90
 ATC_RATE_Y_MAX 90

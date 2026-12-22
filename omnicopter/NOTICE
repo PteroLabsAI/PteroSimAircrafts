@@ -4,6 +4,11 @@ Flight model
   https://www.research-collection.ethz.ch/handle/20.500.11850/337944
   D. Brescianini and R. D'Andrea, "Design, modeling and control of an omni-directional aerial vehicle", ICRA 2016.
   UIUC Propeller Data Site, volume 1, APC 8x4E: https://m-selig.ae.illinois.edu/props/volume-1/propDB-volume-1.html
+  I. C. Cheeseman and W. E. Bennett, "The effect of the ground on a helicopter rotor in forward flight", ARC R&M 3021, 1955:
+  the propeller's gain near the ground.
+  S. F. Hoerner, "Fluid-Dynamic Drag", 1965: the frame's drag.
+  The propeller's drag in its disk's plane is crazyflie_bl's (../crazyflie_bl/NOTICE).
+  A lithium cell's volts by charge: Amicell, https://www.amicell.co.il/light-weight-12s-battery/
 
 Cage mesh (meshes/cage.glb)
   From the PX4 Gazebo Classic Omnicopter by Jaeyoung Lim, converted to GLB. Its motors were moved out to the prototype's
@@ -23,4 +28,5 @@ PX4 airframe (firmwares/px4_omnicopter)
   See LICENSE for PX4's BSD 3-Clause copyright and terms.
 
 ArduCopter script (firmwares/ardupilot_omnicopter.lua)
-  Uses ArduPilot's scripted 6-DoF frame as its examples Motors_6DoF.lua and 6DoF_roll_pitch.lua do (GPL-3.0).
+  Written for this model on ArduPilot's scripted 6-DoF frame, whose examples Motors_6DoF.lua and 6DoF_roll_pitch.lua show the
+  calls it makes.
