@@ -31,8 +31,8 @@ leaning, and takes off the way up it lies, on its side or upside down too.
 |---|---|---|
 | 1, 2 | AltHold, Loiter | keeps the attitude Acro left it in |
 | 3 | Acro | the sticks turn it over, its thrust stays straight up |
-| 4 | Stabilize | levels |
-| 5, 6 | RTL, Land | levels and comes down on its feet |
+| 4 | Stabilize | levels when switched to |
+| 5, 6 | RTL, Land | levels and comes down |
 
 PX4: install `firmwares/px4_omnicopter` as `etc/init.d-posix/airframes/19601_pterosim_omnicopter` in PX4's SITL root and start PX4
 with `PX4_SIM_MODEL=pterosim_omnicopter`. PX4's multicopter controller pushes along the vehicle's own up axis only, so under it
