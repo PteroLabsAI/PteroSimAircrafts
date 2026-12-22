@@ -8,6 +8,8 @@ Flight model
 Cage mesh (meshes/cage.glb)
   From the PX4 Gazebo Classic Omnicopter by Jaeyoung Lim, converted to GLB. Its motors were moved out to the prototype's
   0.184 m from the centre and its outer frame to the prototype's 0.45 m edge.
+  Its materials, speed controllers, wires, battery label, autopilot chips and motion capture markers were made for this
+  model after the photograph of the prototype in the ICRA 2016 paper.
   PX4-SITL_gazebo-classic, revision ab7dbc572b4519238f8263ef4a288e6eb80a6076:
   https://github.com/PX4/PX4-SITL_gazebo-classic/tree/ab7dbc572b4519238f8263ef4a288e6eb80a6076/models/omnicopter
   https://github.com/PX4/PX4-SITL_gazebo-classic/blob/ab7dbc572b4519238f8263ef4a288e6eb80a6076/package.xml (BSD)
