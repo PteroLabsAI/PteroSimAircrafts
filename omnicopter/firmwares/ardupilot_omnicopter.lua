@@ -27,8 +27,8 @@ end
 assert(Motors_6DoF:init(#rotors), 'Omnicopter: matrix init failed')
 motors:set_frame_string('Omnicopter')
 
-local ACRO = 1 -- ArduCopter/mode.h, as the next three
-local LEVELS = {[0] = 'STABILIZE', [6] = 'RTL', [9] = 'LAND'}
+local STABILIZE, ACRO, RTL, LAND = 0, 1, 6, 9 -- ArduCopter/mode.h
+local LEVELS = {[STABILIZE] = true, [RTL] = true, [LAND] = true}
 local PITCH_LIMIT_DEG = 80 -- roll and yaw run together at 90
 local PERIOD_MS = 20
 local LIES_AFTER_TICKS = 50 -- a second; with the next two: chosen
@@ -44,7 +44,8 @@ end
 
 function update()
   local mode, armed = vehicle:get_mode(), arming:is_armed()
-  if mode ~= last_mode and LEVELS[mode] then
+  local lies = mode == STABILIZE and still_ticks >= LIES_AFTER_TICKS -- on the ground: it takes off as it lies
+  if mode ~= last_mode and LEVELS[mode] and not lies then
     attitude_control:set_offset_roll_pitch(0, 0)
   elseif armed and (not was_armed or (last_mode == ACRO and mode ~= ACRO)) then
     keep_attitude()

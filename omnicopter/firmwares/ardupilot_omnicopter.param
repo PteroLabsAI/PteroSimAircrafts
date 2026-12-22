@@ -7,7 +7,8 @@
 FRAME_CLASS 16
 SCR_ENABLE 1
 
-# Thrust over command, held still, fitted at 30-70 %. Hover: 0.892 kg on 24.8 N at full command.
+# Thrust over command, held still, fitted at 30-70 %. Hover: 0.892 kg on
+# 24.8 N at full command, of which the frame gives 0.95 at most (MOT_SPIN_MAX).
 MOT_THST_EXPO 0.78
 MOT_THST_HOVER 0.385
 # This frame reads it as the thrust under which a rotor does not reverse (thousandths): the
