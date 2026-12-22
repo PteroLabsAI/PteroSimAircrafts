@@ -9,7 +9,7 @@ attitude, on its side or upside down. Its mass, motors and propellers are those 
 omnicopter.xml     main file
 Metrics.xml        reference area of the frame's drag, size
 Mass.xml           0.892 kg, inertia
-Gear.xml           the cube's eight corners: it can land on any side
+Gear.xml           three contacts on each of the cube's eight corners: it can land on any side, edge or corner
 Aero.xml           the frame's drag
 Propulsion.xml     eight motors in PX4's order, which is the thesis's
 Engines/           titan_2208 (brushless DC motor), graupner_3d_8x45 (propeller that turns both ways)
