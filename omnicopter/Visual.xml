@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+  What this vehicle looks like. Metres and degrees from the centre of mass, X forward, Y right, Z up. NOTICE names the meshes' sources.
+  Each propeller sits at its motor (Propulsion.xml), its own up turned onto the rotor's pull. axis is that pull for the propellers
+  that turn clockwise about it (prop_cw, sense -1) and its opposite for the others; a rotor driven backwards turns the other way.
+-->
+<visual>
+  <fixture file="meshes/cage.glb"/>
+  <propeller file="meshes/prop_cw.glb" rpy="0 54.7356 15" motor="rotor_0" axis="-0.788675 -0.211325 0.57735"/>
+  <propeller file="meshes/prop_cw.glb" rpy="0 125.2644 105" motor="rotor_1" axis="0.211325 -0.788675 -0.57735"/>
+  <propeller file="meshes/prop_cw.glb" rpy="0 125.2644 -75" motor="rotor_2" axis="-0.211325 0.788675 -0.57735"/>
+  <propeller file="meshes/prop_cw.glb" rpy="0 54.7356 -165" motor="rotor_3" axis="0.788675 0.211325 0.57735"/>
+  <propeller file="meshes/prop_ccw.glb" rpy="0 54.7356 -165" motor="rotor_4" axis="-0.788675 -0.211325 -0.57735"/>
+  <propeller file="meshes/prop_ccw.glb" rpy="0 125.2644 -75" motor="rotor_5" axis="0.211325 -0.788675 0.57735"/>
+  <propeller file="meshes/prop_ccw.glb" rpy="0 125.2644 105" motor="rotor_6" axis="-0.211325 0.788675 0.57735"/>
+  <propeller file="meshes/prop_ccw.glb" rpy="0 54.7356 15" motor="rotor_7" axis="0.788675 0.211325 -0.57735"/>
+  <!-- chosen: about four cube edges behind and a little above, so the whole cube fits the frame -->
+  <chase xyz="0 0 0.1" rpy="0 -18 0" length="1.8"/>
+</visual>

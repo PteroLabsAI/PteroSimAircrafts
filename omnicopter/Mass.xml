@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<!-- Brescianini's thesis, table 4.1: motors and rotors 0.448, battery 0.205, chassis 0.170, electronics 0.046, the rest 0.023 kg.
+     The inertia is its CAD model's, rotors included. "The vehicle's center of mass is located at the chassis' geometrical center". -->
+<mass_balance>
+  <emptywt unit="KG"> 0.892 </emptywt>
+  <ixx unit="KG*M2"> 0.0116 </ixx>
+  <iyy unit="KG*M2"> 0.0113 </iyy>
+  <izz unit="KG*M2"> 0.0113 </izz>
+  <location name="CG" unit="M"> <x> 0 </x> <y> 0 </y> <z> 0 </z> </location>
+</mass_balance>

@@ -1,0 +1,56 @@
+# ArduCopter SITL parameters for omnicopter:
+#   sim_vehicle.py -v ArduCopter --model JSON:<host> --add-param-file=<this>
+# with ardupilot_omnicopter.lua, the mixer, in the scripts folder beside the eeprom.
+# ArduPilot reads 99 bytes of a line (AP_Param.cpp): keep every line shorter.
+
+# The scripted 6-DoF frame (AP_MotorsMatrix_6DoF_Scripting): rotors that turn both ways.
+FRAME_CLASS 16
+SCR_ENABLE 1
+
+# Thrust over command, held still, fitted at 30-70 %. Hover: 0.892 kg on
+# 24.8 N at full command, of which the frame gives 0.95 at most (MOT_SPIN_MAX).
+MOT_THST_EXPO 0.78
+MOT_THST_HOVER 0.385
+# This frame reads it as the thrust under which a rotor does not reverse (thousandths): the
+# 0.15 N the thesis gives as the least a turning rotor makes.
+MOT_YAW_HEADROOM 28
+
+# Its thrust points straight up whichever way it is turned. The boost against leaning cuts the
+# throttle to nothing past 90 deg (AC_AttitudeControl_Multi::get_throttle_boosted).
+ATC_ANGLE_BOOST 0
+
+# It does not lean: the angle's sine is the share of its lift it may push sideways with. The
+# default 30 deg lets a wind of 9 m/s carry it off.
+ATC_ANGLE_MAX 60
+
+# The rotors answer in about 0.1 s. One unit of roll gives 137 rad/s2, pitch 140, yaw 217: P is
+# 16.1 1/s over that, I and D in the same way.
+ATC_RAT_RLL_P 0.118
+ATC_RAT_RLL_I 0.098
+ATC_RAT_RLL_D 0.0039
+ATC_RAT_PIT_P 0.115
+ATC_RAT_PIT_I 0.096
+ATC_RAT_PIT_D 0.0038
+ATC_RAT_YAW_P 0.074
+ATC_RAT_YAW_I 0.062
+ATC_RAT_YAW_D 0.0025
+ATC_ANG_RLL_P 3.5
+ATC_ANG_PIT_P 3.5
+ATC_ANG_YAW_P 3.5
+# It arms lying on any side. The check that refuses a leaning vehicle is one of the inertial
+# sensors' group, 16.
+ARMING_SKIPCHK 16
+# Turning over: at most 90 deg/s, and Acro's full stick the same. The trainer would level it.
+ACRO_TRAINER 0
+ATC_RATE_R_MAX 90
+ATC_RATE_P_MAX 90
+ATC_RATE_Y_MAX 90
+ACRO_RP_RATE 90
+ACRO_Y_RATE 90
+
+# The 4S 1800 mAh pack (Battery.xml): PteroSim sends its terminal volts and amps.
+BATT_MONITOR 4
+BATT_CAPACITY 1800
+# Battery.xml's warn_charge_percent 15 on Batteries/LiPo.xml's curve, four cells at rest.
+BATT_LOW_VOLT 14.64
+BATT_FS_VOLTSRC 1

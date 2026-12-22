@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<!-- The frame's drag alone, the same from every side: Cd 1.1, a cylinder across the flow below its critical Reynolds number
+     (Hoerner, Fluid-Dynamic Drag), on Metrics.xml's silhouette. The propellers' drag is in Engines/graupner_3d_8x45.xml. -->
+<aerodynamics>
+  <axis name="DRAG">
+    <function name="aero/force/frame-drag">
+      <product>
+        <property> aero/qbar-psf </property>
+        <property> metrics/Sw-sqft </property>
+        <value> 1.1 </value>
+      </product>
+    </function>
+  </axis>
+</aerodynamics>

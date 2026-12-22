@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!--
+  ETH Zurich's Omnicopter: eight fixed-pitch propellers that turn both ways, so the vehicle can push and turn along
+  every axis at any attitude. Structural frame: origin at the cube's centre, x aft, y right, z up, metres.
+  README.md says where each number comes from. version="2.0" is the JSBSim config-schema version.
+-->
+<fdm_config name="omnicopter" version="2.0" release="ALPHA">
+  <fileheader>
+    <author> PteroLabs </author>
+    <description> ETH Zurich Omnicopter, eight reversible propellers in a cube </description>
+  </fileheader>
+  <metrics file="Metrics.xml"/>
+  <mass_balance file="Mass.xml"/>
+  <ground_reactions file="Gear.xml"/>
+  <propulsion file="Propulsion.xml"/>
+  <aerodynamics file="Aero.xml"/>
+</fdm_config>

@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<!--
+  Thunder Power TP1800-4SM70: 4S LiPo, 1800 mAh (thesis, p. 64).
+  chemistry             a LiPo cell's resting volts by charge, Batteries/LiPo.xml.
+  cell_resistance_mohm  5: the maker publishes no figure; chosen.
+  avionics_watts        2: flight computer, two radios and the motion sensor; no figure in the thesis; chosen.
+  warn_charge_percent   15, PX4's own low-battery threshold (BAT_LOW_THR 0.15).
+-->
+<battery chemistry="LiPo" series="4" parallel="1" cell_capacity_mah="1800" initial_charge_percent="100" cell_resistance_mohm="5" warn_charge_percent="15" avionics_watts="2" infinite="false"/>
