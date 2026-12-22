@@ -19,3 +19,6 @@ PX4 airframe (firmwares/px4_omnicopter)
   Adapts 10019_gazebo-classic_omnicopter from PX4-Autopilot at 91e37e39cb1b8ef7ac6ed0928b9fee53468be9e1:
   https://github.com/PX4/PX4-Autopilot/blob/91e37e39cb1b8ef7ac6ed0928b9fee53468be9e1/ROMFS/px4fmu_common/init.d-posix/airframes/10019_gazebo-classic_omnicopter
   See LICENSE for PX4's BSD 3-Clause copyright and terms.
+
+ArduCopter script (firmwares/ardupilot_omnicopter.lua)
+  Uses ArduPilot's scripted 6-DoF frame as its examples Motors_6DoF.lua and 6DoF_roll_pitch.lua do (GPL-3.0).

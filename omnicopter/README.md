@@ -15,18 +15,28 @@ Propulsion.xml     eight motors in PX4's order, which is the thesis's
 Engines/           titan_2208 (brushless DC motor), graupner_3d_8x45 (propeller that turns both ways)
 Battery.xml        4S 1800 mAh LiPo pack (sidecar)
 Batteries/         LiPo: the cell's resting volts by charge (sidecar)
-Controls.xml       PX4 outputs -> motors, backwards to forwards (sidecar)
+Controls.xml       autopilot outputs -> motors, backwards to forwards (sidecar)
 Sensors.xml        imu / barometer / gps (sidecar)
 Visual.xml         meshes/: cage, two propellers, chase camera (sidecar)
-firmwares/         px4_omnicopter (PX4 airframe)
+firmwares/         ardupilot_omnicopter.param and .lua (ArduCopter), px4_omnicopter (PX4 airframe)
 ```
 
 ## Run it
 
-Install `firmwares/px4_omnicopter` as `etc/init.d-posix/airframes/19601_pterosim_omnicopter` in PX4's SITL root and start PX4
+ArduCopter flies it as what it is, on its scripted 6-DoF frame: `firmwares/ardupilot_omnicopter.param`, with the mixer in
+`firmwares/ardupilot_omnicopter.lua`. PteroSim's Manual starts it (`pilot="arducopter"`). It moves and holds its place without
+leaning, and takes off the way up it lies, on its side or upside down too.
+
+| key | mode | the Omnicopter |
+|---|---|---|
+| 1, 2 | AltHold, Loiter | keeps the attitude Acro left it in |
+| 3 | Acro | the sticks turn it over, its thrust stays straight up |
+| 4 | Stabilize | levels |
+| 5, 6 | RTL, Land | levels and comes down on its feet |
+
+PX4: install `firmwares/px4_omnicopter` as `etc/init.d-posix/airframes/19601_pterosim_omnicopter` in PX4's SITL root and start PX4
 with `PX4_SIM_MODEL=pterosim_omnicopter`. PX4's multicopter controller pushes along the vehicle's own up axis only, so under it
-the Omnicopter flies as an ordinary multirotor. Hovering at any attitude needs a controller that commands the whole thrust
-vector, such as the one in the thesis.
+the Omnicopter leans to move, as an ordinary multirotor.
 
 A propeller that turns backwards needs PteroLabs' JSBSim: the stock one ignores `<bidirectional>` and stops it at zero.
 
