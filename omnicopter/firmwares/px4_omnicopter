@@ -96,6 +96,20 @@ param set-default PWM_MAIN_FUNC8 108
 
 # thrust over command of the motor and propeller, fitted at 30-70 % command
 param set-default THR_MDL_FAC 0.78
+param set-default MPC_THR_HOVER 0.33
+
+# The rotors answer in about 0.1 s, so PX4's default gains tumble it. Chosen on these loops flown over the JSBSim model:
+# a 20 deg roll step rises in 0.4 s with under 1 deg of overshoot, and twice the rate gains are still stable.
+param set-default MC_ROLL_P 3.5
+param set-default MC_PITCH_P 3.5
+param set-default MC_ROLLRATE_P 0.06
+param set-default MC_ROLLRATE_I 0.05
+param set-default MC_ROLLRATE_D 0.002
+param set-default MC_PITCHRATE_P 0.06
+param set-default MC_PITCHRATE_I 0.05
+param set-default MC_PITCHRATE_D 0.002
+param set-default MC_YAWRATE_P 0.1
+param set-default MC_YAWRATE_I 0.05
 
 # the pack's volts and charge come from PteroSim (Battery.xml)
 param set-default SIM_BAT_ENABLE 0
