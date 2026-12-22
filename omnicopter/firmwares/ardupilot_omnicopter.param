@@ -27,6 +27,10 @@ MOT_YAW_HEADROOM 28
 # throttle to nothing past 90 deg (AC_AttitudeControl_Multi::get_throttle_boosted).
 ATC_ANGLE_BOOST 0
 
+# It does not lean: the angle's sine is the share of its lift it may push sideways with. The
+# default 30 deg lets a wind of 9 m/s carry it off.
+ATC_ANGLE_MAX 60
+
 # The rotors answer in about 0.1 s. One unit of roll gives 137 rad/s2, pitch 140, yaw 217: P is
 # 16.1 1/s over that, I and D in the same way.
 ATC_RAT_RLL_P 0.118
