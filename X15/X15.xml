@@ -90,14 +90,15 @@
                  rebounding only while the oil foamed); its linear range below 2 ft/s is chosen; capped at 58072 lb, the
                  crash load 2.67 * 1.5 * W (JSBSim divides a BOGEY's compression rate by cos(roll), so after a rollover
                  the square law alone reads 1,032,000 lb). Rolling friction 0.05: TM X-518 appendix (X-2 value); static
-                 0.5 and dynamic 0.02 kept from this file. -->
+                 0.5 kept from this file; dynamic 0.40: a large airplane's tyres starting to spin up on a dry runway, the
+                 mean (NACA TN 4247), no tyre measured on a dry lake was found. JSBSim does not use it on a BOGEY. -->
             <location unit="IN">
                 <x> 56 </x>
                 <y> 0 </y>
                 <z> -52.40 </z>
             </location>
             <static_friction> 0.5 </static_friction>
-            <dynamic_friction> 0.02 </dynamic_friction>
+            <dynamic_friction> 0.40 </dynamic_friction>
             <rolling_friction> 0.05 </rolling_friction>
             <strut_force>
                 <function>
