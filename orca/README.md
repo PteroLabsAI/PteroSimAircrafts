@@ -36,8 +36,8 @@ sim_vehicle.py -v ArduCopter -f heli --model JSON:<host> --add-param-file=firmwa
 ```
 
 Under Manual (`pilot="arducopter-heli"`) the bundled ArduCopter heli flies it with the same parameter file and no
-EKF. The arm switch also turns the motor interlock on: the rotor starts 2 s after arming (ArduCopter's arming delay)
-and AltHold lifts off only once `H_RSC_RUNUP_TIME` (5 s) has run, so the lever does nothing for the first 7 s.
+EKF. The arm switch also turns the motor interlock on: the rotor starts at once and AltHold lifts off
+only once `H_RSC_RUNUP_TIME` (5 s) has run, so the lever does nothing for the first 5 s.
 
 With an external SITL, arm once the EKF uses GPS; armed earlier, it drifts. The param file sets `TKOFF_SLEW_TIME 5`:
 with ArduPilot's 2 s take-off slew the collective pull droops the rotor to 81 %, the anti-torque (which goes as rpm

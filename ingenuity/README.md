@@ -36,9 +36,8 @@ sim_vehicle.py -v ArduCopter -f heli-dual --model JSON:<host> --add-param-file=f
 ```
 
 Under Manual (`pilot="arducopter-heli"`) the bundled ArduCopter heli flies it with the same parameter file. The arm
-switch also turns the motor interlock on: the rotor starts 2 s after arming (ArduCopter's arming delay) and AltHold
-lifts off only once ArduPilot's default `H_RSC_RUNUP_TIME` (10 s) has run, so the lever does nothing for the first
-12 s.
+switch also turns the motor interlock on: the rotor starts at once and AltHold lifts off only once ArduPilot's default
+`H_RSC_RUNUP_TIME` (10 s) has run, so the lever does nothing for the first 10 s.
 
 By hand (spawn it, start the simulation, then; needs the `pterosim` SDK and `pygame`):
 
