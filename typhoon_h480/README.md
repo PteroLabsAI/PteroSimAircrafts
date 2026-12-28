@@ -41,7 +41,8 @@ PX4's outputs 1-6 drive the motors, 7-9 the CGO3's roll, pitch and yaw, and 10 t
 2 m in its auto modes (takeoff, hold, mission, return) and lowers them to land; with no autopilot they stay down.
 
 Under Manual the bundled ArduCopter flies it with `firmwares/ardupilot_typhoon_h480.param`, on the same outputs: 1-6
-the motors, 7-9 the CGO3 as a servo mount, 10 the skids, down from boot, raised after take-off in AUTO and GUIDED.
+the motors, 7-9 the CGO3 as a servo mount, 10 the skids, down from boot, raised after take-off in AUTO and GUIDED. The
+landing gear key (G) raises and lowers them in the air.
 
 ## What is modelled
 
