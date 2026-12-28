@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<!--
+  The ESC: throttle command -> fcs/throttle-pos-norm[n], the share of supply-volts it puts across the motor.
+  full-duty is solved, not measured: at 14.8 V it turns Engines/DJI_9450.xml at 8454 rpm, 8.34 N, the 850 g a rotor
+  DJI rates the E305 at (Engines/DJI_E305.xml). DJI's E310, 960 rpm/V on the same stator size and propeller, comes to
+  0.83 the same way from its 800 g at 12 V (https://www-v1.dji.com/e310/spec.html).
+  Below full command DJI gives nothing: the straight line from 0 is chosen.
+  The share holds whatever the pack, as an open-loop ESC's duty does: a full pack gives more than 850 g, a low one less.
+-->
+<system name="F450 ESC map">
+  <property value="0.798"> fcs/esc/full-duty </property>
+
+  <channel name="ESC">
+    <pure_gain name="fcs/esc/duty[0]">
+      <input> fcs/throttle-cmd-norm[0] </input>
+      <gain> fcs/esc/full-duty </gain>
+      <output> fcs/throttle-pos-norm[0] </output>
+    </pure_gain>
+    <pure_gain name="fcs/esc/duty[1]">
+      <input> fcs/throttle-cmd-norm[1] </input>
+      <gain> fcs/esc/full-duty </gain>
+      <output> fcs/throttle-pos-norm[1] </output>
+    </pure_gain>
+    <pure_gain name="fcs/esc/duty[2]">
+      <input> fcs/throttle-cmd-norm[2] </input>
+      <gain> fcs/esc/full-duty </gain>
+      <output> fcs/throttle-pos-norm[2] </output>
+    </pure_gain>
+    <pure_gain name="fcs/esc/duty[3]">
+      <input> fcs/throttle-cmd-norm[3] </input>
+      <gain> fcs/esc/full-duty </gain>
+      <output> fcs/throttle-pos-norm[3] </output>
+    </pure_gain>
+  </channel>
+</system>
