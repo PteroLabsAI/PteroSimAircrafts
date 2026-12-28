@@ -38,7 +38,7 @@
     </tableData>
   </table>
 
-  <!-- C_POWER table: J (advance ratio) vs CP. UIUC apce_9x6 wind-tunnel data (static run rd0987; run rd0992 at 6015 rpm for J 0.45-0.83), linear between. The torque/thrust ratio this sets subtracts from the 0.0705 m cant lever in cruise, so it has to be the measured value -->
+  <!-- C_POWER table: J (advance ratio) vs CP. UIUC apce_9x6 wind-tunnel data (static run rd0987; run rd0992 at 6015 rpm for J 0.45-0.83), linear between. The torque/thrust ratio this sets adds to the 0.0705 m cant lever in cruise, so it has to be the measured value -->
   <table name="C_POWER" type="internal">
     <tableData>
       0.0000   0.0515

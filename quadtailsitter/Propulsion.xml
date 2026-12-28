@@ -12,7 +12,7 @@
           <pitch> 9.8465 </pitch>
           <yaw> 10.1511 </yaw>
         </orient>
-        <sense> -1 </sense>
+        <sense> 1 </sense>
       </thruster>
     </engine>
     <engine file="SwanK1_Motor" name="motor2_bl_ccw">
@@ -27,7 +27,7 @@
           <pitch> -9.8465 </pitch>
           <yaw> -10.1511 </yaw>
         </orient>
-        <sense> -1 </sense>
+        <sense> 1 </sense>
       </thruster>
     </engine>
     <engine file="SwanK1_Motor" name="motor3_fl_cw">
@@ -42,7 +42,7 @@
           <pitch> 9.8465 </pitch>
           <yaw> -10.1511 </yaw>
         </orient>
-        <sense> 1 </sense>
+        <sense> -1 </sense>
       </thruster>
     </engine>
     <engine file="SwanK1_Motor" name="motor4_br_cw">
@@ -57,7 +57,7 @@
           <pitch> -9.8465 </pitch>
           <yaw> 10.1511 </yaw>
         </orient>
-        <sense> 1 </sense>
+        <sense> -1 </sense>
       </thruster>
     </engine>
   </propulsion>

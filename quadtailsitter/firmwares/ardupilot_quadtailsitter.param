@@ -17,9 +17,8 @@ AHRS_ORIENTATION 0
 COMPASS_ORIENT 0
 
 # Controls.xml channels 0-3 (motor1_fr_ccw, motor2_bl_ccw, motor3_fl_cw, motor4_br_cw) are
-# ArduPilot's quad-X order in the hover frame, belly forward. The propellers spin opposite
-# to those labels, but the 10 deg motor cant yaws harder than the propeller torque, so each
-# motor's net yaw has the quad-X sign.
+# ArduPilot's quad-X order in the hover frame, belly forward. The 10 deg motor cant yaws the
+# same way as the propeller torque, five times harder.
 SERVO1_FUNCTION 33
 SERVO2_FUNCTION 34
 SERVO3_FUNCTION 35
