@@ -5,6 +5,5 @@
   <aerodynamics file="Aero.xml"/>
   <ground_reactions file="Gear.xml"/>
   <propulsion file="Propulsion.xml"/>
-  <system file="esc_map"/>
   <fileheader/>
 </fdm_config>

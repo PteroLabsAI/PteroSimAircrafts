@@ -8,7 +8,7 @@
 # (X aft, Y right, Z up) into PX4's allocation frame (forward, right, down); the CG is at the origin
 # (Mass.xml), so the two share one centre. KM follows <sense>, which is what tells the allocator which
 # rotor fights which in yaw. CT is the thrust this simulation makes at full command on the motor's
-# 14.8 V, through its ESC (Systems/esc_map.xml), held down at sea level -- 8454 rpm, 8.34 N a rotor,
+# 14.8 V, through Controls.xml's out, held down at sea level -- 8454 rpm, 8.34 N a rotor,
 # DJI's rated 850 g -- since it is the simulation the allocator has to match.
 #
 
