@@ -12,7 +12,7 @@
            already is - and only the part along the turning axis stays put while it spins
     rpy    how it is turned: roll, pitch, yaw
     motor  which engine turns this propeller, by the name Propulsion.xml gives it
-    axis   the axis it turns about, in the vehicle's frame; the sign is the direction
+    axis   the axis it turns about, in the vehicle's frame: against the thrust for <sense> 1, along it for -1
     radius how far the gripper reaches for a payload, in metres
 
   A mesh may be drawn facing any way. Turn it here rather than editing the mesh.
@@ -41,8 +41,8 @@
        Rolled flat. The blade is modelled standing up, and the axes it arrives on are not the ones it was
        drawn with: glTF hands the engine a frame where this mesh's thin dimension - 11 mm against 262,
        which is the shaft - lies along Y and the span stands along Z. One roll lays the shaft vertical
-       and the disc horizontal. The pair whose <sense> is -1 turns the other way, which is the only
-       thing that tells the two pairs apart on screen.
+       and the disc horizontal. The pair whose <sense> is -1 turns the other way and has the mirrored
+       blade, F450_prop_cw.glb: this one would turn trailing edge first.
 
        Only the step up the shaft, and nothing sideways. This offset hangs off the hub, and the hub is
        what turns, so a sideways part would carry the blade around the shaft once per revolution - which
@@ -57,8 +57,8 @@
 
        13.8 mm is what remains: the bell top at 38.8 mm against a thruster stated at 25. It is along the
        axis, so it stands still while the blade turns. -->
-  <propeller file="meshes/F450_prop.glb" xyz="0 0 0.0138" rpy="90 0 0" motor="front right" axis="0 0 1"/>
-  <propeller file="meshes/F450_prop.glb" xyz="0 0 0.0138" rpy="90 0 0" motor="aft left" axis="0 0 1"/>
-  <propeller file="meshes/F450_prop.glb" xyz="0 0 0.0138" rpy="90 0 0" motor="front left" axis="0 0 -1"/>
-  <propeller file="meshes/F450_prop.glb" xyz="0 0 0.0138" rpy="90 0 0" motor="aft right" axis="0 0 -1"/>
+  <propeller file="meshes/F450_prop.glb" xyz="0 0 0.0138" rpy="90 0 0" motor="front right" axis="0 0 -1"/>
+  <propeller file="meshes/F450_prop.glb" xyz="0 0 0.0138" rpy="90 0 0" motor="aft left" axis="0 0 -1"/>
+  <propeller file="meshes/F450_prop_cw.glb" xyz="0 0 0.0138" rpy="90 0 0" motor="front left" axis="0 0 1"/>
+  <propeller file="meshes/F450_prop_cw.glb" xyz="0 0 0.0138" rpy="90 0 0" motor="aft right" axis="0 0 1"/>
 </visual>
