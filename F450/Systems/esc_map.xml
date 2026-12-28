@@ -5,7 +5,7 @@
   DJI rates the E305 at (Engines/DJI_E305.xml). DJI's E310, 960 rpm/V on the same stator size and propeller, comes to
   0.83 the same way from its 800 g at 12 V (https://www-v1.dji.com/e310/spec.html).
   Below full command DJI gives nothing: the straight line from 0 is chosen.
-  The share holds whatever the pack, as an open-loop ESC's duty does: a full pack gives more than 850 g, a low one less.
+  The share holds whatever the pack, as an open-loop ESC's duty does.
 -->
 <system name="F450 ESC map">
   <property value="0.798"> fcs/esc/full-duty </property>

@@ -3,8 +3,3 @@
 # With --model JSON current ArduPilot loads no frame defaults, so the frame is set here.
 FRAME_CLASS 1
 FRAME_TYPE 1
-
-# The DJI E305 through Systems/esc_map.xml and its 9450 propeller at rest, fitted over
-# MOT_SPIN_MIN..MOT_SPIN_MAX: thrust is 0.37 x + 0.63 x^2 of the throttle x within 1 % of full
-# thrust. ArduCopter's default 0.65 is off by up to 0.8 %.
-MOT_THST_EXPO 0.63

@@ -7,8 +7,6 @@
   DJI gives no resistance or idle current for the 2312E, and no test of it was found: those two values are another
   motor's, the Readytosky 2312 of 920 rpm/V, sold for the F450 on the same 23 x 12 mm stator
   (https://www.rcscomponents.kiev.ua/datasheets/Readytosky_2312.pdf).
-  Through the ESC (Systems/esc_map.xml) with DJI_9450.xml at 14.8 V, full throttle gives DJI's 850 g at 8454 rpm and
-  draws 8.5 A at the ESC's input, under the 20 A DJI lets it carry without a break.
 -->
 <brushless_dc_motor name="DJI E305">
   <velocityconstant> 800 </velocityconstant>  <!-- rpm/V, "KV 800 rpm/V", E305 manual -->
