@@ -76,3 +76,14 @@ TECS_SINK_MAX 10
 TECS_TIME_CONST 15
 # px4_B52's NPFG_PERIOD
 NAVL1_PERIOD 35
+
+# Gear on output 5, down at boot as the sim starts it (AP_LandingGear.cpp:134-145, 162-200):
+# Manual's gear key moves it by MAVLink command, and a run of one's own can too
+# (MAV_CMD_AIRFRAME_CONFIGURATION). Reversed, as its Controls.xml row is, so that the no pulse
+# SITL sends while it boots (RCOutput.cpp:52) reads gear down
+SERVO5_FUNCTION 29
+SERVO5_MIN 1000
+SERVO5_MAX 2000
+SERVO5_REVERSED 1
+LGR_ENABLE 1
+LGR_STARTUP 2
