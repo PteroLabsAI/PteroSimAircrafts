@@ -13,6 +13,8 @@
   <binding stack="ArduPilot" channel="2" type="Motor" index="7" in="0 1" out="0 1" label="J57 8" />
   <binding stack="ArduPilot" channel="3" type="Rudder" in="-1 1" out="-1 1" label="rudder" />
   <binding stack="ArduPilot" channel="3" property="fcs/steer-cmd-norm" in="-1 1" out="-1 1" invert="1" label="nosewheel" />
+  <!-- One-sided and reversed, as SERVO5 is in ardupilot_B52.param: deploy's 1000 and no pulse both read 0, gear down. -->
+  <binding stack="ArduPilot" channel="4" property="gear/gear-cmd-norm" in="0 1" out="0 1" invert="1" label="Landing gear" />
   <!-- PX4 has one throttle function, routed to all eight turbines. -->
   <binding stack="PX4" channel="1" type="Elevator" in="-1 1" out="-1 1" />
   <binding stack="PX4" channel="2" type="Aileron" in="-1 1" out="-1 1" />

@@ -49,9 +49,9 @@ PTCH2SRV_RMAX_DN 20
 SCALING_SPEED 150
 
 # Gear on output 5, down at boot as the sim starts it (AP_LandingGear.cpp:134-145, 162-200):
-# Manual has no gear switch, its RC5 being the mode switch. One's own run deploys it on RC5 low
-# and retracts it on RC5 high. Reversed, as its Controls.xml row is, so that the no pulse SITL
-# sends while it boots (RCOutput.cpp:52) reads gear down
+# Manual's gear key moves it by MAVLink command, its RC5 being the mode switch. One's own run
+# deploys it on RC5 low and retracts it on RC5 high. Reversed, as its Controls.xml row is, so
+# that the no pulse SITL sends while it boots (RCOutput.cpp:52) reads gear down
 RC5_OPTION 29
 SERVO5_FUNCTION 29
 SERVO5_MIN 1000
