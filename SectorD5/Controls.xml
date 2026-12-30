@@ -1,9 +1,10 @@
 <?xml version="1.0"?>
 <!--
   A motor's command is the share of the pack's voltage its ESC puts across it (Engines/F40PROIV_1950.xml). ArduPilot counts the
-  motors in the model's own order, Betaflight from the rear right.
+  motors in the model's own order, Betaflight from the rear right. Betaflight's default gains shake a quad this light on 240 Hz
+  physics: run it at 500 Hz or more.
 -->
-<control_bindings stack="BetaFlight" pilot="arducopter">
+<control_bindings stack="ArduPilot" pilot="arducopter">
   <binding stack="ArduPilot" channel="0" type="Motor" index="0" label="front right"/>
   <binding stack="ArduPilot" channel="1" type="Motor" index="1" label="aft left"/>
   <binding stack="ArduPilot" channel="2" type="Motor" index="2" label="front left"/>
