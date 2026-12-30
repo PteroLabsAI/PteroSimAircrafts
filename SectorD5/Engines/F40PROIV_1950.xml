@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!--
+  T-Motor F40 Pro IV, 1950 rpm/V, https://www.ligpower.com/product/f40pro-4-fpv-motor.html
+  coilresistance: the maker gives 0.065 Ohm for the winding. Its own bench table (6S, F45A ESC, three 5.1 in propellers, 33 points
+  from 50 to 100 % throttle) needs 0.181 Ohm from the ESC's input to the shaft: at 100 % (V - rpm/Kv)/I is 0.179-0.185. With that one
+  number the shaft power gives each propeller a steady power coefficient over the whole table. Below 85 % the throttle is the ESC's
+  duty within 2.5 %.
+  maxvolts: the table's own voltage at full throttle; a pack in flight writes its terminal voltage over it.
+-->
+<brushless_dc_motor name="F40 Pro IV KV1950">
+  <velocityconstant> 1950 </velocityconstant>
+  <coilresistance> 0.181 </coilresistance>
+  <noloadcurrent> 1.3 </noloadcurrent>  <!-- A at 10 V, the maker -->
+  <maxvolts> 23.6 </maxvolts>
+</brushless_dc_motor>

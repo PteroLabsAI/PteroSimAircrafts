@@ -40,6 +40,7 @@ so JSBSim loads the new definition.
 | <img src="docs/previews/orca.jpg" width="320" alt="Orca"> | `orca` | Orca | An unmanned version of NASA's Quiet Single Main Rotor helicopter: a six-blade articulated rotor, a turboshaft, NOTAR-principle anti-torque with a thruster sleeve that turns with the pedals, meshes built from NASA's OpenVSP model, and an ArduCopter helicopter profile. |
 | <img src="docs/previews/quiver.jpg" width="320" alt="Arrow Air Quiver"> | `quiver` | Arrow Air Quiver | Arrow Air's 25 kg open-hardware quadcopter with its CAD as meshes, Hobbywing X6 Plus G2 motors, the 14S Tattu 4.0 pack modelled from Tattu's data, a SIYI A8 mini gimbal and Arrow's own ArduCopter parameters. |
 | <img src="docs/previews/quadtailsitter.jpg" width="320" alt="Quad tailsitter"> | `quadtailsitter` | Quad tailsitter | A tailsitter VTOL: it takes off and lands vertically, then flies forward like a fixed-wing aircraft. |
+| <img src="docs/previews/SectorD5.jpg" width="320" alt="HGLRC Sector D5"> | `SectorD5` | HGLRC Sector D5 | A 0.74 kg 5 inch freestyle FPV quad: T-Motor F40 Pro IV motors, Gemfan three-blade propellers and a 6S 1300 mAh pack, drag and propeller computed in OpenFOAM, a DJI O4 Pro and a GoPro as fisheye cameras, an ArduCopter profile and Betaflight's motor order. |
 | <img src="docs/previews/standard_vtol.jpg" width="320" alt="Standard VTOL"> | `standard_vtol` | Standard VTOL | A fixed-wing VTOL with four lift rotors and a separate pusher propeller. |
 | <img src="docs/previews/stork.jpg" width="320" alt="Stork"> | `stork` | Stork | A six-seat air taxi modelled on NASA's Quadrotor reference vehicle: four articulated rotors on one cross-shafted drive, two turboshafts, collective control only, meshes built from NASA's OpenVSP model in four liveries, and an ArduCopter quad profile. |
 | <img src="docs/previews/tiltrotor.jpg" width="320" alt="Tiltrotor"> | `tiltrotor` | Tiltrotor | A convertible aircraft with tilting nacelles: rotor mode for take-off and fixed-wing mode for forward flight. |
@@ -80,6 +81,8 @@ Third-party licences and notices remain in the directories of the relevant aircr
   under the CERN Open Hardware Licence v2, Strongly Reciprocal (CERN-OHL-S-2.0), and is distributed under it.
   Its meshes come from that project's STEP files, its geometry and masses from its CAD and Dev-Kit report, and its
   ArduCopter setup from its parameter file (Arrow Air does not endorse PteroSim). `quiver/NOTICE` lists every source.
+- `SectorD5` is a JSBSim model of a quadcopter on HGLRC's Sector D5 frame, with meshes drawn for it from shop photographs and the
+  makers' dimensions (the makers do not endorse PteroSim). `SectorD5/NOTICE` lists every source.
 - `x1_skyracer` is a JSBSim model of Mac McAlpine's [X1 SkyRacer](https://buildflyingcars.com/x1-skyracer/), the race
   design for [X1 Racing](https://x1racing.com), open at [its repository](https://github.com/projectmaximumboost/x1skyracer).
   Its meshes and livery come from the designer's flight model kit and are used with the designer's permission (X1 Racing

@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<!--
+  Drag of the airframe without the propellers, along each body axis: -1/2 rho |V| v_axis (drag area), acting at AERORP.
+  OpenFOAM 12, k-omega SST, 1.2 million cells, 25 m/s from six directions, propellers taken off; the three areas and
+  the one centre fit all six.
+-->
+<aerodynamics>
+  <axis name="X">
+    <function name="aero/force/X__drag">
+      <description>nose on: drag area 0.0084 m2</description>
+      <product>
+        <value> -0.5 </value>
+        <property> atmosphere/rho-slugs_ft3 </property>
+        <property> velocities/vtrue-fps </property>
+        <property> velocities/u-aero-fps </property>
+        <value> 0.09063 </value>  <!-- ft2 -->
+      </product>
+    </function>
+  </axis>
+  <axis name="Y">
+    <function name="aero/force/Y__drag">
+      <description>side on: drag area 0.0108 m2</description>
+      <product>
+        <value> -0.5 </value>
+        <property> atmosphere/rho-slugs_ft3 </property>
+        <property> velocities/vtrue-fps </property>
+        <property> velocities/v-aero-fps </property>
+        <value> 0.11614 </value>  <!-- ft2 -->
+      </product>
+    </function>
+  </axis>
+  <axis name="Z">
+    <function name="aero/force/Z__drag">
+      <description>from above or below: drag area 0.0134 m2</description>
+      <product>
+        <value> -0.5 </value>
+        <property> atmosphere/rho-slugs_ft3 </property>
+        <property> velocities/vtrue-fps </property>
+        <property> velocities/w-aero-fps </property>
+        <value> 0.14370 </value>  <!-- ft2 -->
+      </product>
+    </function>
+  </axis>
+</aerodynamics>

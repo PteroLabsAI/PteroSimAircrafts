@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<fdm_config name="SectorD5" version="2.0" release="ALPHA">
+  <fileheader>
+    <description>5 inch deadcat freestyle quad on the HGLRC Sector D5 frame, 225 mm between diagonal motors</description>
+  </fileheader>
+  <metrics file="Metrics.xml"/>
+  <mass_balance file="Mass.xml"/>
+  <ground_reactions file="Gear.xml"/>
+  <propulsion file="Propulsion.xml"/>
+  <aerodynamics file="Aero.xml"/>
+</fdm_config>

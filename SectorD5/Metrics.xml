@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<metrics>
+  <!-- Aero.xml works with drag areas, so the reference area and lengths scale nothing -->
+  <wingarea unit="M2"> 0.01 </wingarea>
+  <wingspan unit="M"> 0.225 </wingspan>
+  <chord unit="M"> 0.225 </chord>
+  <location name="AERORP" unit="M"> <x> -0.0081 </x> <y> 0.0000 </y> <z> 0.0186 </z> </location>
+</metrics>

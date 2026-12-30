@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!--
+  Metres and degrees from the centre of mass: X forward, Y right, Z up. The meshes have the nose along glTF X, so the body line turns
+  them by -90. The bells turn with the propellers. Seen from above, front right and aft left turn counter-clockwise.
+-->
+<visual>
+  <fixture name="body" file="meshes/d5_frame.glb" xyz="-0.00865 0.00000 -0.03465" rpy="0 0 -90"/>
+  <fixture file="meshes/d5_caps.glb" parent="body"/>
+  <fixture file="meshes/d5_motors.glb" parent="body"/>
+  <fixture file="meshes/d5_stack.glb" parent="body"/>
+  <fixture file="meshes/d5_battery.glb" parent="body"/>
+  <fixture file="meshes/d5_power_lead.glb" parent="body"/>
+  <fixture file="meshes/d5_o4_pro.glb" parent="body"/>
+  <fixture file="meshes/d5_gopro.glb" parent="body"/>
+
+  <propeller file="meshes/d5_rotor_ccw.glb" motor="front right" axis="0 0 -1"/>
+  <propeller file="meshes/d5_rotor_ccw.glb" motor="aft left" axis="0 0 -1"/>
+  <propeller file="meshes/d5_rotor_cw.glb" motor="front left" axis="0 0 1"/>
+  <propeller file="meshes/d5_rotor_cw.glb" motor="aft right" axis="0 0 1"/>
+</visual>
