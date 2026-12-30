@@ -26,9 +26,8 @@ Masses and sizes of the parts
     https://community.gopro.com/s/article/HERO12-Black-Digital-Lenses-FOV-Informations?language=en_US
 
 Aerodynamics (Aero.xml, Engines/Gemfan_F4S_5136.xml)
-  Computed in OpenFOAM 12 on the meshes. Nobody has published the propeller's thrust, so its level is set by T-Motor's
-  bench table for the T5146 propeller and its fall with speed by the DA4022 5x3.75 of the UIUC Propeller Data Site,
-  volume 2:
+  Computed in OpenFOAM 12 on the meshes; the propeller scaled by T-Motor's bench table for the T5146 (the motor's page
+  above) and by the DA4022 5x3.75 of the UIUC Propeller Data Site, volume 2:
     https://m-selig.ae.illinois.edu/props/volume-2/propDB-volume-2.html
 
 Battery (Batteries/LiPo.xml)
@@ -37,7 +36,7 @@ Battery (Batteries/LiPo.xml)
 ArduCopter parameters (firmwares/ardupilot_SectorD5.param)
   Mission Planner's Initial Parameter Setup and ArduCopter's own AUTOTUNE on this model.
 
-Chosen or guessed, with no source: 61 g of small parts (Mass.xml), the blade's section and twist, both cameras' tilt,
+Chosen or guessed, with no source: 64 g of small parts (Mass.xml), the motor bell's 14.8 g, the blade's section and twist, both cameras' tilt,
 the pack's resistance and the electronics' draw, the feet's spring, damping and friction.
 
 HGLRC, T-Motor, Gemfan, SpeedyBee, Ovonic, DJI and GoPro are trademarks of their owners. The names say which parts this

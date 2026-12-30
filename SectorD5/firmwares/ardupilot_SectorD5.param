@@ -1,8 +1,7 @@
 # ArduCopter SITL parameters for SectorD5.
 FRAME_CLASS 1
 FRAME_TYPE 1
-# Mission Planner Initial Parameter Setup, a 5.1 in propeller on 6S (ConfigInitialParams.cs),
-# the expo aside
+# Mission Planner Initial Parameter Setup, a 5.1 in propeller on 6S (ConfigInitialParams.cs)
 ATC_ACC_R_MAX 1674
 ATC_ACC_P_MAX 1674
 ATC_ACC_Y_MAX 314
@@ -18,17 +17,15 @@ MOT_BAT_VOLT_MIN 19.8
 MOT_SPIN_ARM 0.05
 MOT_SPIN_MIN 0.07
 MOT_THST_EXPO 0.59
-MOT_THST_HOVER 0.15
+MOT_THST_HOVER 0.14
 # The height loop's P is the hover throttle and its I twice that, a tenth of each in 4.7's units:
 # the rule ArduPilot gives a strong copter. The defaults are for one that hovers at half throttle.
 PSC_D_ACC_P 0.014
 PSC_D_ACC_I 0.028
-# The pack (Battery.xml): PteroSim sends its volts and amps as JSON battery. Low is
-# warn_charge_percent 20 on Batteries/LiPo.xml: 3.70 V a cell at rest, the sag taken out.
+# The pack (Battery.xml): PteroSim sends its volts and amps as JSON battery. No low voltage is set:
+# in Acro and Stabilize that failsafe stops the motors in the air when the throttle is down.
 BATT_MONITOR 4
 BATT_CAPACITY 1300
-BATT_LOW_VOLT 22.2
-BATT_FS_VOLTSRC 1
 # ArduCopter's AUTOTUNE on this model, without sensor noise: a real quad needs its own
 ATC_RAT_RLL_P 0.0431
 ATC_RAT_RLL_I 0.0431

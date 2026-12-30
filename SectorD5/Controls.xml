@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
-  A motor's command is the share of the pack's voltage its ESC puts across it: T-Motor's table (Engines/F40PROIV_1950.xml) follows
-  that from 50 to 85 % throttle. ArduPilot counts the motors in the model's own order, Betaflight from the rear right.
+  A motor's command is the share of the pack's voltage its ESC puts across it (Engines/F40PROIV_1950.xml). ArduPilot counts the
+  motors in the model's own order, Betaflight from the rear right.
 -->
 <control_bindings stack="BetaFlight" pilot="arducopter">
   <binding stack="ArduPilot" channel="0" type="Motor" index="0" label="front right"/>

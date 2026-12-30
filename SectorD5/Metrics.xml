@@ -4,7 +4,5 @@
   <wingarea unit="M2"> 0.01 </wingarea>
   <wingspan unit="M"> 0.225 </wingspan>
   <chord unit="M"> 0.225 </chord>
-  <location name="AERORP" unit="M"> <x> -0.0081 </x> <y> -0.0000 </y> <z> 0.0186 </z> </location>
-  <location name="EYEPOINT" unit="M"> <x> -0.0086 </x> <y> -0.0000 </y> <z> 0.0347 </z> </location>
-  <location name="VRP" unit="M"> <x> -0.0086 </x> <y> -0.0000 </y> <z> 0.0347 </z> </location>
+  <location name="AERORP" unit="M"> <x> -0.0081 </x> <y> 0.0000 </y> <z> 0.0186 </z> </location>
 </metrics>
