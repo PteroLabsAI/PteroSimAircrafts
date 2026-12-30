@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<!--
+  Ovonic 130C 6S 1300 mAh.
+  cell_resistance_mohm 4: chosen, small high-rate cells are commonly reported at 3-5 milliohm; the pack was not measured.
+  avionics_watts 12: chosen; DJI O4 Pro and the controller, their draw was not found. The GoPro has its own battery.
+-->
+<battery chemistry="LiPo" series="6" parallel="1" cell_capacity_mah="1300" cell_resistance_mohm="4"
+         initial_charge_percent="100" warn_charge_percent="20" avionics_watts="12" infinite="false"/>

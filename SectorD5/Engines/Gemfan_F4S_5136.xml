@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<!--
+  Gemfan Freestyle 4S 5.1x3.6x3, 3.6 g. Nobody has published its thrust.
+  OpenFOAM 12 (k-omega SST, 1.7 million cells, 30000 rpm, J 0.03, 0.30, 0.60) on the blade photographed from above, section and twist
+  assumed. T5146 built on the same assumptions came out 1.20 times its bench thrust and 1.47 times its bench power, so the level is
+  divided by these; UIUC's DA4022 loses thrust with J 1.06 times faster than computed. Expect the thrust within about 10 %.
+  ixx: the bell with its magnets, the shaft, the nut and the propeller turn together; the drawn shapes with 14.8 g guessed for the bell.
+-->
+<propeller name="Gemfan Freestyle 4S 5136" version="1.1">
+  <ixx unit="KG*M2"> 4.34e-06 </ixx>
+  <diameter unit="IN"> 5.1 </diameter>
+  <numblades> 3 </numblades>
+  <constspeed> 0 </constspeed>
+  <table name="C_THRUST" type="internal">
+    <tableData>
+      0.0000   0.1580
+      0.0500   0.1553
+      0.1000   0.1516
+      0.1500   0.1468
+      0.2000   0.1411
+      0.2500   0.1343
+      0.3000   0.1265
+      0.3500   0.1177
+      0.4000   0.1079
+      0.4500   0.0971
+      0.5000   0.0852
+      0.5500   0.0723
+      0.6000   0.0585
+      0.6500   0.0436
+      0.7000   0.0276
+      0.7500   0.0107
+      0.7802   -0.0000
+      0.8802   -0.0381
+    </tableData>
+  </table>
+  <table name="C_POWER" type="internal">
+    <tableData>
+      0.0000   0.0752
+      0.0500   0.0753
+      0.1000   0.0750
+      0.1500   0.0743
+      0.2000   0.0732
+      0.2500   0.0717
+      0.3000   0.0697
+      0.3500   0.0674
+      0.4000   0.0647
+      0.4500   0.0616
+      0.5000   0.0580
+      0.5500   0.0541
+      0.6000   0.0497
+      0.6500   0.0450
+      0.7000   0.0398
+      0.7500   0.0342
+      0.7802   0.0307
+      0.8802   0.0179
+    </tableData>
+  </table>
+  <!-- in-plane force C_H = H/(rho n^2 D^4) against mu = v_inplane/(n D): blade elements on the photographed blade, set to the static C_T and C_P
+       above, at J 0.4 as in fast flight (at J 0 it is 0.6 of this). Not measured. PteroSim's JSBSim reads it, the stock one has no such table -->
+  <table name="C_INPLANE_FORCE" type="internal">
+    <tableData>
+      0.00   -0.00000
+      0.05   0.00175
+      0.10   0.00349
+      0.20   0.00689
+      0.30   0.01015
+      0.40   0.01322
+      0.50   0.01612
+      0.70   0.02144
+      1.00   0.02857
+    </tableData>
+  </table>
+</propeller>

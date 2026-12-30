@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<sensors>
+  <sensor type="imu" name="imu"/>
+  <sensor type="gps" name="gps"/>
+  <sensor type="barometer" name="barometer"/>
+  <!--
+    The DJI O4 Pro, the pilot's view: DJI gives 155 deg and not across what; taken as the diagonal of its full 4:3 frame, 124 deg wide.
+    field_of_view is the pinhole's whose focal length the fisheye has: 2 atan(half the width in radians).
+  -->
+  <sensor type="camera" name="camera" xyz="0.08635 0.00000 -0.01665" rpy="0 25 0"
+          lens_model="equidistant" field_of_view="94.52" image_width="960" image_height="720"/>
+  <!-- The GoPro 12: Wide, 16:9, HyperSmooth off, 118 deg wide by GoPro's table. -->
+  <sensor type="camera" name="gopro_camera" xyz="0.05244 0.01950 0.05726" rpy="0 25 0"
+          lens_model="equidistant" field_of_view="91.68" image_width="1280" image_height="720"/>
+</sensors>

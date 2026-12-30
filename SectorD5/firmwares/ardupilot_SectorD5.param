@@ -1,0 +1,43 @@
+# ArduCopter SITL parameters for SectorD5.
+FRAME_CLASS 1
+FRAME_TYPE 1
+# Mission Planner Initial Parameter Setup, a 5.1 in propeller on 6S (ConfigInitialParams.cs),
+# the expo aside
+ATC_ACC_R_MAX 1674
+ATC_ACC_P_MAX 1674
+ATC_ACC_Y_MAX 314
+INS_GYRO_FILTER 74
+ATC_RAT_RLL_FLTD 37
+ATC_RAT_RLL_FLTT 37
+ATC_RAT_PIT_FLTD 37
+ATC_RAT_PIT_FLTT 37
+ATC_RAT_YAW_FLTT 37
+MOT_BAT_VOLT_MAX 25.2
+MOT_BAT_VOLT_MIN 19.8
+# the model's thrust against duty between these two ends
+MOT_SPIN_ARM 0.05
+MOT_SPIN_MIN 0.07
+MOT_THST_EXPO 0.59
+MOT_THST_HOVER 0.15
+# The height loop's P is the hover throttle and its I twice that, a tenth of each in 4.7's units:
+# the rule ArduPilot gives a strong copter. The defaults are for one that hovers at half throttle.
+PSC_D_ACC_P 0.014
+PSC_D_ACC_I 0.028
+# The pack (Battery.xml): PteroSim sends its volts and amps as JSON battery. Low is
+# warn_charge_percent 20 on Batteries/LiPo.xml: 3.70 V a cell at rest, the sag taken out.
+BATT_MONITOR 4
+BATT_CAPACITY 1300
+BATT_LOW_VOLT 22.2
+BATT_FS_VOLTSRC 1
+# ArduCopter's AUTOTUNE on this model, without sensor noise: a real quad needs its own
+ATC_RAT_RLL_P 0.0431
+ATC_RAT_RLL_I 0.0431
+ATC_RAT_RLL_D 0.00091
+ATC_ANG_RLL_P 23.1
+ATC_RAT_PIT_P 0.0635
+ATC_RAT_PIT_I 0.0635
+ATC_RAT_PIT_D 0.00147
+ATC_ANG_PIT_P 25.4
+ATC_RAT_YAW_P 0.162
+ATC_RAT_YAW_I 0.0162
+ATC_ANG_YAW_P 7.2

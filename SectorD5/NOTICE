@@ -1,0 +1,44 @@
+This aircraft is a JSBSim model of a 5 inch freestyle quadcopter built on HGLRC's Sector D5 frame, written and
+drawn by PteroLabs in 2026. No file of the makers' is in this folder.
+
+Meshes (meshes/)
+  Drawn for this model from photographs and published dimensions. The frame's plates, arms and holes were traced from
+  shop photographs of the kit, scaled by the motors' distance. The motor follows T-Motor's drawing; the controller, the
+  speed controller, the battery and the two cameras are blocks of their makers' dimensions; the propeller's outline
+  was traced from a photograph square to its disc. The carbon weave was generated.
+    https://www.hglrc.com/products/hglrc-sector-d5-fpv-racing-drone-analog-hd-version
+    https://pyrodrone.com/products/hglrc-sector-d5-5-freestyle-fpv-frame-kit
+    https://www.fpv24.com/en/hglrc/hglrc-sector-d5-fr-hd-fpv-freestyle-5-inch-frame
+    https://pyrodrone.com/products/gemfan-freestyle4-5-1x3-6x3-durable-f4-choose-color
+
+Masses and sizes of the parts
+  T-Motor F40 Pro IV 1950 rpm/V, also its bench table, winding and no-load current:
+    https://www.ligpower.com/product/f40pro-4-fpv-motor.html
+  Gemfan Freestyle 4S 5.1x3.6x3:
+    https://www.myfpvstore.com/drone-propellers/gemfan-freestyle-4s-5-1x3-6x3-props-pick-your-color/
+  SpeedyBee F7 V3 controller and BL32 50A speed controller:
+    https://www.speedybee.com/speedybee-f7-v3-flight-controller/
+  Ovonic 130C 6S 1300 mAh:
+    https://www.ovonicshop.com/products/ovonic-130c-22-2v-6s-1300mah-xt60-lipo-battery-for-fpv-racing
+  DJI O4 Air Unit Pro, also its field of view:
+    https://www.dji.com/o4-air-unit/specs
+  GoPro HERO12 Black, also its field of view:
+    https://community.gopro.com/s/article/HERO12-Black-Digital-Lenses-FOV-Informations?language=en_US
+
+Aerodynamics (Aero.xml, Engines/Gemfan_F4S_5136.xml)
+  Computed in OpenFOAM 12 on the meshes. Nobody has published the propeller's thrust, so its level is set by T-Motor's
+  bench table for the T5146 propeller and its fall with speed by the DA4022 5x3.75 of the UIUC Propeller Data Site,
+  volume 2:
+    https://m-selig.ae.illinois.edu/props/volume-2/propDB-volume-2.html
+
+Battery (Batteries/LiPo.xml)
+  A lithium cell's volts by charge: Amicell, https://www.amicell.co.il/light-weight-12s-battery/
+
+ArduCopter parameters (firmwares/ardupilot_SectorD5.param)
+  Mission Planner's Initial Parameter Setup and ArduCopter's own AUTOTUNE on this model.
+
+Chosen or guessed, with no source: 61 g of small parts (Mass.xml), the blade's section and twist, both cameras' tilt,
+the pack's resistance and the electronics' draw, the feet's spring, damping and friction.
+
+HGLRC, T-Motor, Gemfan, SpeedyBee, Ovonic, DJI and GoPro are trademarks of their owners. The names say which parts this
+models; the makers do not endorse PteroSim, and this model is not their product.

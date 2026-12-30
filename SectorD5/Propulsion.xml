@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<propulsion>
+  <engine file="F40PROIV_1950" name="front right">
+    <thruster file="Gemfan_F4S_5136">
+      <location unit="M"> <x> -0.0670 </x> <y> 0.0964 </y> <z> 0.0208 </z> </location>
+      <orient unit="DEG"> <roll> 0 </roll> <pitch> 90 </pitch> <yaw> 0 </yaw> </orient>
+      <sense> 1 </sense>
+    </thruster>
+  </engine>
+  <engine file="F40PROIV_1950" name="aft left">
+    <thruster file="Gemfan_F4S_5136">
+      <location unit="M"> <x> 0.0670 </x> <y> -0.0843 </y> <z> 0.0208 </z> </location>
+      <orient unit="DEG"> <roll> 0 </roll> <pitch> 90 </pitch> <yaw> 0 </yaw> </orient>
+      <sense> 1 </sense>
+    </thruster>
+  </engine>
+  <engine file="F40PROIV_1950" name="front left">
+    <thruster file="Gemfan_F4S_5136">
+      <location unit="M"> <x> -0.0670 </x> <y> -0.0964 </y> <z> 0.0208 </z> </location>
+      <orient unit="DEG"> <roll> 0 </roll> <pitch> 90 </pitch> <yaw> 0 </yaw> </orient>
+      <sense> -1 </sense>
+    </thruster>
+  </engine>
+  <engine file="F40PROIV_1950" name="aft right">
+    <thruster file="Gemfan_F4S_5136">
+      <location unit="M"> <x> 0.0670 </x> <y> 0.0843 </y> <z> 0.0208 </z> </location>
+      <orient unit="DEG"> <roll> 0 </roll> <pitch> 90 </pitch> <yaw> 0 </yaw> </orient>
+      <sense> -1 </sense>
+    </thruster>
+  </engine>
+</propulsion>

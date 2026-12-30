@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!--
+  738 g ready to fly, 540 g without the battery; not weighed, the sum of the parts: frame 121.7 g (HGLRC's photo on the
+  scales), motors 4 x 30.8 g (T-Motor), propellers 4 x 3.6 g (Gemfan), controller 10.7 g and 4-in-1 19.2 g (SpeedyBee), battery
+  198 g (sellers of the Ovonic pack), DJI O4 Pro 32 g, GoPro HERO12 154 g; 61 g of caps, mount, leads, strap, capacitor, receiver,
+  nuts and screws are guessed. Centre and inertia are those of the drawn parts with these masses.
+-->
+<mass_balance>
+  <emptywt unit="KG"> 0.7376 </emptywt>
+  <location name="CG" unit="M"> <x> -0.0086 </x> <y> -0.0000 </y> <z> 0.0347 </z> </location>
+  <ixx unit="KG*M2"> 0.002134 </ixx>
+  <iyy unit="KG*M2"> 0.002473 </iyy>
+  <izz unit="KG*M2"> 0.003319 </izz>
+  <ixy unit="KG*M2"> 0 </ixy>
+  <ixz unit="KG*M2"> 0.000127 </ixz>
+  <iyz unit="KG*M2"> 0 </iyz>
+</mass_balance>

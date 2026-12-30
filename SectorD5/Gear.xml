@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<ground_reactions>
+  <!-- the TPU caps under the ends of the arms, level with the belly screws. A foot sinks 1 mm under a quarter of the weight -->
+  <contact type="STRUCTURE" name="Front_Right">
+    <location unit="M"> <x> -0.0750 </x> <y> 0.1080 </y> <z> -0.0092 </z> </location>
+    <static_friction> 0.8 </static_friction>
+    <dynamic_friction> 0.5 </dynamic_friction>
+    <spring_coeff unit="N/M"> 1800 </spring_coeff>
+    <damping_coeff unit="N/M/SEC"> 25 </damping_coeff>
+  </contact>
+  <contact type="STRUCTURE" name="Aft_Left">
+    <location unit="M"> <x> 0.0750 </x> <y> -0.0945 </y> <z> -0.0092 </z> </location>
+    <static_friction> 0.8 </static_friction>
+    <dynamic_friction> 0.5 </dynamic_friction>
+    <spring_coeff unit="N/M"> 1800 </spring_coeff>
+    <damping_coeff unit="N/M/SEC"> 25 </damping_coeff>
+  </contact>
+  <contact type="STRUCTURE" name="Front_Left">
+    <location unit="M"> <x> -0.0750 </x> <y> -0.1080 </y> <z> -0.0092 </z> </location>
+    <static_friction> 0.8 </static_friction>
+    <dynamic_friction> 0.5 </dynamic_friction>
+    <spring_coeff unit="N/M"> 1800 </spring_coeff>
+    <damping_coeff unit="N/M/SEC"> 25 </damping_coeff>
+  </contact>
+  <contact type="STRUCTURE" name="Aft_Right">
+    <location unit="M"> <x> 0.0750 </x> <y> 0.0945 </y> <z> -0.0092 </z> </location>
+    <static_friction> 0.8 </static_friction>
+    <dynamic_friction> 0.5 </dynamic_friction>
+    <spring_coeff unit="N/M"> 1800 </spring_coeff>
+    <damping_coeff unit="N/M/SEC"> 25 </damping_coeff>
+  </contact>
+</ground_reactions>
