@@ -54,19 +54,13 @@
       0.8802   0.0179
     </tableData>
   </table>
-  <!-- in-plane force C_H = H/(rho n^2 D^4) against mu = v_inplane/(n D): blade elements on the photographed blade, set to the static C_T and C_P
-       above, at J 0.4 as in fast flight (at J 0 it is 0.6 of this). Not measured. PteroSim's JSBSim reads it, the stock one has no such table -->
+  <!-- in-plane force C_H = H/(rho n^2 D^4) against mu = v_inplane/(n D): 0.50 of the static C_T per unit of mu, which the 5 inch three-blade
+       propellers of the NeuroBEM quadcopter gave in level flight and climbs up to mu 0.45, its body's drag taken as this model's (Aero.xml).
+       In fast descents they gave about half of it. PteroSim's JSBSim reads this table, the stock one has none -->
   <table name="C_INPLANE_FORCE" type="internal">
     <tableData>
-      0.00   0.00000
-      0.05   0.00175
-      0.10   0.00349
-      0.20   0.00689
-      0.30   0.01015
-      0.40   0.01322
-      0.50   0.01612
-      0.70   0.02144
-      1.00   0.02857
+      0.0   0.0
+      1.0   0.0790
     </tableData>
   </table>
 </propeller>

@@ -29,6 +29,9 @@ Aerodynamics (Aero.xml, Engines/Gemfan_F4S_5136.xml)
   Computed in OpenFOAM 12 on the meshes; the propeller scaled by T-Motor's bench table for the T5146 (the motor's page
   above) and by the DA4022 5x3.75 of the UIUC Propeller Data Site, volume 2:
     https://m-selig.ae.illinois.edu/props/volume-2/propDB-volume-2.html
+  The propeller's force across its axis: from the flight data of NeuroBEM (Bauersfeld, Kaufmann, Foehn, Sun and Scaramuzza,
+  2021):
+    https://arxiv.org/abs/2106.08015
 
 Battery (Batteries/LiPo.xml)
   A lithium cell's volts by charge: Amicell, https://www.amicell.co.il/light-weight-12s-battery/
