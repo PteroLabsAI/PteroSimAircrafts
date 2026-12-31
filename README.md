@@ -69,6 +69,8 @@ Third-party licences and notices remain in the directories of the relevant aircr
   materials, and its ArduPlane setup from the published parameter file. `explora/NOTICE` lists every source.
 - `c172p` joins JSBSim's c172p flight model (GNU LGPL) and FlightGear's c172p meshes by David Megginson and
   the c172p team (GNU GPL). `c172p/NOTICE` lists every source.
+- `F450`'s meshes are modelled for PteroSim: the frame to the dimensioned drawing in figure 6 of Yusro et al., BEST 2021
+  (Atlantis Press, article 125969710), the motors and propellers to DJI's E305 specification. DJI does not endorse PteroSim.
 - `ingenuity` is a JSBSim model built from NASA's published rotor geometry (NASA/TM-20240001510 and the Koning,
   Johnson and Grip AIAA paper), with NASA's own [Ingenuity 3D model](https://science.nasa.gov/resource/mars-ingenuity-helicopter-3d-model/)
   (NASA/JPL-Caltech, under the NASA media usage guidelines; NASA does not endorse PteroSim) as its meshes.

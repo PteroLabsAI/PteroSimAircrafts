@@ -1,12 +1,12 @@
 <?xml version="1.0"?>
   <ground_reactions>
-    <!-- The feet are the undersides of the four motor mounts, the lowest points of meshes/F450_body.glb as
-         Visual.xml places it: 158 mm out on each axis and 60 mm under the CG. The frame has no landing gear. -->
+    <!-- The feet under the four motor mounts, the lowest points of meshes/F450_body.glb: the middle of each sole is 155 mm out
+         on each axis and 57.6 mm under the CG, 53 mm under the mount's upper face (the drawing Propulsion.xml names). -->
     <contact type="STRUCTURE" name="Front_Left">
       <location unit="M">
-        <x> -0.158 </x>
-        <y> -0.158 </y>
-        <z> -0.060 </z>
+        <x> -0.155 </x>
+        <y> -0.155 </y>
+        <z> -0.0576 </z>
       </location>
       <static_friction> 0.8 </static_friction>
       <dynamic_friction> 0.5 </dynamic_friction>
@@ -15,9 +15,9 @@
     </contact>
     <contact type="STRUCTURE" name="Front_Right">
       <location unit="M">
-        <x> -0.158 </x>
-        <y> 0.158 </y>
-        <z> -0.060 </z>
+        <x> -0.155 </x>
+        <y> 0.155 </y>
+        <z> -0.0576 </z>
       </location>
       <static_friction> 0.8 </static_friction>
       <dynamic_friction> 0.5 </dynamic_friction>
@@ -26,9 +26,9 @@
     </contact>
     <contact type="STRUCTURE" name="Aft_Left">
       <location unit="M">
-        <x> 0.158 </x>
-        <y> -0.158 </y>
-        <z> -0.060 </z>
+        <x> 0.155 </x>
+        <y> -0.155 </y>
+        <z> -0.0576 </z>
       </location>
       <static_friction> 0.8 </static_friction>
       <dynamic_friction> 0.5 </dynamic_friction>
@@ -37,9 +37,9 @@
     </contact>
     <contact type="STRUCTURE" name="Aft_Right">
       <location unit="M">
-        <x> 0.158 </x>
-        <y> 0.158 </y>
-        <z> -0.060 </z>
+        <x> 0.155 </x>
+        <y> 0.155 </y>
+        <z> -0.0576 </z>
       </location>
       <static_friction> 0.8 </static_friction>
       <dynamic_friction> 0.5 </dynamic_friction>
