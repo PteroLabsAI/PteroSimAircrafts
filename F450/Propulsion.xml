@@ -1,10 +1,12 @@
 <?xml version="1.0"?>
   <propulsion>
+    <!-- The motors stand 455 mm apart across the frame, 160.9 mm out on each axis: the dimensioned drawing of the F450 in
+         Yusro et al., BEST 2021, figure 6 (Atlantis Press, article 125969710). -->
     <engine file="DJI_E305" name="front right">
       <thruster file="DJI_9450">
         <location unit="M">
-          <x> -0.1651 </x>
-          <y> 0.1651 </y>
+          <x> -0.1609 </x>
+          <y> 0.1609 </y>
           <z> 0.025 </z>
         </location>
         <orient unit="DEG">
@@ -18,8 +20,8 @@
     <engine file="DJI_E305" name="aft left">
       <thruster file="DJI_9450">
         <location unit="M">
-          <x> 0.1651 </x>
-          <y> -0.1651 </y>
+          <x> 0.1609 </x>
+          <y> -0.1609 </y>
           <z> 0.025 </z>
         </location>
         <orient unit="DEG">
@@ -33,8 +35,8 @@
     <engine file="DJI_E305" name="front left">
       <thruster file="DJI_9450">
         <location unit="M">
-          <x> -0.1651 </x>
-          <y> -0.1651 </y>
+          <x> -0.1609 </x>
+          <y> -0.1609 </y>
           <z> 0.025 </z>
         </location>
         <orient unit="DEG">
@@ -48,8 +50,8 @@
     <engine file="DJI_E305" name="aft right">
       <thruster file="DJI_9450">
         <location unit="M">
-          <x> 0.1651 </x>
-          <y> 0.1651 </y>
+          <x> 0.1609 </x>
+          <y> 0.1609 </y>
           <z> 0.025 </z>
         </location>
         <orient unit="DEG">
